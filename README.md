@@ -78,7 +78,7 @@ A strong model already knows most of this. Each skill keeps only what models lea
 
 ## Contributing
 
-This project holds copies of the released skills. Changes to a skill go into its own project. Here you find only the package and the checks that all four fit together.
+This project holds copies of the released skills. Changes to a skill go into its own project. Here you find only the package and the checks that all five fit together.
 
 ```bash
 npm install
