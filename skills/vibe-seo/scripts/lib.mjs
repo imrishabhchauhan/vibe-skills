@@ -67,10 +67,38 @@ export function safeUrl(text) {
   const url = URL.parse(text);
   if (!url) return String(text);
   url.username = url.password = '';
-  for (const key of [...url.searchParams.keys()])
-    if (/key|token|secret|sig|pass|auth|code|session|email/i.test(key)) url.searchParams.set(key, 'hidden');
-  return url.href;
+  return safeText(url.href);
 }
+/** In doubt a value is hidden: "oobCode" of a reset link opens an account. A name such as resetToken is parted before. */
+const PRIVATE_KEY =
+  /token|secret|passw|credential|jwt|(api|access|private|client|order)_?key|(key|code)$|(^|[^a-z])(pass(code|phrase)?|pwd|pw|sig|signature|otp|sid|tel|auth(?!or)\w*|authori[sz]ation|(php|j|asp(net)?_?)?sess\w*|mobile(_?n(o|um)\w*)?)(?![a-z])|email|(^|_)e_mail|(?<!head|ear|micro|smart|i)phone(?!s)/i;
+/** Codes and keys that open nothing. */
+const HARMLESS =
+  /^(mon|tur|hoc|joc|whis|don|hot|sort)_?key$|(^|_)(post(al)?|zip|pin|country|state|city|area|region|lang(uage)?|currency|promo|coupon|discount|voucher|offer|campaign|product|item|article|course|store|shop|school|college|error|status|response|qr|bar|colou?r|source)_?code$/i;
+const isPrivateKey = (name) => {
+  let text = name;
+  try {
+    text = decodeURIComponent(name);
+  } catch {
+    // A broken percent code stays as it is.
+  }
+  // api_key_2, accessKeyId and key[] are keys too.
+  text = text
+    .replace(/([a-z\d])([A-Z])/g, '$1_$2')
+    .replace(/[^\p{L}\d]+/gu, '_')
+    .replace(/(_?v?\d+|_id|_)+$/i, '');
+  return PRIVATE_KEY.test(text) && !HARMLESS.test(text);
+};
+/** The same for a path or a line that holds one, and for every e-mail address in it. The text stays as it was written otherwise. */
+export const safeText = (text) =>
+  String(text)
+    .replace(/([?&;#])([^=&#;\s]+)=([^&#;\s]+)/g, (all, mark, key) => (isPrivateKey(key) ? `${mark}${key}=hidden` : all))
+    // An address inside an address: ?next=%2Freset%3Ftoken%3Dabc
+    .replace(/(%3F|%26|%23)([\w.-]+)%3D((?:(?!%26|%23)[^&#;\s])+)/gi, (all, mark, key) =>
+      isPrivateKey(key) ? `${mark}${key}%3Dhidden` : all,
+    )
+    // "react@18.2.0" and "logo@1.5x.png" are no people. The limit keeps a very long line fast.
+    .replace(/[^\s/?&=:;,()]{1,200}(?:@|%40|%2540)(?!\d+\.\d|\dx\.)[\p{L}\d-]+(?:\.[\p{L}\d-]+)*\.\p{L}{2,}/giu, 'hidden');
 
 // ---------- findings ----------
 
@@ -116,23 +144,32 @@ export function printReport(items, { evidence = 5 } = {}) {
 // ---------- requests ----------
 
 const PRIVATE = new net.BlockList();
-for (const [from, bits] of [
+const PRIVATE_V4 = [
   ['0.0.0.0', 8],
   ['10.0.0.0', 8],
   ['100.64.0.0', 10],
   ['127.0.0.0', 8],
   ['169.254.0.0', 16],
   ['172.16.0.0', 12],
+  ['192.0.0.0', 24],
   ['192.168.0.0', 16],
-])
-  PRIVATE.addSubnet(from, bits);
+];
+for (const [from, bits] of PRIVATE_V4) PRIVATE.addSubnet(from, bits);
 for (const [from, bits] of [
-  ['::1', 128],
+  ['::', 96],
   ['fc00::', 7],
   ['fe80::', 10],
+  ['fec0::', 10],
+  ['64:ff9b:1::', 48],
 ])
   PRIVATE.addSubnet(from, bits, 'ipv6');
-const isPrivate = (ip) =>
+// Networks without IPv4 write its addresses behind 64:ff9b::, and old tunnels behind 2002:, also those of the own network.
+for (const [from, bits] of PRIVATE_V4) {
+  PRIVATE.addSubnet(`64:ff9b::${from}`, 96 + bits, 'ipv6');
+  const [a, b, c, d] = from.split('.').map((x) => Number(x).toString(16).padStart(2, '0'));
+  PRIVATE.addSubnet(`2002:${a}${b}:${c}${d}::`, 16 + bits, 'ipv6');
+}
+export const isPrivate = (ip) =>
   PRIVATE.check(ip.replace(/^::ffff:(?=\d+\.)/i, ''), net.isIPv6(ip) && !/^::ffff:\d+\./i.test(ip) ? 'ipv6' : 'ipv4');
 
 let privateAllowed = false;
@@ -307,6 +344,8 @@ export const decode = (text) =>
     return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
   });
 export const oneLine = (text) => decode(text).replace(/\s+/g, ' ').trim();
+/** Spaces or commas may stand between the words: rel="nofollow,ugc". */
+const relOf = (a) => (a.rel ?? '').toLowerCase().split(/[\s,]+/);
 
 const RAW = new Set(['script', 'style', 'textarea', 'title', 'noscript', 'iframe', 'noembed', 'noframes', 'xmp']);
 const IN_HEAD = new Set(['title', 'meta', 'link', 'script', 'style', 'base', 'noscript', 'template', 'basefont', 'bgsound', 'noframes']);
@@ -466,7 +505,7 @@ export function readHtml(html) {
       });
     else if (name === 'link')
       doc.links.push({
-        rel: (a.rel ?? '').toLowerCase().split(/\s+/),
+        rel: relOf(a),
         href: a.href ?? '',
         hreflang: a.hreflang ?? null,
         media: a.media ?? null,
@@ -485,7 +524,7 @@ export function readHtml(html) {
       if (anchor) anchor.text += ` ${a.alt ?? ''} `;
     } else if (/^h[1-6]$/.test(name)) doc.headings.push((heading = { level: Number(name[1]), text: '', at }));
     else if (name === 'a') {
-      anchor = { href: a.href ?? null, rel: (a.rel ?? '').toLowerCase().split(/\s+/), text: '', at };
+      anchor = { href: a.href ?? null, rel: relOf(a), text: '', at };
       doc.anchors.push(anchor);
     } else if (a.role === 'link' || (/^(span|div|li|button)$/.test(name) && /location|navigate|router|href/i.test(a.onclick ?? '')))
       doc.fakeLinks.push({ tag: name, at });

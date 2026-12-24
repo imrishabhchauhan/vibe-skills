@@ -17,7 +17,7 @@ not_here: {pages for each city: structure, local business markup: markup, links 
 | Comes to the customer, no shop | One for each base with its own staff, address hidden, up to 20 towns or postcodes (no radius any more), about two hours of driving |
 | Only online | None. Work on the website |
 | Postbox, virtual office, shared desk without own sign and staff | None: it is refused or suspended |
-| Several professionals in one house | One for the house; for a professional only if customers reach them there directly. Alone under a brand: one together |
+| Several doctors, vets, lawyers, agents in one house | One for the house, plus one for each who has customers of their own and can be reached there directly: only the person's name (a title is fine, the house's name is not), one for all special fields. Alone under a brand: one together, "Brand: Name" |
 
 **Not visible at all?** In this order: verified? suspended (message in the profile)? category right? searched from far away or while closed? doubled by an old profile? The place where you search changes the result: compare from the same place, not logged in.
 

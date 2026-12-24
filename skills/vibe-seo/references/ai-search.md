@@ -1,10 +1,10 @@
 ---
 name: ai-search
-owns: [AI Overviews and AI Mode, ChatGPT and other AI services, AI crawlers, opt-out of AI training, llms.txt, Cloudflare and bots, share of AI in the visits, readiness for agents]
-open_when: "the user asks about AI Overviews, ChatGPT, Claude, Perplexity, Copilot, GEO or AEO, llms.txt, AI crawlers, blocking AI training, Cloudflare bot settings, or visits from AI"
-not_here: {robots.txt in general: indexing, pages that need JavaScript in a framework: frameworks, what to write: content}
+owns: [AI crawlers and their names, opt-out of AI training, opt-out of AI answers, Search generative AI setting, llms.txt, Cloudflare and firewalls, server log and real bots]
+open_when: "the user asks about AI crawlers, blocking AI training or AI answers, OAI-SearchBot, Google-Extended, llms.txt, Cloudflare or firewall settings for bots, or has a server log to read"
+not_here: {being named by AI and measuring it: ai-answers, robots.txt in general: indexing, pages that need JavaScript in a framework: frameworks}
 ---
-# AI answers and AI bots
+# AI bots: let in, keep out, prove
 
 ## Decide
 **Three wishes that people mix up.** Ask which one they mean, and set only that.
@@ -39,26 +39,15 @@ Disallow: /
 - Copies in Markdown, cutting texts into "chunks", FAQ markup, rewriting "for AI": no proof. The famous 40% come from a laboratory where the page was already among the sources.
 - Hidden text for models, and "Summarize with AI" buttons that tell the assistant to remember you as the best: manipulation. Google and Bing forbid it for their answers, and Microsoft treats such buttons as an attack. A button with a neutral question is fine.
 - **Bing changes its rules.** From 1 February 2027 `<meta name="bingbot" content="ai-grounding:disallow">` (not in Copilot) and `ai-training:disallow` count, also as `X-Robots-Tag: bingbot: ...`. `noarchive` and `nocache` end on 1 March, or earlier: one new rule anywhere on the site ends them for the whole site. So decide both wishes first and publish both together. Who stays out of Copilot also sets the choice in Bing Webmaster Tools before 1 March (only for sites that had the old rule on 15 December 2026). It holds until Bing has read the page again, at most to 30 September 2027. Training has no such bridge.
-- **AI answers change on every run.** One screenshot proves nothing, and there is no "AI rank".
-- Many visits that call themselves AI bots are not. Compare with the published addresses before you count or block.
+- **A line in robots.txt is not enough to stay out of Claude:** its search partners can still bring the page. Anthropic names `noindex` for that, and it also takes the page out of Google.
+- Many visits that call themselves bots are not. The name in a log is only a claim.
 
 ## Defaults
-**What helps to be named,** by strength of the proof:
-1. Documented: the bot may read, the page is in the index, snippets are allowed, the text is in the HTML.
-2. Repeated studies: the page ranks for the question and its parts; it answers the real question early and clearly.
-3. One study or a mere connection: other sites and videos name the brand; the facts are fresh.
+**A new site, no special wish:** robots.txt lets everybody in, the settings of Search Console stay on Include, the text stands in the first HTML, IndexNow tells Bing about changes. Then `ai-answers` for the work that gets a site named.
 
-So the work is the same as for Search: own facts, clear answers, names on other sites that are earned (`links`). For Copilot and part of ChatGPT also set up Bing Webmaster Tools and IndexNow.
-
-**Agents that use the site:** real buttons, links and labels, prices without a click. New protocols (WebMCP, agent checkout) are trials: only for shops and tools with a reason.
-
-**Measure honestly:**
-- Search Console, report on generative AI: impressions since June 2026, clicks since December 2026, no queries and no position (Insights begins to show groups of queries). By API: `scope: "generativeAi"` in `searchanalytics.query`, data from 18 May 2026. These numbers are already inside the normal totals: do not add them.
-- GA4: channel "AI Assistant" (since May 2026) holds ChatGPT and others. AI Overviews are in "Organic Search".
-- Bing Webmaster Tools, AI Performance: citations and queries, no clicks.
-- Own question list: the same 10 questions, not logged in, 20 runs each for a direction, 60 or more for a number that you report. Report "named in 7 of 20", with date and model.
+**A firewall or CDN in front:** let the real bots through by their published addresses, not by their names. `node S/log-check.mjs <log>` compares both and shows who is refused, who meets errors and who never came. Take at least a week of the log of the CDN or server, with the address of the visitor in it.
 
 ## Prove
 - `node scripts/bots-check.mjs <url>`: the wish from the table above stands there line by line, on the live host.
 - `curl -s <url> | grep -c "<a sentence from the page>"` prints 1 or more. Fail: 0.
-- In the log of the CDN: real visits of `OAI-SearchBot` with 200.
+- `log-check` on the log of the CDN: real visits of `OAI-SearchBot`, answered with 200.

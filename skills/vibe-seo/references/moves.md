@@ -42,7 +42,7 @@ not_here: {status and redirect code in Next.js: nextjs, single products that are
 1. **Before:** list of old addresses with clicks and links; one crawl of the old site, `--save before.json`; a table `old,new`, first by rule, the 50 with the most clicks by hand; check the past of the new domain (manual actions).
 2. **On the test host:** `node scripts/site-crawl.mjs --redirects list.csv --at https://test.example.com`, then a crawl of the test site.
 3. **On the day:** redirects on, noindex and password off, sitemap new; read `robots.txt`; run both checks on the live host; in Search Console the new property. For another domain or subdomain also "Change of address", sent for each old form (`www` too), after the redirects work, from an account that owns both. Not for http to https, `www` or a folder.
-4. **After:** old and new sitemap both stay in Search Console for some weeks: there you see one fall and the other rise; look at 404 in the log each day for two weeks; compare clicks by folder each week; ask the ten best partners to change their link.
+4. **After:** old and new sitemap both stay in Search Console for some weeks: there you see one fall and the other rise; look at 404 in the log each day for two weeks; compare clicks by folder each week; ask the sites whose links bring the most visits to write the new address (`node S/link-check.mjs pages.txt --to "new.com, old.com"` finds them).
 
 **The way back:** the old site stays ready to switch on for some weeks. Say before the move what makes you go back.
 

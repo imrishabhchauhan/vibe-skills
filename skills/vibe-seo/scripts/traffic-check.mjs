@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Reads exports of Google Search Console: is a change real, when did it start, where is it, and what else happened then.
-import { get, printReport, readText, report, runMain, say, usageError } from './lib.mjs';
+import { get, printReport, report, runMain, usageError } from './lib.mjs';
+import { BAD, days, groupOf, mean, num, percent, plus, total } from './lib-tables.mjs';
+import { openLists, printFacts, readLists } from './queries-check.mjs';
 
 const USAGE = `Usage: node traffic-check.mjs <file> [more files] [options]
   <file>             CSV from Search Console (Dates, Pages, Queries ...) or rows of its API as JSON
@@ -13,8 +15,6 @@ const USAGE = `Usage: node traffic-check.mjs <file> [more files] [options]
 Clicks decide. Impressions, CTR and position of 13 May 2025 to 27 April 2026 are wrong at Google and are marked.
 Exit code: 0 read, 2 could not tell.`;
 
-/** Google counted these wrongly. Clicks were not touched. https://support.google.com/webmasters/answer/6211453 */
-const BAD = ['2025-05-13', '2026-04-27'];
 /** Used without a network, and for what the public list no longer holds. Read on 24 December 2026. */
 const UPDATES = [
   ['March 2025 core update', '2025-03-13', '2025-03-27'],
@@ -33,164 +33,6 @@ const UPDATES = [
   ['December 2026 spam update', '2026-12-08', '2026-12-09'],
 ];
 const FEED = 'https://status.search.google.com/incidents.json';
-
-const DAY = 864e5;
-const plus = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
-const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
-const total = (list, key) => list.reduce((sum, x) => sum + x[key], 0);
-const mean = (list) => list.reduce((a, b) => a + b, 0) / (list.length || 1);
-const percent = (a, b) => (b ? `${a >= b ? '+' : ''}${Math.round((100 * (a - b)) / b)}%` : 'new');
-const num = (n) => Math.round(n).toLocaleString('en-US');
-
-// ---------- reading ----------
-
-function csv(text) {
-  const rows = [];
-  let row = [''];
-  let quoted = false;
-  const mark = (text.split('\n')[0].match(/\t/g) ?? []).length
-    ? '\t'
-    : (text.split('\n')[0].match(/;/g) ?? []).length > (text.split('\n')[0].match(/,/g) ?? []).length
-      ? ';'
-      : ',';
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') row[row.length - 1] += text[++i];
-      else if (c === '"') quoted = false;
-      else row[row.length - 1] += c;
-    } else if (c === '"') quoted = true;
-    else if (c === mark) row.push('');
-    else if (c === '\n') {
-      rows.push(row);
-      row = [''];
-    } else if (c !== '\r') row[row.length - 1] += c;
-  }
-  if (row.length > 1 || row[0]) rows.push(row);
-  return rows;
-}
-
-/** Search Console writes the names of the columns in the language of the user. The first that fits counts. */
-const COLUMNS = [
-  ['ctr', /^ctr|taux de clic|percentuale di clic|click.?through/i],
-  ['clicks', /cli[ckq]|kli[ck]|clic|クリック|क्लिक|клик|点击|點擊|클릭|tıkla/i],
-  ['impressions', /impres|表示|इंप्रेशन|weergaven|vertoning|wyświetl|показ|展示|曝光|노출|gösterim|tayangan/i],
-  ['position', /posi[tzcs]|pozy|順位|स्थिति|позиц|排名|순위|konum/i],
-  ['date', /^(date|day|datum|tag|fecha|día|jour|data|giorno|日付|日期|तारीख|дата|날짜|tarih|tanggal)$/i],
-  ['page', /page|seite|página|url|pagin|ページ|पेज|stron|страниц|网页|網頁|페이지|sayfa|halaman/i],
-  [
-    'query',
-    /quer|suchanfrag|consulta|requ[êe]te|search term|ricerca|クエリ|क्वेरी|zoekopdracht|zapytan|запрос|查询|查詢|검색어|sorgu|kueri/i,
-  ],
-  ['country', /country|land|país|pays|paese|国|देश|kraj|стран|국가|ülke|negara/i],
-  ['device', /device|gerät|dispositi|appareil|デバイス|डिवाइस|apparaat|urządz|устройств|设备|裝置|기기|cihaz|perangkat/i],
-];
-const LISTS = ['date', 'page', 'query', 'country', 'device'];
-const COUNTS = ['clicks', 'impressions'];
-
-/** Numbers like 1,234 or 1.234 or 1’234 or 1,23,456 or 12,3 %. NaN when it is none. */
-function number(text, whole) {
-  const t = String(text ?? '').replace(/[%\s]/g, '');
-  if (whole) return Number(t.replace(/^(\d+)\.0$/, '$1').replace(/[.,'’]/g, ''));
-  return Number(t.replace(/,(?=\d{1,2}$)/, '.').replace(/[,'’]/g, ''));
-}
-
-/** Days as 2026-11-28, also when a spreadsheet wrote them in another way. 03/04/2026 has two meanings, so the whole column decides. */
-export function isoDates(values) {
-  const list = values.map((v) => String(v).trim());
-  const all = (pattern) => (list.every((v) => pattern.test(v)) ? list.map((v) => pattern.exec(v).slice(1)) : null);
-  const write = (rows) => rows.map(([y, m, d]) => `${y.padStart(4, '20')}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`);
-  const yearFirst = all(/^(\d{4})[-/.]?(\d{1,2})[-/.]?(\d{1,2})(?:T.*)?$/);
-  if (yearFirst) return write(yearFirst);
-  const german = all(/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d\d)$/);
-  if (german) return write(german.map(([d, m, y]) => [y, m, d]));
-  const slashes = all(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4}|\d\d)$/);
-  if (slashes) {
-    const dayFirst = slashes.some(([a]) => a > 12);
-    const monthFirst = slashes.some(([, b]) => b > 12);
-    if (dayFirst !== monthFirst) return write(slashes.map(([a, b, y]) => (dayFirst ? [y, b, a] : [y, a, b])));
-  }
-  if (all(/^([a-z]{3,9})\.? \d{1,2}, \d{4}$/i)) return list.map((v) => new Date(`${v} UTC`).toISOString().slice(0, 10));
-  throw new Error(`the dates must look like 2026-11-28. In the file: ${list.slice(0, 3).join(', ')}`);
-}
-
-/** An export has five columns in the same order in every language: the list, clicks, impressions, CTR, position. */
-function byPlace(head, [first]) {
-  if (head.length !== 5 || !first || !/%/.test(first[3]) || !first.slice(1).every((cell) => !Number.isNaN(number(cell)))) return null;
-  const list = /^[\d./-]{8,10}$/.test(first[0]) ? 'date' : /^https?:/.test(first[0]) ? 'page' : 'query';
-  return [list, 'clicks', 'impressions', 'ctr', 'position'];
-}
-
-export function readRows(text, dims) {
-  if (/^\s*[[{]/.test(text)) {
-    const data = JSON.parse(text);
-    const list = Array.isArray(data) ? data : (data.rows ?? []);
-    if (list[0]?.keys && !dims) throw usageError('rows of the API need --dims, for example --dims date,page');
-    const names = dims?.split(',').map((d) => d.trim());
-    const rows = list.map((row) => ({
-      ...Object.fromEntries((row.keys ?? []).map((k, i) => [names[i], k])),
-      ...row,
-      clicks: Number(row.clicks) || 0,
-      impressions: Number(row.impressions) || 0,
-      position: Number(row.position) || 0,
-    }));
-    return withDates({ has: Object.keys(rows[0] ?? {}).filter((k) => LISTS.includes(k)), rows, notes: [] });
-  }
-  const [head, ...lines] = csv(text);
-  const body = lines.filter((r) => r.length >= head.length - 1 && r[0]);
-  const notes = [];
-  let found = head.map((name) => COLUMNS.find(([, re]) => re.test(name.trim()))?.[0]);
-  if (!found.includes('clicks') || !found.some((f) => LISTS.includes(f))) {
-    found = byPlace(head, body);
-    if (!found) return { has: [], rows: [], notes, head };
-    notes.push(`the names of the columns are unknown, so they were read by their place: ${head.join(', ')}`);
-  }
-  // A comparison has each number twice: this period, then the one before.
-  const compared = found.filter((name) => name === 'clicks').length > 1;
-  const earlierFirst = compared && /prev|vorher|vorig|anterior|préc|precedent|poprzedn|前/i.test(head[found.indexOf('clicks')]);
-  const names = found.map((name, i) => {
-    const turn = found.slice(0, i).filter((other) => other === name).length;
-    if (!name || turn > 1) return null;
-    return !LISTS.includes(name) && (turn === 1) !== earlierFirst ? `before_${name}` : name;
-  });
-  let strange = 0;
-  const cell = (name, value) => {
-    if (LISTS.includes(name)) return value;
-    const n = number(
-      value,
-      COUNTS.some((c) => name.endsWith(c)),
-    );
-    if (Number.isNaN(n)) strange += 1;
-    return n || 0;
-  };
-  const rows = body.map((r) => Object.fromEntries(names.flatMap((name, i) => (name ? [[name, cell(name, r[i])]] : []))));
-  if (strange) notes.push(`${strange} cells are no number and count as 0`);
-  return withDates({ has: found.filter((f) => LISTS.includes(f)), rows, notes, compared });
-}
-
-function withDates(file) {
-  if (file.has.includes('date') && file.rows.length) {
-    const dates = isoDates(file.rows.map((row) => row.date));
-    for (const [i, row] of file.rows.entries()) row.date = dates[i];
-  }
-  return file;
-}
-
-/** Two exports by day with the same columns are one file in two parts. A row that stands in both counts once. */
-export function joinDated(files) {
-  const joined = new Map();
-  for (const [i, file] of files.entries()) {
-    const key = file.has.includes('date') ? file.has.join() : i;
-    const known = joined.get(key);
-    if (!known) joined.set(key, file);
-    else {
-      const rowKey = (row) => file.has.map((name) => row[name]).join('\n');
-      known.rows = [...new Map([...known.rows, ...file.rows].map((row) => [rowKey(row), row])).values()];
-      known.notes = [...known.notes, ...file.notes];
-    }
-  }
-  return [...joined.values()];
-}
 
 // ---------- updates of Google ----------
 
@@ -227,15 +69,16 @@ function byDay(rows) {
   const map = new Map();
   for (const r of rows) {
     const d = r.date;
-    const x = map.get(d) ?? { date: d, clicks: 0, impressions: 0, weight: 0 };
+    const x = map.get(d) ?? { date: d, clicks: 0, impressions: 0, weight: 0, placed: 0 };
     x.clicks += r.clicks;
     x.impressions += r.impressions;
-    x.weight += (r.position || 0) * r.impressions;
+    x.weight += r.position * r.impressions;
+    if (r.position) x.placed += r.impressions;
     map.set(d, x);
   }
   return [...map.values()]
     .sort((a, b) => a.date.localeCompare(b.date))
-    .map((x) => ({ ...x, position: x.impressions ? x.weight / x.impressions : 0 }));
+    .map((x) => ({ ...x, position: x.placed ? x.weight / x.placed : 0 }));
 }
 
 /** Days that the file leaves out: a short gap gets the values of the week before, a long one means no clicks. Only for finding steps. */
@@ -302,17 +145,11 @@ export function findSteps(days) {
   return { change: null, ended: [] };
 }
 
-const groupOf = (page) => {
-  const path = URL.parse(page)?.pathname ?? page;
-  const [first] = path.split('/').filter(Boolean);
-  return !first ? '/' : path.split('/').filter(Boolean).length > 1 ? `/${first}/...` : `/${first}`;
-};
-
 export async function readTraffic(files, { on, brand, offline } = {}) {
   const r = report();
   const facts = {};
-  for (const note of files.flatMap((f) => f.notes)) r.look('the file', note);
   const dated = files.filter((f) => f.has.includes('date'));
+  for (const note of dated.flatMap((f) => f.notes)) r.look('the file', note);
   const daily = dated.sort((a, b) => a.has.length - b.has.length)[0];
 
   if (daily) {
@@ -343,7 +180,7 @@ export async function readTraffic(files, { on, brand, offline } = {}) {
     const part = (start, size) => series.filter((x) => x.date >= start && x.date < plus(start, size));
     const line = (name, now, then) => {
       const wrong = [now, then].some((p) => p[0].date <= BAD[1] && p.at(-1).date >= BAD[0]);
-      const pos = (p) => total(p, 'weight') / (total(p, 'impressions') || 1);
+      const pos = (p) => total(p, 'weight') / (total(p, 'placed') || 1);
       facts[name] =
         `clicks ${num(total(now, 'clicks'))} against ${num(total(then, 'clicks'))} (${percent(total(now, 'clicks'), total(then, 'clicks'))})${wrong ? '' : `, impressions ${percent(total(now, 'impressions'), total(then, 'impressions'))}, position ${pos(now).toFixed(1)} against ${pos(then).toFixed(1)}`}`;
       if (wrong) {
@@ -430,71 +267,12 @@ export async function readTraffic(files, { on, brand, offline } = {}) {
     }
   }
 
-  // Lists without dates
-  for (const f of files.filter((x) => x.has.length && !x.has.includes('date'))) {
-    const clicks = total(f.rows, 'clicks');
-    const name = `${f.has.join(' and ')} (${f.rows.length} rows)`;
-    facts[name] = `${num(clicks)} clicks, ${num(total(f.rows, 'impressions'))} impressions`;
-    if (f.compared) {
-      const then = total(f.rows, 'before_clicks');
-      facts[name] += `. In the period before: ${num(then)} clicks (${percent(clicks, then)})`;
-      const moved = f.rows.map((x) => ({ x, diff: x.clicks - x.before_clicks })).filter(({ diff }) => diff);
-      facts['largest changes'] = moved
-        .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))
-        .slice(0, 10)
-        .map(({ x }) => `${f.has.map((h) => x[h]).join(', ')}: ${num(x.before_clicks)} -> ${num(x.clicks)} clicks`);
-    }
-    if (f.has.includes('query') && !f.has.includes('page')) {
-      if (brand) {
-        const re = new RegExp(brand, 'i');
-        const own = f.rows.filter((x) => re.test(x.query));
-        facts['brand queries'] = `${num(total(own, 'clicks'))} of ${num(clicks)} clicks`;
-      }
-      const leads = f.rows
-        .filter((x) => x.position >= 4 && x.position <= 20 && x.impressions >= 100 && !(brand && new RegExp(brand, 'i').test(x.query)))
-        .sort((a, b) => b.impressions - a.impressions)
-        .slice(0, 10);
-      if (leads.length)
-        r.info(
-          'queries near the top',
-          'leads, no proof: open the results page of each before you change something',
-          leads.map((x) => `${x.query}: position ${x.position.toFixed(1)}, ${num(x.impressions)} impressions, ${num(x.clicks)} clicks`),
-        );
-    }
-    if (f.has.includes('query') && f.has.includes('page')) {
-      const by = new Map();
-      for (const row of f.rows) by.set(row.query, [...(by.get(row.query) ?? []), row]);
-      const pairs = [...by]
-        .map(([q, list]) => [q, list, total(list, 'impressions')])
-        .filter(([, list, sum]) => sum >= 100 && list.filter((x) => x.impressions >= sum * 0.2).length > 1)
-        .sort((a, b) => b[2] - a[2]);
-      if (pairs.length)
-        r.look(
-          'two pages for one query',
-          'no fault by itself. Act if both do the same job, both stand low, or the wrong one wins',
-          pairs.map(
-            ([q, list]) =>
-              `${q}: ${list
-                .sort((a, b) => b.impressions - a.impressions)
-                .slice(0, 3)
-                .map(
-                  (x) =>
-                    `${URL.parse(x.page)?.pathname ?? x.page} (position ${x.position.toFixed(1)}, ${num(x.impressions)} impressions, ${num(x.clicks)} clicks)`,
-                )
-                .join('; ')}`,
-          ),
-        );
-      else r.pass('no query with two pages');
-    }
+  const lists = files.filter((x) => !x.has.includes('date'));
+  if (lists.length) {
+    const more = readLists(lists, { brand });
+    Object.assign(facts, more.facts);
+    r.items.push(...more.findings);
   }
-  const only = files.filter((x) => x.has.length === 1).map((x) => x.has[0]);
-  if (only.includes('query') && only.includes('page') && !files.some((f) => f.has.includes('query') && f.has.includes('page')))
-    r.open(
-      'which page showed for which query',
-      'two separate lists cannot tell. In Search Console click the query, then open the Pages tab, or ask the API for query and page together',
-    );
-  if (files.some((f) => f.has.includes('query')))
-    r.open('hidden queries', 'Search Console leaves out rare searches, so the rows by query can add up to less than the total');
   return { facts, findings: r.items };
 }
 
@@ -505,17 +283,11 @@ await runMain(
   async (values, names) => {
     if (!names.length) throw usageError('which file?');
     if (values.on && !/^\d{4}-\d\d-\d\d$/.test(values.on)) throw usageError('--on needs a date like 2026-11-26');
-    const read = names.map((name) => ({ name, ...readRows(readText(name), values.dims) }));
-    const files = joinDated(read.filter((f) => f.rows.length && f.has.length));
-    if (!files.length)
-      throw new Error(
-        `no file has a column for clicks and one for dates, pages or queries. The first line says: ${read.map((f) => f.head?.join(', ')).join(' | ')}`,
-      );
+    const files = openLists(names, values.dims);
     const { facts, findings } = await readTraffic(files, values);
     if (values.json) console.log(JSON.stringify({ facts, findings }, null, 2));
     else {
-      for (const [name, value] of Object.entries(facts))
-        say(Array.isArray(value) ? `${name}:\n${value.map((v) => `  ${v}`).join('\n')}` : `${name}: ${value}`);
+      printFacts(facts);
       printReport(findings, { evidence: 10 });
     }
   },
