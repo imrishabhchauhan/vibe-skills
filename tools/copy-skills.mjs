@@ -1,4 +1,4 @@
-// The skills folder holds copies of five released skills. They are changed in their own projects, never here.
+// The skills folder holds copies of six released skills. They are changed in their own projects, never here.
 //   node tools/copy-skills.mjs            take the newest release of each skill
 //   node tools/copy-skills.mjs --check    are the copies the same as the release that they name? Exit 1 if not
 //   node tools/copy-skills.mjs --local    take them from the folders beside this one, to test before a release
@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SKILLS = ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo'];
+export const SKILLS = ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo', 'vibe-researcher'];
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const address = (skill) => `https://github.com/imrishabhchauhan/${skill}.git`;
 

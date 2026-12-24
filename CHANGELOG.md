@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+New: Vibe Researcher 1.0.0. It reads any link with all its comments and researches at three levels. The five other skills name it.
+
 ## 1.3.6
 
 Vibe UI 1.2.1: one false alarm less in `look.mjs`.

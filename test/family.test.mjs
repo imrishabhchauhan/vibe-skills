@@ -1,4 +1,4 @@
-// The five skills must work beside each other: every skill names the four others, and no sentence stands in two of them.
+// The six skills must work beside each other: every skill names the five others, and no sentence stands in two of them.
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ const folder = (skill) => join(root, 'skills', skill);
 const work = mkdtempSync(join(tmpdir(), 'family-test-'));
 after(() => rmSync(work, { recursive: true, force: true }));
 
-test('exactly these five skills are here, each with its map, its license and a version', () => {
+test('exactly these six skills are here, each with its map, its license and a version', () => {
   assert.deepEqual(readdirSync(join(root, 'skills')).sort(), [...SKILLS].sort());
   for (const skill of SKILLS) {
     assert.match(versionOf(folder(skill)), /^\d+\.\d+\.\d+$/);
@@ -20,7 +20,7 @@ test('exactly these five skills are here, each with its map, its license and a v
   }
 });
 
-test('each skill says where it ends and names the four others', () => {
+test('each skill says where it ends and names the five others', () => {
   for (const skill of SKILLS) {
     const border = /^\*\*Where this skill ends.*$/m.exec(readFileSync(join(folder(skill), 'SKILL.md'), 'utf8'))?.[0] ?? '';
     for (const name of SKILLS)

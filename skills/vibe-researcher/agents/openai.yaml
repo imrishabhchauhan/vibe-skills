@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe Researcher'
+  short_description: 'Open any link with its comments and research at three levels'
+  default_prompt: 'Use $vibe-researcher to read this link with all its comments and tell me what is useful in it.'

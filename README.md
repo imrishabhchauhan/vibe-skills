@@ -1,6 +1,6 @@
 # Vibe Skills
 
-Five skills for AI agents that build products. One command installs all of them. Each one has its own job, and they pass work to each other.
+Six skills for AI agents that build products. One command installs all of them. Each one has its own job, and they pass work to each other.
 
 | Skill                                                                    | It helps with                                                                                                                                      | You say                                                                        |
 | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -9,6 +9,7 @@ Five skills for AI agents that build products. One command installs all of them.
 | [Vibe Security](https://github.com/imrishabhchauhan/vibe-security)       | Who can open what, sign-in and staff, payments, servers and packages, leaked keys, a check before you go live, a plan for years                    | "Can other customers open this?" "What must we decide now for later?"          |
 | [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting) | Sales pages, ads, emails, chat messages, video scripts, posters, articles, slides, posts                                                           | "Write the sales page." "This sounds like AI."                                 |
 | [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo)                 | Google, Maps and AI answers: audits, lost visits, Search Console and Analytics numbers, articles, the best places to be listed, print and QR codes | "Why is our page not on Google?" "What do these numbers say?"                  |
+| [Vibe Researcher](https://github.com/imrishabhchauhan/vibe-researcher)   | Any link with all its comments, what people say about a tool, comparisons, viral posts, three levels of depth                                      | "Read this post and tell me what is useful." "Is this tool good?"              |
 
 They work in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format.
 
@@ -18,7 +19,7 @@ They work in Claude Code, Codex and other agents that read the [Agent Skills](ht
 
 ```text
 Install the skills from https://github.com/imrishabhchauhan/vibe-skills for all my projects.
-Then tell me in five lines when each one starts.
+Then tell me in six lines when each one starts.
 ```
 
 **With one command.** `-g` means all your projects. Leave it out to install in the current project only.
@@ -27,7 +28,7 @@ Then tell me in five lines when each one starts.
 npx skills add imrishabhchauhan/vibe-skills -g
 ```
 
-**As a Claude Code plugin.** One plugin with all five skills.
+**As a Claude Code plugin.** One plugin with all six skills.
 
 ```bash
 claude plugin install vibe-skills --marketplace imrishabhchauhan/vibe-skills
@@ -37,18 +38,18 @@ claude plugin install vibe-skills --marketplace imrishabhchauhan/vibe-skills
 
 Start a new session after the install. The scripts need Node 22 or later.
 
-Did you install one of the five before? Remove the single one first, or the agent sees it twice.
+Did you install one of the six before? Remove the single one first, or the agent sees it twice.
 
 <details>
 <summary>Update, remove, and notes for agents</summary>
 
-|                    | Update                                         | Remove                                                                                  |
-| ------------------ | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `npx skills`       | `npx skills update -g`                         | `npx skills remove vibe-ui vibe-performance vibe-security vibe-copywriting vibe-seo -g` |
-| Claude Code plugin | `claude plugin update vibe-skills@vibe-family` | `claude plugin uninstall vibe-skills@vibe-family`                                       |
-| Claude app         | Upload the new zip                             | Remove it in Plugins                                                                    |
+|                    | Update                                         | Remove                                                                                                  |
+| ------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `npx skills`       | `npx skills update -g`                         | `npx skills remove vibe-ui vibe-performance vibe-security vibe-copywriting vibe-seo vibe-researcher -g` |
+| Claude Code plugin | `claude plugin update vibe-skills@vibe-family` | `claude plugin uninstall vibe-skills@vibe-family`                                                       |
+| Claude app         | Upload the new zip                             | Remove it in Plugins                                                                                    |
 
-If you are an agent that installs this for a user, run `npx -y skills add imrishabhchauhan/vibe-skills -g -y`. It asks no questions. Then check that five folders with a `SKILL.md` are where the command says, and tell the user to start a new session.
+If you are an agent that installs this for a user, run `npx -y skills add imrishabhchauhan/vibe-skills -g -y`. It asks no questions. Then check that six folders with a `SKILL.md` are where the command says, and tell the user to start a new session.
 
 </details>
 
@@ -56,22 +57,23 @@ You need only one? Each skill has its own project with its own install command. 
 
 ## How they work together
 
-- **One job, one owner.** Each skill names the four others and says where its own work ends. Where two touch the same thing, one decides. A check on every change looks for a missing name and for a sentence that stands in two skills.
+- **One job, one owner.** Each skill names the five others and says where its own work ends. Where two touch the same thing, one decides. A check on every change looks for a missing name and for a sentence that stands in two skills.
 - **A job with several sides starts several,** in an order that fits:
 
-| Job                                  | Who does what, in this order                                                                                                                                                                                                      |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A new public page                    | Vibe SEO: what people search, the address, what the page must answer. Vibe Copywriting: the sentences. Vibe UI: the order, the look, the form. Vibe Performance: measures it when the look stands. Vibe SEO: reads the built page |
-| An article                           | Vibe SEO: is it worth writing, and what must it answer. Vibe Copywriting: writes it                                                                                                                                               |
-| Sign-in, payments, uploads           | Vibe Security: what is allowed and what a message may reveal. Vibe UI: the screens and their words. Vibe Copywriting: the emails and SMS                                                                                          |
-| A new design for an old site         | Vibe UI: the look. Vibe SEO: which addresses, titles and texts must stay                                                                                                                                                          |
-| "It is slow and ugly"                | Vibe Performance: speed first. Vibe UI: the look                                                                                                                                                                                  |
-| "Check everything before we go live" | Each skill that fits. You get one list: each fault once, the worst first                                                                                                                                                          |
+| Job                                   | Who does what, in this order                                                                                                                                                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A new public page                     | Vibe SEO: what people search, the address, what the page must answer. Vibe Copywriting: the sentences. Vibe UI: the order, the look, the form. Vibe Performance: measures it when the look stands. Vibe SEO: reads the built page |
+| An article                            | Vibe SEO: is it worth writing, and what must it answer. Vibe Copywriting: writes it                                                                                                                                               |
+| "What should we build or write next?" | Vibe Researcher: what people ask for and complain about. Then the skill for the work: Vibe Copywriting, Vibe SEO or Vibe UI                                                                                                       |
+| Sign-in, payments, uploads            | Vibe Security: what is allowed and what a message may reveal. Vibe UI: the screens and their words. Vibe Copywriting: the emails and SMS                                                                                          |
+| A new design for an old site          | Vibe UI: the look. Vibe SEO: which addresses, titles and texts must stay                                                                                                                                                          |
+| "It is slow and ugly"                 | Vibe Performance: speed first. Vibe UI: the look                                                                                                                                                                                  |
+| "Check everything before we go live"  | Each skill that fits. You get one list: each fault once, the worst first                                                                                                                                                          |
 
 - **They also work alone.** If one of them is missing, the agent does that part with what it knows.
-- **Your rules win.** Each skill reads your project's rules first, then your own file, for example `~/.vibe-ui/TASTE.md`, `~/.vibe-copywriting/VOICE.md` or `~/.vibe-seo/SITE.md`.
+- **Your rules win.** Each skill reads your project's rules first, then your own file, for example `~/.vibe-ui/TASTE.md`, `~/.vibe-copywriting/VOICE.md`, `~/.vibe-seo/SITE.md` or `~/.vibe-researcher/SOURCES.md`.
 
-We checked this on 24 December 2026 with Claude Opus 5.6 and all five installed. We sent 86 plain requests, one run each, and named no skill:
+We checked this on 24 December 2026 with Claude Opus 5.6 and the first five installed. We sent 86 plain requests, one run each, and named no skill:
 
 | Requests                                                  | Result                                                                                                                                      |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -80,21 +82,23 @@ We checked this on 24 December 2026 with Claude Opus 5.6 and all five installed.
 
 The one that was missed: "My React app with Vite shows an empty preview when I share a link in WhatsApp."
 
+Vibe Researcher came later that day. With all six installed, 9 more requests gave 9 right results: it started on five and stayed out of four.
+
 Small models often do not start a skill by themselves. Call it by name there, for example `/vibe-ui`.
 
 ## Do they help?
 
-A strong model already knows most of this. Each skill keeps only what models leave out or get wrong, and its project shows the measurement, also where it did not help: [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui#does-it-help), [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance#does-it-help), [Vibe Security](https://github.com/imrishabhchauhan/vibe-security#does-it-help), [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting#does-it-help), [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo#does-it-help).
+A strong model already knows most of this. Each skill keeps only what models leave out or get wrong, and its project shows the measurement, also where it did not help: [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui#does-it-help), [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance#does-it-help), [Vibe Security](https://github.com/imrishabhchauhan/vibe-security#does-it-help), [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting#does-it-help), [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo#does-it-help), [Vibe Researcher](https://github.com/imrishabhchauhan/vibe-researcher#does-it-help).
 
 ## Contributing
 
-This project holds copies of the released skills. Changes to a skill go into its own project. Here you find only the package and the checks that all five fit together.
+This project holds copies of the released skills. Changes to a skill go into its own project. Here you find only the package and the checks that all six fit together.
 
 ```bash
 npm install
 npm run update   # copy the newest release of each skill
 npm run check    # the copies are equal to the releases
-npm test         # five skills, each names the others, no sentence in two of them
+npm test         # six skills, each names the others, no sentence in two of them
 ```
 
 ## License
