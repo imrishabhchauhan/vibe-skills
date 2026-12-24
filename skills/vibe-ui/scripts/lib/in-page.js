@@ -904,10 +904,16 @@ globalThis.__vibe = (() => {
     }
 
     // Buttons with less room at the sides than their height asks for, and rows of icons without words
+    // Dots of a slider, pictures that open something and links to other sites (known logos) are no tools
+    const tool = (el) =>
+      !(el.host && el.host !== location.host) &&
+      box(el).width <= 64 &&
+      !el.querySelector('img, picture, video') &&
+      ((el.innerText ?? '').trim() || el.querySelector('svg, i, [class*=icon]'));
     for (const el of nodes) {
       if (!el.matches('button, a[href], [role=button]')) continue;
       if (iconOnly(el)) {
-        const row = iconNeighbors(el);
+        const row = tool(el) ? iconNeighbors(el).filter(tool) : [];
         if (
           row.length >= 4 &&
           el.compareDocumentPosition(row[0]) & Node.DOCUMENT_POSITION_FOLLOWING &&

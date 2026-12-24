@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 # Vibe UI
 

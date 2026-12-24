@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.6
+
+Vibe UI 1.2.1: one false alarm less in `look.mjs`.
+
 ## 1.3.5
 
 Vibe UI 1.2.0: after the first draft of a screen the agent goes once through a dozen habits that make it look generated, and `look.mjs` lists six of them.
