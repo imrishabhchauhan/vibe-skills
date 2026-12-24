@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+Vibe Security 1.1.2: SSH without an open door, and add-ons for coding agents.
+
 ## 1.3.1
 
 Vibe Security 1.1.1: two corrections on payments and CSV files.
