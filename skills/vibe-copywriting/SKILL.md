@@ -4,7 +4,7 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 # Vibe Copywriting
 
@@ -33,7 +33,7 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 1. **Keep every line that works,** with its warmth and its own idea. The files are a check list, not a style.
 2. **Change a line only for a reason:** the reader is misled or slowed down, hears the same thing twice in one view, a statement has no source, a limit is broken, or a part cannot go out as it is.
 3. **Check the facts, sentence by sentence:** where does the user say this? An effect ("so nothing is forgotten"), a reason, an example or an offer of help that you added goes out. Each fact of the user stands. Ask only for what changes the text and cannot be found: at most 3 questions, all at once. Without a chat, make the text complete without the missing fact, and ask below it.
-4. **Run the script,** then the Prove list of the file. Fix and check again.
+4. **Run the script,** then the Prove list of the file. Fix and check again. After a rewrite or a cut, save the old text too and add `--against`: it lists what was lost and what is new.
 5. **Hand over the text first,** ready to go out. Then up to three lines: what to check, what is missing. Nothing extra: no list of what you cut, no report about the script.
 
 ## 3. True and fair
@@ -71,6 +71,7 @@ It is in this skill's folder, not in the project: run `node <folder of this file
 |---|---|
 | `node scripts/copy-check.mjs text.md` | Long sentences, machine patterns, repeated facts, leftover placeholders |
 | `node scripts/copy-check.mjs text.md --channel email` | The same, and the limits of each part. `--channels` lists all names and how to mark the parts |
+| `node scripts/copy-check.mjs text.md --against old.md` | Also numbers, prices, dates, links, quotes, conditions and "not" that the old text has and the new one lost, and numbers that are new |
 | `node scripts/copy-check.mjs text.md --words FILE` | Also words that the user does not want, one pattern per line |
 
 Exit code 1 means that there is something to look at, 2 that the script could not tell: that is not a pass. A hit in a quote or a product name is fine; say so. "Clear" does not mean that the text is good.

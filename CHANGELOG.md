@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+Vibe Copywriting 1.2.0: after a rewrite it lists lost and new facts, and it finds chat leftovers.
+
 ## 1.4.0
 
 New: Vibe Researcher 1.0.0. It reads any link with all its comments and researches at three levels. The five other skills name it.

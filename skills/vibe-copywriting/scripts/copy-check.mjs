@@ -9,6 +9,7 @@ const USAGE = `Usage: node copy-check.mjs <text file, or - for standard input> [
   --channels          list the channels, their parts and how to mark them in the file
   --max-words N       limit for the whole text, or for the body in email and whatsapp
   --max-sentence N    longest sentence in words (20)
+  --against OLD       compare with the text before the rewrite: what was lost, what is new
   --words FILE        your own unwanted words, one pattern per line. "bad => good" shows the good one. # starts a comment
   --year YYYY         year for dates without one, to check that the weekday fits
   --read-alone        slides that are sent and read without a speaker: 45 words each instead of 20
@@ -46,6 +47,9 @@ const RULES = {
   'emoji-list': ['a list with an emoji on every line', 'write two or three sentences'],
   threes: ['many groups of three', 'keep the one thing that matters'],
   'vague-button': ['does not say what the reader gets', 'name the result: "Create your website"'],
+  chatbot: ['an answer to the person who asked an AI, not to the reader', 'take it out'],
+  'lost-fact': ['the old text says this and the new one does not', 'put it back, or tell the user that it left'],
+  'added-fact': ['the old text does not say this', 'show where it comes from, or take it out'],
   unwanted: ['on your own list', 'use your own word'],
 };
 
@@ -62,6 +66,9 @@ const PATTERNS = [
   ['surprise', /\b(?:it )?turns out\b|\bI (?:did not|didn['’]t|never) (?:expect|think|thought|imagine)\w*|\blittle did\b/gi],
   ['tail', /, (?:helping|making|allowing|giving|ensuring|enabling|letting|empowering) (?:you|your|it|them|us|teams|everyone)\b[^.\n]*/gi],
   ['tail', /, so (?:that )?you can (?:relax|focus|enjoy|rest|get on|stop worrying)\b[^.\n]*/gi],
+  ['tail', /\b(?:let that sink in|read that again)\b/gi],
+  ['chatbot', new RegExp(`${START}(?:(?:That['’]s a |What a )?(?:great|good|excellent) question\\b|Certainly!|Absolutely!|You['’]re absolutely right|Sure(?:!|, here))`, 'gim')],
+  ['chatbot', /\bI hope this helps\b|\bas an AI\b(?: (?:language )?model\b|,)|\bhere(?:['’]s| is) (?:a|the|your) (?:comprehensive|polished|refined|revised|rewritten|improved) (?:version|draft|text|copy|post|email|article|breakdown|overview|guide|summary)\b/gi],
   ['empty', /\b(?:in today['’]s|look no further|say goodbye to|next[- ]level|all-in-one|one-stop|game[- ]chang\w+|cutting-edge|world-class|unlock\w*|unleash\w*|elevate\w*|supercharge\w*|seamless\w*|effortless\w*|leverag\w+|empower\w*|transformative|delve\w*|tapestry|vibrant|holistic|we['’]ve got you covered|the future of)\b/gi],
   ['empty', new RegExp(`${START}(?:Welcome to|Discover the|Are you ready|Introducing)\\b`, 'gm')],
   ['no-name', /\b(?:studies|research|experts|scientists|surveys) (?:shows?|says?|agrees?|proves?|suggests?|confirms?)\b/gi],
@@ -233,9 +240,65 @@ const stem = (word) =>
     .replace(/(?:ing|ed|es|s)$/, '');
 const meaning = (text) => new Set(wordsIn(text).map((w) => w.toLowerCase()).filter((w) => !STOP.has(w)).map(stem)); // prettier-ignore
 
+// ---------- old and new ----------
+
+const NUMBER_WORDS = 'three four five six seven eight nine ten eleven twelve'.split(' ');
+const CURRENCIES = { '€': '€', euro: '€', euros: '€', eur: '€', $: '$', dollar: '$', dollars: '$', usd: '$', '£': '£', pound: '£', pounds: '£', gbp: '£', '₹': '₹', rupee: '₹', rupees: '₹', rs: '₹', inr: '₹' }; // prettier-ignore
+const MONEY = '€|\\$|£|₹|euros?|eur|dollars?|usd|pounds?|gbp|rupees?|rs|inr';
+const AMOUNT = new RegExp(
+  `(?:(?<![\\p{L}])(${MONEY})\\.?\\s?)?(\\d+(?:[.,:]\\d+)*)(?:\\s?(%|percent\\b|per cent\\b)|\\s?(${MONEY})(?![\\p{L}]))?`,
+  'giu',
+);
+const LINK = /https?:\/\/[^\s)>\]"”]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+/** Words that change what somebody may expect or has to do. */
+const CONDITIONS = ['unless', 'except', 'must', 'only', 'until', 'up to', 'at least', 'at most', 'may', 'might', 'probably'];
+const NEGATION = /\b(?:not|no|never|nobody|nothing|none|without|cannot)\b|n['’]t\b/gi;
+
+/** What a rewrite has to keep, each with the words and the line where it stands. */
+export function factsIn(text) {
+  const facts = new Map();
+  const add = (key, shown, line) => facts.has(key) || facts.set(key, { shown, line });
+  let negations = 0;
+  text
+    .replaceAll('\r\n', '\n')
+    .split('\n')
+    .forEach((raw, i) => {
+      const at = i + 1;
+      for (const [link] of raw.matchAll(LINK)) add(`link ${link.replace(/[.,;:!?]+$/, '')}`, link.replace(/[.,;:!?]+$/, ''), at);
+      const line = visible(raw).replace(LINK, ' ');
+      for (const [hit, before, digits, share, after] of line.matchAll(AMOUNT)) {
+        const plain = digits.replace(/,(?=\d{2,3}(?!\d))/g, '').replace(/^(\d+)\.0+$/, '$1');
+        const unit = share ? '%' : (CURRENCIES[(before ?? after ?? '').toLowerCase()] ?? '');
+        add(`number ${plain}${unit}`, hit.trim(), at);
+      }
+      for (const [word] of line.matchAll(new RegExp(`\\b(?:${NUMBER_WORDS.join('|')})\\b`, 'gi')))
+        add(`number ${NUMBER_WORDS.indexOf(word.toLowerCase()) + 3}`, word, at);
+      for (const [hit] of line.matchAll(new RegExp(`\\b(?:${DAYS.join('|')})\\b`, 'gi'))) add(`day ${hit.toLowerCase()}`, hit, at);
+      for (const [hit, a, b] of line.matchAll(new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)? (?:of )?${MONTH}\\b|\\b${MONTH} \\d{1,2}\\b`, 'gi')))
+        add(`month ${(a ?? b).slice(0, 3).toLowerCase()}`, hit, at);
+      for (const [, said] of line.matchAll(/["“]([^"“”]{8,})["”]/g)) add(`quote ${said.replaceAll('’', "'").trim()}`, `"${said}"`, at);
+      for (const word of CONDITIONS)
+        if (new RegExp(`\\b${word}\\b`).test(line.replace(/^[A-Z]/, (c) => c.toLowerCase()))) add(`word ${word}`, word, at);
+      negations += (line.match(NEGATION) ?? []).length;
+    });
+  return { facts, negations };
+}
+
+function compare(before, after, add) {
+  const old = factsIn(before);
+  const now = factsIn(after);
+  const plain = (key) => key.replace(/[€$£₹]$/, '');
+  for (const [key, { shown, line }] of old.facts) if (!now.facts.has(key)) add('lost-fact', 1, `${shown} (line ${line} of the old text)`);
+  for (const [key, { shown, line }] of now.facts)
+    if (!old.facts.has(key) && !key.startsWith('word ') && !(plain(key) === key && old.facts.has(`${key}%`)))
+      add('added-fact', line, shown);
+  if (now.negations < old.negations)
+    add('lost-fact', 1, `"not", "no" or "never": ${old.negations} times in the old text, ${now.negations} in the new one`);
+}
+
 // ---------- checks ----------
 
-export function checkText(text, { channel: name, maxWords, maxSentence = 20, words = [], year, readAlone, skip = [] } = {}) {
+export function checkText(text, { channel: name, maxWords, maxSentence = 20, words = [], year, readAlone, against, skip = [] } = {}) {
   const [key, seconds] = (name ?? '').split(':');
   if (name && !CHANNELS[key])
     throw Object.assign(new Error(`there is no channel "${key}". Use --channels for the list`), { showUsage: true });
@@ -400,6 +463,8 @@ export function checkText(text, { channel: name, maxWords, maxSentence = 20, wor
   const threes = all.flatMap((l) => [...l.text.matchAll(/\b[a-z]+, [a-z]+,? and [a-z]+\b/gi)].map((m) => ({ line: l.line, hit: m[0] })));
   if (threes.length >= 3) add('threes', threes[0].line, `${threes.length} times, first ${quote(threes[0].hit)}`);
 
+  if (against !== undefined) compare(against, text, add);
+
   // The patterns know English. Without enough of it, "nothing found" would be a guess.
   const list = wordsIn(text).filter((w) => !/\d/.test(w));
   const english = list.filter((w) => STOP.has(w.toLowerCase())).length / (list.length || 1);
@@ -427,7 +492,7 @@ function main() {
   const flag = { type: 'boolean' };
   const { values: v, positionals } = parseArgs({
     allowPositionals: true,
-    options: { channel: text, channels: flag, 'max-words': text, 'max-sentence': text, words: text, year: text, 'read-alone': flag, skip: text, json: flag, help: { ...flag, short: 'h' } }, // prettier-ignore
+    options: { channel: text, channels: flag, against: text, 'max-words': text, 'max-sentence': text, words: text, year: text, 'read-alone': flag, skip: text, json: flag, help: { ...flag, short: 'h' } }, // prettier-ignore
   });
   if (v.help) return console.log(USAGE);
   if (v.channels) return console.log(listChannels());
@@ -442,6 +507,8 @@ function main() {
         .filter((l) => l && !l.startsWith('#'))
     : [];
   if (v.words && !words.length) throw new Error('your word list is empty');
+  const against = v.against === undefined ? undefined : readText(v.against);
+  if (against !== undefined && !against.trim()) throw new Error('the old text is empty');
   const result = checkText(readText(positionals[0]), {
     channel: v.channel,
     maxWords: number(v['max-words'], '--max-words'),
@@ -449,6 +516,7 @@ function main() {
     year: number(v.year, '--year'),
     readAlone: v['read-alone'],
     words,
+    against,
     skip,
   });
   const { counts, findings, unknownLanguage } = result;

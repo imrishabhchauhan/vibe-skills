@@ -35,6 +35,7 @@ Smoothing does more harm than a stiff sentence. These come through unchanged:
 | Tail | ", so you can relax", ", making it easy" | A full stop |
 | Threes everywhere | "fast, simple and secure" | The one that matters, with a number |
 | Label and colon on every bullet | "Quality: we ..." | Normal sentences, or a real table |
+| Talk to the person who asked | "Great question", "I hope this helps" | Nothing. The reader did not ask an AI |
 | Question as an opener | "Is your inbox full again?" | The answer |
 
 - One of them can be fine. Three in one text: write it again from the brief. Patching leaves the same rhythm.
@@ -52,5 +53,6 @@ Smoothing does more harm than a stiff sentence. These come through unchanged:
 
 ## Prove
 - `node scripts/copy-check.mjs FILE` lists these patterns with line numbers. It finds the form, not the quality: read each hit and decide.
+- After a rewrite: `--against OLD` shows each lost number, link, quote and "not", and each new number. It cannot see a changed opinion or a changed name: compare those yourself.
 - Underline every name for the product, the reader and the action. More than one name each fails.
 - Take out the last sentence of each paragraph. If nothing is lost, it stays out.
