@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+Vibe Security 1.1.1: two corrections on payments and CSV files.
+
 ## 1.3.0
 
 Built for a million users and twenty years. Vibe Security 1.1.0 has three new files: accounts and staff, servers and packages, and a plan for the long run with a risk round for each stage. The other four say in their own field what to decide now because it is hard to change later, and what can wait: Vibe UI 1.1.3, Vibe Performance 2.2.0, Vibe Copywriting 1.0.3, Vibe SEO 1.1.2.
