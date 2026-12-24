@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.2"
+  version: "1.1.3"
 ---
 # Vibe UI
 
@@ -43,7 +43,7 @@ A small change (one text, one color, one control that changes no data) needs no 
 
 **One page whose purpose and content are given**: state the direction in two lines and go on.
 
-For both: choose the direction (open `taste`), list the screens with their states, finish one screen with believable data, show it, and build the rest from its parts.
+For both: choose the direction (open `taste`), list the screens with their states (3 entries and 300,000), finish one screen with believable data, show it, and build the rest from its parts.
 
 ## 4. Map
 

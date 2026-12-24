@@ -4,7 +4,7 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 # Vibe Copywriting
 
@@ -41,7 +41,7 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 - No invented number, customer, quote, rating, award, feeling or process step. Not as an example either, unless it is marked as one.
 - A claim about health, money, law or results needs a source that the user can show.
 - Do not write reviews by people who do not exist, or a message that hides who sends it.
-- Check that a weekday fits its date, and that a date is not in the past.
+- Check that a weekday fits its date, and that a date is not in the past. A text that stays for years is true next year too (`core`).
 - Nothing is sent, posted or published by you without a clear yes for this text.
 
 ## 4. Map

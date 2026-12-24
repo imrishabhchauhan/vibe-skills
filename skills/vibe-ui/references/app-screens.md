@@ -52,6 +52,8 @@ not_here: {tables and charts: data, what a number means: data, gutters and break
 ### Connected screens
 A changed status, label, number or permission usually shows elsewhere. Check its partners: list, record, tile, filter option, search result, export, email or notification, print, the phone view, and each role. Open what this screen opens (dialogs, menus, detail pages) before you call it done, and name the ones you did not open.
 
+**Built for a million users and twenty years.** Try each screen with 3 entries and with 300,000, a name of 60 letters, five roles, thirty menu entries, text a third longer. Search, filters and pages come from the server from the start, or the code says at which number they must move. People learn the place of the main action, its word and the address once: they stay when the look changes. Colors, spacing and texts live in one place, so that a new look is a change of values.
+
 ## Prove
 - Show the screen for 5 seconds to a fresh reader, or a fresh model with only the picture. Ask what it is for, the main number, and what to do next. Fail: any wrong answer.
 - Click each tile. Fail: the list count differs from the tile.

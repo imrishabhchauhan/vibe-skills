@@ -4,7 +4,7 @@ description: "Use before writing, changing or answering anything about being fou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 # Vibe SEO
 
@@ -44,7 +44,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 ## 3. What counts, in this order
 
 1. **Can it be found at all?** Status 200, no noindex, allowed for the bot, text in the HTML, linked with a real link.
-2. **One address for one thing,** and every old address leads to it.
+2. **One address for one thing,** for twenty years, and every old one leads to it.
 3. **Does the page do the job of the search better** than what stands there now? No tag replaces that.
 4. **Do others name it?** Links, reviews, mentions that somebody earned.
 5. Titles, pictures and markup make a good page easier to choose. They do not rescue a weak one.

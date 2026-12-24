@@ -22,7 +22,7 @@ Take it out of the sitemap, the lists and the links in texts at the same time. L
 - **Yes:** a real page with a clean address, own title, a sentence of help, links to it. A handful, not all.
 - **No:** close `/*?*color=` in robots.txt, or let the filter work without a new address. Canonical and nofollow are weaker for this. Two filter orders never make two open addresses, and an empty combination answers 404.
 
-**Many pages from data (cities, comparisons, templates)?** One question decides: would this page help somebody if there were no search engines, and does it hold data that the others lack? Yes: start with the best 20 to 50, look after some weeks if they are kept and visited, then go on. No: one good page for all.
+**Many pages from data (cities, comparisons, templates)?** One question decides: would this page help somebody if there were no search engines, and does it hold data that the others lack? Yes: start with the best 20 to 50, look after some weeks if they are kept and visited, then go on. No: one good page for all. At thousands of pages: sitemaps made from the data (50,000 addresses for each file, one file for each kind of page, so that Search Console shows which kind is left out), pages without own data closed, hubs that link to each page.
 
 ## Traps
 - **Page 2 of a list is not a copy of page 1.** Each page names itself as canonical, has a real link, and may share the title. Canonical to page 1 hides the products behind it. `rel=prev/next` does nothing at Google. "Load more" and endless scrolling need links to `?page=2`: Google does not click.
@@ -37,7 +37,7 @@ Take it out of the sitemap, the lists and the links in texts at the same time. L
 ## Defaults
 - Pages that earn are one or two clicks from the start page, and the texts that bring visitors link to them where the reader needs it.
 - Breadcrumb links on deep pages. Lists with real `<a href>` and names of the things.
-- Addresses: short, small letters, hyphens, words of the visitor, no dates and numbers that change. Then never change them.
+- Addresses: short, small letters, hyphens, words of the visitor, no dates and numbers that change. Then never change them, for twenty years: no year, no `.php`, no ID of a tool that may be replaced. A page that is new each year keeps its address.
 - Variants (size, color): one address with the choice as parameter and the canonical without it, unless a variant is searched by itself.
 - Category page: products first, short help for the choice, links to subcategories. No wall of text under the footer.
 - New section: write down the job of each page in one line. Two with the same line become one.
