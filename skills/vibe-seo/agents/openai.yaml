@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe SEO'
+  short_description: 'Get found in Google, Maps and AI answers, with proof'
+  default_prompt: 'Use $vibe-seo to check this website for search engines and AI answers. Report what really costs visitors, with proof, and change nothing yet.'

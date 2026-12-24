@@ -1,7 +1,7 @@
 ---
 name: landing
 owns: [marketing page plan, hero, section order, proof, product pictures, pricing blocks, FAQ, lead forms, page metadata, social images]
-open_when: "a public page must sell, explain or collect sign-ups, or needs a title, description, share image or search settings"
+open_when: "a public page must sell, explain or collect sign-ups, or needs a title or share image"
 not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, scroll scenes and coded demos: product-motion, field rules: forms, small interface text: words, upgrade screens in the product: flows}
 ---
 # Landing
@@ -43,11 +43,7 @@ not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, 
 ### Search and sharing
 - Title, description, `og:title` and visible `h1` describe the same thing. Canonical and `og:url` are the same absolute URL. A page points to itself, a duplicate or a version with tracking parameters to the main one, and none to the home page.
 - Share image URLs must be absolute and public. A `localhost` or preview origin in `og:image` works for you and for nobody else.
-- `noindex` works only if the crawler may fetch the page. Blocking the same URL in `robots.txt` hides the `noindex`, and the URL can still be listed. Previews need `noindex` or a log-in; production must not inherit it.
-- `hreflang` needs every version to list itself and all others with full URLs. Without the return link it is ignored.
-- Google stopped showing FAQ rich results in May 2026. Write an FAQ for readers, not for markup.
-- Ratings about your own company on your own site are not eligible for stars, also through a widget. Structured data must match what is visible on the page.
-- No special file or markup is needed for Google's AI answers. Clear, crawlable text is what counts.
+- Everything else about being found belongs to the skill `vibe-seo`, if it is installed: bots, languages, structured data, sitemap, AI answers. Without it: previews need `noindex` or a log-in, and production must not inherit it.
 
 ### Pricing and forms
 - If plans differ only by one quantity, do not repeat the same card three times: one plan with a short price table, or a slider or stepper when any amount can be bought.

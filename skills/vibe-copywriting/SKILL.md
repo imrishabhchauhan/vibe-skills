@@ -4,7 +4,7 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Vibe Copywriting
 
@@ -26,7 +26,7 @@ This file is only a map. **Work in this order. It decides if the skill helps:**
 
 A text that works stays. "I would send it as it is" is a full answer to a review.
 
-**Where this skill ends.** Labels, buttons, errors and empty states inside a product, and the layout of any page, belong to the skill `vibe-ui`, if it is installed. On a landing page `vibe-ui` decides the order and the look, this skill the sentences. Without `vibe-ui`, write a label or an error with `core` alone: what happened, what to do now, the same verb everywhere. How fast a page loads belongs to `vibe-performance`.
+**Where this skill ends.** Labels, buttons, errors and empty states inside a product, and the layout of any page, belong to the skill `vibe-ui`, if it is installed. On a landing page `vibe-ui` decides the order and the look, this skill the sentences. Without `vibe-ui`, write a label or an error with `core` alone: what happened, what to do now, the same verb everywhere. How fast a page loads belongs to `vibe-performance`. What people search, whether a page is worth writing for it, and how search engines read it belong to `vibe-seo`: take its brief, then write.
 
 ## 2. How to edit the draft
 

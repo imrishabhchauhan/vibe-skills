@@ -1,8 +1,8 @@
 {
   "name": "vibe-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Vibe UI, Vibe Performance, Vibe Security and Vibe Copywriting, installed with one command.",
+  "description": "Vibe UI, Vibe Performance, Vibe Security, Vibe Copywriting and Vibe SEO, installed with one command.",
   "type": "module",
   "engines": {
     "node": ">=22"

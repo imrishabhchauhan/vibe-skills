@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+New: Vibe SEO 1.0.0. The other four say where they end and Vibe SEO begins: Vibe UI 1.1.1, Vibe Performance 2.1.1, Vibe Security 1.0.1, Vibe Copywriting 1.0.1.
+
 ## 1.0.0
 
 First release. Holds Vibe UI 1.1.0, Vibe Performance 2.1.0, Vibe Security 1.0.0 and Vibe Copywriting 1.0.0.

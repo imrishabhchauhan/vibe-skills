@@ -1,4 +1,4 @@
-// The four skills must work beside each other: every skill names its neighbors, and no rule stands in two of them.
+// The five skills must work beside each other: every skill names its neighbors, and no rule stands in two of them.
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ const folder = (skill) => join(root, 'skills', skill);
 const work = mkdtempSync(join(tmpdir(), 'family-test-'));
 after(() => rmSync(work, { recursive: true, force: true }));
 
-test('exactly these four skills are here, each with its map, its license and a version', () => {
+test('exactly these five skills are here, each with its map, its license and a version', () => {
   assert.deepEqual(readdirSync(join(root, 'skills')).sort(), [...SKILLS].sort());
   for (const skill of SKILLS) {
     assert.match(versionOf(folder(skill)), /^\d+\.\d+\.\d+$/);
@@ -22,10 +22,11 @@ test('exactly these four skills are here, each with its map, its license and a v
 
 test('each skill says where it ends and names the skills beside it', () => {
   const neighbors = {
-    'vibe-ui': ['vibe-performance', 'vibe-security', 'vibe-copywriting'],
-    'vibe-performance': ['vibe-ui', 'vibe-security'],
-    'vibe-security': ['vibe-ui', 'vibe-performance'],
-    'vibe-copywriting': ['vibe-ui', 'vibe-performance'],
+    'vibe-ui': ['vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo'],
+    'vibe-performance': ['vibe-ui', 'vibe-security', 'vibe-seo'],
+    'vibe-security': ['vibe-ui', 'vibe-performance', 'vibe-seo'],
+    'vibe-copywriting': ['vibe-ui', 'vibe-performance', 'vibe-seo'],
+    'vibe-seo': ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting'],
   };
   for (const [skill, names] of Object.entries(neighbors)) {
     const border = /^\*\*Where this skill ends.*$/m.exec(readFileSync(join(folder(skill), 'SKILL.md'), 'utf8'))?.[0] ?? '';

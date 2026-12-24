@@ -10,9 +10,10 @@ Give the full answer first. Then show the next step.
 
 ## Decide
 1. **What did the reader type, and what do they want to know after that?** Write the question in their words.
-2. **What do the first five results all say, and what is missing?** Look at them if you can search. If you cannot, say so. Your article needs one thing that they do not have: your own numbers, a calculation, a view, a photo, a mistake.
-3. **What can the user prove?** One company's prices are not "the price in Porto". Say whose price it is. Suggest the market price after the text; the opening is complete without it.
-4. **One reader, one offer.**
+2. **Is there a brief from the skill `vibe-seo`?** Then questions 1 and 3 are answered in it. Write from it.
+3. **What do the first five results all say, and what is missing?** Look at them if you can search. If you cannot, say so. Your article needs one thing that they do not have: your own numbers, a calculation, a view, a photo, a mistake.
+4. **What can the user prove?** One company's prices are not "the price in Porto". Say whose price it is. Suggest the market price after the text; the opening is complete without it.
+5. **One reader, one offer.**
 
 ## Traps
 - **An outline with ten or more headings.** That is every article on the topic in one. Keep the 4 to 7 questions that lead to the decision, in the order in which they come up.
