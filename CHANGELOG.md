@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3
+
+Vibe Copywriting 1.1.0: "make this sound human" starts the skill, and a rewrite keeps quotes, conditions, opinions and texts that are already good.
+
 ## 1.3.2
 
 Vibe Security 1.1.2: SSH without an open door, and add-ons for coding agents.
