@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 # Vibe UI
 
@@ -25,7 +25,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 
 A small change (one text, one color, one control that changes no data) needs no report: open the one file that fits, change it, look at it, done. With the exact text or value given, open none: change it, also in labels for screen readers and translations, and look once. A shared token, or a button that deletes, sends or pays, is not a small job.
 
-**Where this skill ends,** if the others are installed. `vibe-performance`: seconds to load, slow clicks, typing or scrolling, cost. `vibe-security`: who may see or do something. `vibe-copywriting`: words that sell, explain or tell, outside the product. `vibe-seo`: being found in search and Maps. A part that stutters, what people see while they wait, and labels, errors and empty texts stay here.
+**Where this skill ends,** if the others are installed. `vibe-performance`: seconds to load, slow clicks, typing or scrolling, cost. `vibe-security`: who may see or do something. `vibe-copywriting`: words that sell, explain or tell, outside the product, and alternative texts. `vibe-seo`: being found, search titles. What stutters, what people see while they wait, labels, errors and empty texts stay here. A public page starts with the brief of `vibe-seo`, then come the sentences, then the layout. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
 
 ## 2. Before you change anything
 
@@ -67,7 +67,7 @@ For both: choose the direction (open `taste`), list the screens with their state
 | Someone joins, logs in, is invited, sets up, pays, leaves or earns rewards | `references/flows.md` |
 | Custom controls, icon buttons, status messages, shortcuts, drag, or any claim that a screen is accessible | `references/accessibility.md` |
 | You write or change any text a person reads in the interface | `references/words.md` |
-| A public page must sell, explain or collect sign-ups, or needs a title or share image | `references/landing.md` |
+| A public page must sell, explain or collect sign-ups, or needs a share image | `references/landing.md` |
 | The project uses React, Next.js, Tailwind, Base UI, Radix, shadcn or Motion | `references/stack-react.md` |
 | A web project without React: Blade, ERB, Twig, Jinja, htmx, Turbo, Vue, Svelte or Astro | `references/stack-other.md` |
 | A person writes with an assistant or with other people: chat, message box, streamed answer, a suggestion made by a model | `references/ai-chat.md` |

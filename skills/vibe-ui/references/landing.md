@@ -1,7 +1,7 @@
 ---
 name: landing
-owns: [marketing page plan, hero, section order, proof, product pictures, pricing blocks, FAQ, lead forms, page metadata, social images]
-open_when: "a public page must sell, explain or collect sign-ups, or needs a title or share image"
+owns: [marketing page plan, hero, section order, proof, product pictures, pricing blocks, FAQ, lead forms, share image]
+open_when: "a public page must sell, explain or collect sign-ups, or needs a share image"
 not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, scroll scenes and coded demos: product-motion, field rules: forms, small interface text: words, upgrade screens in the product: flows}
 ---
 # Landing
@@ -12,7 +12,7 @@ not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, 
    - What the visitor uses today, and why they would switch
    - The three doubts that stop them
    - Proof you may show, with its source
-2. Write the full copy as plain text first. If it does not sell as text, layout will not save it. With the skill `vibe-copywriting` installed, it decides every sentence of the page and this file the order, the pictures and the form; the part "Copy" below is for work without it.
+2. Write the full copy as plain text first. If it does not sell as text, layout will not save it. With the skill `vibe-copywriting` installed, it decides every sentence of the page and this file the order, the pictures and the form; the part "Copy" below is for work without it. With `vibe-seo` installed, take from it first what people search, the address and what the page must answer.
 3. Order sections by the visitor's questions: what is it, is it for me, does it work, how, who says so, what does it cost, what if it fails, act. Skip a question that has no real answer yet.
 4. Choose what the hero shows. Hide the headline: can a stranger name the product category from the picture alone? If not, show the product doing its main job.
 5. Give each section one job and one shape: big picture, before and after, steps, quote, table, numbers. Do not use the same shape twice in a row. After two or three dense sections comes a quiet one.
@@ -41,9 +41,10 @@ not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, 
 - Content that waits for a scroll trigger is blank in full-page screenshots, print and reader modes. Start visible; hide only once the script is ready to reveal.
 
 ### Search and sharing
+The skill `vibe-seo` decides all of this except the look of the share image, if it is installed: title, description, canonical, bots, languages, structured data, sitemap, AI answers. Without it:
 - Title, description, `og:title` and visible `h1` describe the same thing. Canonical and `og:url` are the same absolute URL. A page points to itself, a duplicate or a version with tracking parameters to the main one, and none to the home page.
 - Share image URLs must be absolute and public. A `localhost` or preview origin in `og:image` works for you and for nobody else.
-- Everything else about being found belongs to the skill `vibe-seo`, if it is installed: bots, languages, structured data, sitemap, AI answers. Without it: previews need `noindex` or a log-in, and production must not inherit it.
+- Previews need `noindex` or a log-in, and production must not inherit it.
 
 ### Pricing and forms
 - If plans differ only by one quantity, do not repeat the same card three times: one plan with a short price table, or a slider or stepper when any amount can be bought.

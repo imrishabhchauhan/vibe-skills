@@ -4,13 +4,13 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # Vibe Copywriting
 
 This file is only a map. **Work in this order. It decides if the skill helps:**
 
-1. **Read the voice file, the rules that win over this skill:** the project's agent instructions and `.vibe-copywriting/VOICE.md`, then the user's own `~/.vibe-copywriting/VOICE.md`. Look in the home folder every time; no file there is fine. The project's rules win over the user's. A voice file may name more files for one brand or channel: open only the one that fits.
+1. **Read the voice file, the rules that win over this skill:** the project's agent instructions and `.vibe-copywriting/VOICE.md`, then the user's own `~/.vibe-copywriting/VOICE.md`. Look in the home folder every time; no file there is fine. The project's rules win over the user's. A voice file may name more files for one brand or channel: open only the one that fits. For a public page, `.vibe-seo/SITE.md` there or in the home folder can hold what may be claimed and what never.
 2. **Write the whole draft down now, in your own way,** from the request and the voice file: into a temporary file, because the script needs one. Without file tools, as a message that starts with "Draft:". No reference file is open yet. In our blind tests, texts written with the rules in mind were flatter and no better. The same rules used to edit a finished draft won.
 3. **Only after the draft exists, open `core` and the file for the channel** (section 4), also when the text is short, and edit the draft with them. A name such as `email` means `references/email.md`. Two or three files are enough.
 
@@ -26,7 +26,7 @@ This file is only a map. **Work in this order. It decides if the skill helps:**
 
 A text that works stays. "I would send it as it is" is a full answer to a review.
 
-**Where this skill ends.** Labels, buttons, errors and empty states inside a product, and the layout of any page, belong to the skill `vibe-ui`, if it is installed. On a landing page `vibe-ui` decides the order and the look, this skill the sentences. Without `vibe-ui`, write a label or an error with `core` alone: what happened, what to do now, the same verb everywhere. How fast a page loads belongs to `vibe-performance`. What people search, whether a page is worth writing for it, and how search engines read it belong to `vibe-seo`: take its brief, then write.
+**Where this skill ends.** Labels, buttons, errors and empty states inside a product, and the layout of any page, belong to the skill `vibe-ui`, if it is installed. On a landing page `vibe-ui` decides the order and the look, this skill the sentences. Without `vibe-ui`, write a label or an error with `core` alone: what happened, what to do now, the same verb everywhere. How fast a page loads belongs to `vibe-performance`. What people search, whether a page is worth writing for it, what its search title and description must hold, and how search engines read it belong to `vibe-seo`: take its brief, then write. What a login, reset or payment message may reveal, and who gets it, belongs to `vibe-security`. Alternative texts are written here (`pictures`). Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
 
 ## 2. How to edit the draft
 
@@ -57,7 +57,7 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 | You write a WhatsApp message or template, an SMS or another short message to a customer's phone | `references/chat-messages.md` |
 | People must do something right from the text: a notice, instructions, a safety or change message, a guide, or many readers use English as a second language | `references/simple-english.md` |
 | You write a script for a reel, short, product film, tutorial or voice-over, or the title and thumbnail words of a video | `references/video-scripts.md` |
-| Words stand on a picture: poster, banner, social picture, carousel, infographic, certificate, or text that an image tool must draw | `references/pictures.md` |
+| Words stand on a picture: poster, banner, social picture, carousel, infographic, certificate, text that an image tool must draw, or the alternative text of a picture | `references/pictures.md` |
 | A brochure, leaflet, handbook, e-book, PDF, letter or proposal | `references/print.md` |
 | You write, plan or update an article, blog post, guide or help page for search or for a magazine | `references/articles.md` |
 | You write slides, a pitch deck, a talk or speaker notes | `references/slides.md` |

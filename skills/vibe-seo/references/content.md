@@ -2,7 +2,7 @@
 name: content
 owns: [what people search, choice of topics, brief for a writer, article for search, update of old articles, text made with AI, deletion of weak pages, two pages for one query]
 open_when: "the user wants an article, topics, keywords, a content plan or a brief for search, wants to update or delete old texts, asks about AI texts, or two pages compete for one query"
-not_here: {voice and style of the text: page, city pages and pages made from data: structure, answers of AI services: ai-search}
+not_here: {title and description: page, city pages and pages made from data: structure, being named by AI services: ai-answers}
 ---
 # Content that is searched for
 

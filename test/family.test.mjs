@@ -1,4 +1,4 @@
-// The five skills must work beside each other: every skill names its neighbors, and no rule stands in two of them.
+// The five skills must work beside each other: every skill names the four others, and no sentence stands in two of them.
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,24 +20,19 @@ test('exactly these five skills are here, each with its map, its license and a v
   }
 });
 
-test('each skill says where it ends and names the skills beside it', () => {
-  const neighbors = {
-    'vibe-ui': ['vibe-performance', 'vibe-security', 'vibe-copywriting', 'vibe-seo'],
-    'vibe-performance': ['vibe-ui', 'vibe-security', 'vibe-seo'],
-    'vibe-security': ['vibe-ui', 'vibe-performance', 'vibe-seo'],
-    'vibe-copywriting': ['vibe-ui', 'vibe-performance', 'vibe-seo'],
-    'vibe-seo': ['vibe-ui', 'vibe-performance', 'vibe-security', 'vibe-copywriting'],
-  };
-  for (const [skill, names] of Object.entries(neighbors)) {
+test('each skill says where it ends and names the four others', () => {
+  for (const skill of SKILLS) {
     const border = /^\*\*Where this skill ends.*$/m.exec(readFileSync(join(folder(skill), 'SKILL.md'), 'utf8'))?.[0] ?? '';
-    for (const name of names) assert.ok(border.includes(`\`${name}\``), `${skill} does not name ${name} where it ends`);
+    for (const name of SKILLS)
+      if (name !== skill) assert.ok(border.includes(`\`${name}\``), `${skill} does not name ${name} where it ends`);
+    assert.match(border, /every fault once, worst first/, `${skill} does not say what to do when everything is to be checked`);
   }
 });
 
 /** Long sentences that stand in two skills. The few house rules about the skill itself are the same on purpose. */
 function repeated(texts) {
   const HOUSE =
-    /home folder|this skill|not in the project|environment variables and are not printed|depend on the answer|script could not tell/i;
+    /home folder|this skill|not in the project|environment variables and are not printed|depend on the answer|script could not tell|asked to check everything/i;
   const seen = new Map();
   const found = [];
   for (const [skill, all] of texts)
@@ -57,7 +52,7 @@ const allText = (skill) =>
     .map((f) => readFileSync(join(folder(skill), f), 'utf8').replace(/^---[\s\S]*?\n---\r?\n/, ''))
     .join('\n');
 
-test('no rule stands in two skills', () => {
+test('no sentence stands in two skills', () => {
   const texts = SKILLS.map((skill) => [skill, allText(skill)]);
   assert.deepEqual(repeated(texts), []);
   const planted = 'A button that waits for the server keeps its size and shows that it works.';

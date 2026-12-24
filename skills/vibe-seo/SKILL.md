@@ -4,7 +4,7 @@ description: "Use before writing, changing or answering anything about being fou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 # Vibe SEO
 
@@ -29,7 +29,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 
 **Think one step further than the order.** When what they ask would not reach what they want, or would harm it, say so in one line and offer what would. When you see a fault next to your work that keeps pages out of search, tell them, also if nobody asked. Fix it only if it is inside the job.
 
-**Where this skill ends.** How fast a page loads belongs to the skill `vibe-performance`, words that sell and the voice of a text to `vibe-copywriting`, the look and alternative texts to `vibe-ui`, a hacked site to `vibe-security`, if they are installed. This skill says what a page must answer and how machines read it, and hands a short brief to the writer.
+**Where this skill ends,** if the others are installed. `vibe-performance`: how fast a page loads. `vibe-copywriting`: the sentences, their voice, alternative texts. `vibe-ui`: the look. `vibe-security`: a hacked site, what strangers may open. For a public page this skill comes first with a short brief (what people search, the address, what the page must answer: `content`) and last with a look at the built page. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
 
 ## 2. Rules for the work
 

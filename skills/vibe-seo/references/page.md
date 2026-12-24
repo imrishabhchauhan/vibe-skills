@@ -27,7 +27,7 @@ not_here: {what the page must answer: content, stars and other markup: markup, l
 - "2026" in a title with a text of 2023 disappoints people. Change the text first.
 
 ## Defaults
-**Title:** what the visitor searches, then what makes this page different, then the brand if there is room. True, one per page, in their words.
+**Title:** what the visitor searches, then what makes this page different, then the brand if there is room. True, one per page, in their words. If there is a `.vibe-copywriting/VOICE.md` in the project or the home folder, its spelling and forbidden words count here too.
 ```
 Oak dining tables made to measure | Halden        good: thing, difference, name
 Tables, Oak Tables, Buy Oak Table Online Cheap    bad: words for a machine

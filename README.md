@@ -1,6 +1,6 @@
 # Vibe Skills
 
-Five skills for AI agents that build products. One command installs all of them, and each one stays out of the work of the others.
+Five skills for AI agents that build products. One command installs all of them. Each one has its own job, and they pass work to each other.
 
 | Skill                                                                    | It helps with                                                                                                                                      | You say                                                                        |
 | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -56,9 +56,19 @@ You need only one? Each skill has its own project with its own install command. 
 
 ## How they work together
 
-- **One job, one owner.** Each skill says where it ends and names the skill that takes over. No rule stands in two skills, and a check on every change keeps it that way.
-- **A job with two sides starts two.** For a landing page, Vibe UI decides the order and the look, and Vibe Copywriting writes the sentences. For an article, Vibe SEO decides what people search for and what the text must answer, and Vibe Copywriting writes it. "Slow and ugly" starts Vibe UI and Vibe Performance.
-- **They also work alone.** If a sister skill is missing, the agent does that part with what it knows.
+- **One job, one owner.** Each skill names the four others and says where its own work ends. Where two touch the same thing, one decides. A check on every change looks for a missing name and for a sentence that stands in two skills.
+- **A job with several sides starts several,** in an order that fits:
+
+| Job                                  | Who does what, in this order                                                                                                                                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A new public page                    | Vibe SEO: what people search, the address, what the page must answer. Vibe Copywriting: the sentences. Vibe UI: the order, the look, the form. Vibe Performance: measures it when the look stands. Vibe SEO: reads the built page |
+| An article                           | Vibe SEO: is it worth writing, and what must it answer. Vibe Copywriting: writes it                                                                                                                                               |
+| Sign-in, payments, uploads           | Vibe Security: what is allowed and what a message may reveal. Vibe UI: the screens and their words. Vibe Copywriting: the emails and SMS                                                                                          |
+| A new design for an old site         | Vibe UI: the look. Vibe SEO: which addresses, titles and texts must stay                                                                                                                                                          |
+| "It is slow and ugly"                | Vibe Performance: speed first. Vibe UI: the look                                                                                                                                                                                  |
+| "Check everything before we go live" | Each skill that fits. You get one list: each fault once, the worst first                                                                                                                                                          |
+
+- **They also work alone.** If one of them is missing, the agent does that part with what it knows.
 - **Your rules win.** Each skill reads your project's rules first, then your own file, for example `~/.vibe-ui/TASTE.md`, `~/.vibe-copywriting/VOICE.md` or `~/.vibe-seo/SITE.md`.
 
 We checked this on 24 December 2026 with Claude Opus 5.6 and all five installed. We sent 86 plain requests, one run each, and named no skill:
@@ -84,7 +94,7 @@ This project holds copies of the released skills. Changes to a skill go into its
 npm install
 npm run update   # copy the newest release of each skill
 npm run check    # the copies are equal to the releases
-npm test         # five skills, clear borders, no rule in two places
+npm test         # five skills, each names the others, no sentence in two of them
 ```
 
 ## License

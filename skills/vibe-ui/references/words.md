@@ -9,7 +9,7 @@ not_here: {marketing copy and headlines: landing, hints and placeholders and val
 1. Find the text that exists. Search the locale files, `t(` calls, constants, CMS and API messages first. Reuse a string when the meaning is the same; do not add a second wording.
 2. What is this thing called here? List the product's own nouns and verbs from its navigation, headings and docs. One thing, one noun; one action, one verb, in the menu, button, dialog title, toast and log. Usual drift: member, user and seat; sign in and log in. Remove (take out of this list) and delete (destroy) are two actions; do not swap them.
 3. Does the person need the sentence? Keep it if it changes what they do or understand. If a control needs a paragraph, fix the control.
-4. Is the voice given? Follow the project's file. If there is none, take the voice from the best existing screen and do not invent a personality. Errors, money and deletion are always plain.
+4. Is the voice given? Follow the project's file, also `.vibe-copywriting/VOICE.md` there or in the home folder: its names for things, spelling and forbidden words count on screens too, its advice on selling does not. If there is none, take the voice from the best existing screen and do not invent a personality. Errors, money and deletion are always plain.
 
 ## Traps
 ### Text that leaks

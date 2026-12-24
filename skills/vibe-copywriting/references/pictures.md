@@ -1,7 +1,7 @@
 ---
 name: pictures
 owns: [words on posters, banners, social pictures, infographics, carousels, text for an image tool, alt text]
-open_when: "words stand on a picture: poster, banner, social picture, carousel, infographic, certificate, or text that an image tool must draw"
+open_when: "words stand on a picture: poster, banner, social picture, carousel, infographic, certificate, text that an image tool must draw, or the alternative text of a picture"
 not_here: {brochures and leaflets: print, words on an ad picture and its limits: ads, video screens and thumbnails: video-scripts}
 ---
 # Pictures
