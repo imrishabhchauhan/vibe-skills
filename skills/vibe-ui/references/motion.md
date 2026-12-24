@@ -26,7 +26,8 @@ Removing motion: delete the hidden start state too, or the element stays invisib
 - An exit that transitions `display` with `allow-discrete` closes at once in Firefox. Accept that; do not add a timer.
 
 ### Interruption
-- Change state on the click, not when the animation ends. No `isAnimating` lock. A closing overlay gets `pointer-events: none` at once; reopening clears its old close timer.
+- Change state on the click, not when the animation ends. No `isAnimating`. A closing overlay gets `pointer-events: none` at once; reopening clears its old close timer.
+- `@keyframes` start at their first frame: a menu closed halfway jumps to fully open. Use a transition.
 - "Wait for exit, then enter" adds the exit time to every switch. Overlap them.
 - A transition sent to a new target restarts from zero speed. `linear()` spring curves do too, so they are not springs.
 
@@ -83,7 +84,7 @@ Project tokens win. Out: `cubic-bezier(.23,1,.32,1)`. Move: `cubic-bezier(.77,0,
 - **Direction:** Back slides opposite to Forward. Travel 8 to 32 px.
 
 ## Prove
-- Toggle five times in a second, press Escape halfway, click the page behind while it closes. Fail: wrong final state, a jump, a lost click.
+- `node scripts/interrupt.mjs <url>`. By hand: Escape halfway.
 - Slow it down: `document.getAnimations().forEach(a => a.playbackRate = .1)`. Script-driven values do not appear there.
 - Emulate reduced motion and finish the main task. Fail: something slides, or a step never ends.
 - Lighthouse "Avoid non-composited animations" names each element and reason.

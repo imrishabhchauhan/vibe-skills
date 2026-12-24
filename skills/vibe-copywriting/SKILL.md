@@ -4,7 +4,7 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 # Vibe Copywriting
 
@@ -60,7 +60,7 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 | Words stand on a picture: poster, banner, social picture, carousel, infographic, certificate, text that an image tool must draw, or the alternative text of a picture | `references/pictures.md` |
 | A brochure, leaflet, handbook, e-book, PDF, letter or proposal | `references/print.md` |
 | You write, plan or update an article, blog post, guide or help page for search or for a magazine | `references/articles.md` |
-| You write slides, a pitch deck, a talk or speaker notes | `references/slides.md` |
+| You write slides, a pitch deck, speaker notes, or words that somebody will say: a talk, a pitch, a meeting update, an answer for a call or interview | `references/slides.md` |
 | You write a post, caption, thread, bio, profile text, hashtags or an answer to a comment | `references/social.md` |
 
 ## 5. The script

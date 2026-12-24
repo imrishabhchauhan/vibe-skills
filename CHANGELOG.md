@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- **Vibe UI 1.3.0:** the new script `interrupt.mjs` changes its mind halfway through an animation, as people do, and finds menus that jump, ignored clicks and layers that block the page while they close.
+- **Vibe Copywriting 1.3.0:** talks, pitches and spoken answers, made from a rough voice note.
+
 ## 1.4.1
 
 Vibe Copywriting 1.2.0: after a rewrite it lists lost and new facts, and it finds chat leftovers.

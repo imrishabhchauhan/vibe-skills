@@ -1,7 +1,7 @@
 ---
 name: slides
-owns: [slide headings, words on slides, pitch deck story, speaker notes, talks]
-open_when: "you write slides, a pitch deck, a talk or speaker notes"
+owns: [slide headings, words on slides, pitch deck story, speaker notes, talks, spoken pitches, spoken answers for a call or interview]
+open_when: "you write slides, a pitch deck, speaker notes, or words that somebody will say: a talk, a pitch, a meeting update, an answer for a call or interview"
 not_here: {proposals as a document: print, films: video-scripts}
 ---
 # Slides
@@ -27,6 +27,14 @@ People read or listen, never both.
 - Client meeting: their goal, the gap, what changes, proof, plan, next step.
 - Title slide: the name and the one line that makes them listen.
 - Notes, if asked for: what to say, the example, the line that leads to the next slide.
+
+## A talk, pitch or answer without slides
+- Work from what they really said: a voice note or a rough text. Write down the point they came back to most. If there is only a topic, ask for three minutes of talking first.
+- **One sentence first**, short enough for one breath. Ask "so what is the point?" until it is. What does not help it goes out, also true and interesting things. Side topics with their own place (a new colleague, a schedule) go to a mail.
+- One line for each part, about 10 lines for 90 seconds. Words they would say to a friend at dinner.
+- **One example for the whole talk**, the same each time it is given, with a person or thing you can see. Numbers hang on it.
+- The point comes first, the ask last. Then stop: no summary, no thanks.
+- Say only what the note says. Inventions slip in at the small bridges: "thousands of shops", "last week", "they told me", "let us meet".
 
 ## Prove
 - The headings alone make the case, in order, without a gap.

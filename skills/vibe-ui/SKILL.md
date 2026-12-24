@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 # Vibe UI
 
@@ -93,6 +93,7 @@ They are in this skill's folder, not in the project: run `node <folder of this f
 | Command | Use |
 | --- | --- |
 | `node scripts/look.mjs <url or file.html>` | After any visual change. Pictures at phone and laptop width, and checks: overflow, contrast, targets, focus, shift, motion, console |
+| `node scripts/interrupt.mjs <url>` | After a change to a menu, dialog or accordion that moves: jumps, lost clicks, a blocked page |
 | `node scripts/scan.mjs <changed files or folder>` | Source patterns that break later, in most web stacks |
 | `node scripts/contrast.mjs "#777 on #fff"` | One color pair |
 | `node scripts/measure.mjs <url>` | The type, color and spacing a page really uses |
