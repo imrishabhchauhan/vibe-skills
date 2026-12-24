@@ -4,7 +4,7 @@ description: "Use before you open, read or search anything outside the project t
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Vibe Researcher
 
@@ -31,7 +31,7 @@ This file is only a map. **Work in this order:**
 - At the limit, stop, say what is known and what the rest costs, and ask. Add up the `creditsCost` of each answer.
 - The user's words win: "quick" is basic, also for a big topic.
 
-**Where this skill ends.** It finds, reads and weighs; it does not decide the work that follows. Words written from the findings belong to the skill `vibe-copywriting`, if it is installed. What people type into a search engine and how a site is found belong to `vibe-seo`. A design or screen to learn from: open it here, judge it with `vibe-ui`. Measuring your own slow page belongs to `vibe-performance`, and whether something you own can be broken into to `vibe-security`. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
+**Where this skill ends.** It finds, reads and weighs; it does not decide the work that follows. Words written from the findings belong to the skill `vibe-copywriting`, if it is installed; what to post, offer or plan with them to `vibe-marketing`. What people type into a search engine and how a site is found belong to `vibe-seo`. A design or screen to learn from: open it here, judge it with `vibe-ui`. Measuring your own slow page belongs to `vibe-performance`, and whether something you own can be broken into to `vibe-security`. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
 
 ## 2. Order of the routes
 

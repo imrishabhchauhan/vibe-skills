@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe Marketing'
+  short_description: 'Posts, plans and offers from real work, with a day to stop'
+  default_prompt: 'Use $vibe-marketing to plan my posts for next week from these notes.'

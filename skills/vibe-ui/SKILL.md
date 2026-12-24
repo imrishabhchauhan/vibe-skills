@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 # Vibe UI
 
@@ -26,7 +26,7 @@ This file is only a map. **Three steps:**
 
 A small change (one text, one color, one control that changes no data) needs no report: open the one file that fits, change it, look at it, done. With the exact text or value given, open none: change it, also in labels for screen readers and translations, and look once. A shared token, or a button that deletes, sends or pays, is not a small job.
 
-**Where this skill ends,** if the others are installed. `vibe-performance`: seconds to load, slow clicks, typing or scrolling, cost. `vibe-security`: who may see or do something. `vibe-copywriting`: words that sell, explain or tell, outside the product, and alternative texts. `vibe-seo`: being found, search titles. `vibe-researcher`: what users and other sites say. What stutters, what people see while they wait, labels, errors and empty texts stay here. A public page starts with the brief of `vibe-seo`, then come the sentences, then the layout. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
+**Where this skill ends,** if the others are installed. `vibe-performance`: load time, slow clicks, typing or scrolling, cost. `vibe-security`: who may see or do something. `vibe-copywriting`: words that sell, explain or tell, outside the product, and alternative texts. `vibe-seo`: being found, search titles. `vibe-researcher`: what others say. `vibe-marketing`: offers and posts. What stutters, what people see while they wait, labels, errors and empty texts stay here. A public page starts with the brief of `vibe-seo`, then come the sentences, then the layout. Asked to check everything, start each that fits and give one list: every fault once, worst first.
 
 ## 2. Before you change anything
 

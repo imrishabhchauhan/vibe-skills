@@ -1,6 +1,6 @@
 {
   "name": "vibe-family",
-  "description": "Vibe UI, Vibe Performance, Vibe Security, Vibe Copywriting, Vibe SEO and Vibe Researcher in one plugin.",
+  "description": "Vibe UI, Vibe Performance, Vibe Security, Vibe Copywriting, Vibe SEO, Vibe Researcher and Vibe Marketing in one plugin.",
   "owner": {
     "name": "Rishabh Chauhan"
   },
@@ -8,7 +8,7 @@
     {
       "name": "vibe-skills",
       "source": "./",
-      "description": "Six skills that work together: interface, speed, security, copywriting, search and research."
+      "description": "Seven skills that work together: interface, speed, security, copywriting, search, research and marketing."
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+New: Vibe Marketing 1.0.0. It plans posts from real work, offers, free tools and groups, and reads post numbers honestly. The six other skills name it. Vibe UI 1.3.1 also keeps a waiting button at its size.
+
 ## 1.5.0
 
 - **Vibe UI 1.3.0:** the new script `interrupt.mjs` changes its mind halfway through an animation, as people do, and finds menus that jump, ignored clicks and layers that block the page while they close.

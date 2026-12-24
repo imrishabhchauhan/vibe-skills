@@ -13,7 +13,7 @@ not_here: {zero and missing values: data, field errors and drafts: forms, toasts
 | --- | --- |
 | First load, layout known | Skeleton in the shape of the page or region |
 | Refresh, sort, filter, next page | Old content stays, small pending mark near the control |
-| Button or switch action | Spinner inside the control, label still readable |
+| Button or switch action | Spinner inside the control, which keeps its size and its name for screen readers: a spinner that adds to or replaces the label moves the next button under the pointer. Reserve the space, or hide the label but let it hold the width |
 | Result shape unknown (search, processing) | Spinner plus a line naming the work |
 | Over 10 seconds | Real progress or named steps, Cancel, and "you can leave" if true |
 
