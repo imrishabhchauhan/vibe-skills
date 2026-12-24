@@ -4,14 +4,15 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.3"
+  version: "1.2.0"
 ---
 # Vibe UI
 
-This file is only a map. **Two steps come first, before you write or answer:**
+This file is only a map. **Three steps:**
 
 1. **Read the rules that win over this skill:** the project's agent instructions, `DESIGN.md` and `.vibe-ui/TASTE.md`, then the user's own `~/.vibe-ui/TASTE.md`. Look in the home folder every time; no file there is fine. The project's rules win over the user's.
 2. **Find the row that fits in section 4 and open its file,** also when the answer looks clear. The files hold the facts and checks; this map does not. Several rows fit almost any screen: take the one for the fault you were told about or the part most likely to go wrong, at most three. A name such as `states` means `references/states.md`.
+3. **You build or change something people see? Draft it, then open `second-look`** and correct the draft with it before you show it. It comes on top of the three.
 
 ## 1. Pick the mode from the user's words
 
@@ -73,16 +74,9 @@ For both: choose the direction (open `taste`), list the screens with their state
 | A person writes with an assistant or with other people: chat, message box, streamed answer, a suggestion made by a model | `references/ai-chat.md` |
 | A person writes formatted text, selects many photos, files or cards, uses a canvas or board, or resizes panels | `references/editor.md` |
 | A phone or tablet app in Expo, React Native, SwiftUI, Compose or Flutter | `references/stack-native.md` |
+| Every screen or part you build, restyle or clean up: once, after the first draft and before you show it | `references/second-look.md` |
 
-## 5. Easy to miss on any screen
-
-- Real data is long, missing, zero or ten times more: feed it the worst case. A failed request must not look like an empty list, and "Saved" must be true (`states`).
-- After a dialog closes, a row is deleted or a page changes, focus has a place to go (`overlays`, `accessibility`).
-- Text on the screen speaks to the person using it, not about the design, the request or the code (`words`).
-- Numbers, names, logos and quotes are real, or marked as missing.
-- Work screens stand still when they open. Motion answers something the person did (`motion`).
-
-## 6. Order of work, inside what was asked
+## 5. Order of work, inside what was asked
 
 1. Tasks that fail, false information, lost work, people locked out
 2. Missing states, keyboard and phone
@@ -92,7 +86,7 @@ For both: choose the direction (open `taste`), list the screens with their state
 
 Delete before you add, and correct a shared part before its copies. Keep to what was asked; name other faults, do not fix them unasked.
 
-## 7. Check with your eyes and with the scripts
+## 6. Check with your eyes and with the scripts
 
 They are in this skill's folder, not in the project: run `node <folder of this file>/scripts/look.mjs`. They need Node 22 and Chrome, Edge or Chromium, and install nothing.
 
@@ -104,10 +98,11 @@ They are in this skill's folder, not in the project: run `node <folder of this f
 | `node scripts/measure.mjs <url>` | The type, color and spacing a page really uses |
 
 - Judge the pictures before you read the numbers: what leads, what is crowded, what looks unfinished. Fix, look again. For looks, two rounds, then report what is still weak.
+- Feed the worst case: names that are long or missing, no rows, ten times more, a request that fails. Numbers, names, logos and quotes are real, or marked as missing.
 - Confirm a finding on the screen. A clean run proves only its own rules, and exit code 2 means not checked.
 - Pages behind a log-in: `--storage` or `--header`, see `--help`. Never type a secret into a command, and delete pictures of signed-in pages after the job.
 
-## 8. Done
+## 7. Done
 
 - The main task works with real, worst-case and no data, by keyboard, at 390 and 1440, in each theme the product has.
 - Every state you added was seen on the screen, not only written.

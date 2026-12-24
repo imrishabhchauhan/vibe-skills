@@ -497,8 +497,15 @@ globalThis.__vibe = (() => {
     copy.querySelectorAll('a, button, script, style, svg').forEach((n) => n.remove());
     return /\p{L}{2,}/u.test(copy.textContent);
   }
+  const iconOnly = (el) => el.matches('button, a[href], [role=button]') && !LETTERS.test(el.innerText ?? '');
+  // An icon button among other icon buttons is a toolbar; alone it is a close, a menu or a remove.
+  const iconNeighbors = (el) => [...(el.parentElement?.children ?? [])].filter((c) => c !== el && shown(c) && iconOnly(c));
   let targets = [];
+  let lone = [];
+  let area = 40;
   function readTargets() {
+    lone = [];
+    area = matchMedia('(pointer: coarse)').matches ? 40 : 32; // dense desktop bars use 32 on purpose
     targets = all()
       .filter((el) => el.matches(CONTROLS) && shown(el) && !closest(el, ':disabled, [aria-disabled=true], [inert], [aria-hidden=true]'))
       .map((el) => ({ el, done: false }));
@@ -513,6 +520,20 @@ globalThis.__vibe = (() => {
       const r = rects[i];
       if (t.done || !seen(r)) continue;
       t.done = true;
+      const middle = [r.x + r.width / 2, r.y + r.height / 2];
+      const reach = (x, y) => t.el.contains(document.elementFromPoint(middle[0] + x, middle[1] + y));
+      if (
+        Math.min(r.width, r.height) < area - 0.5 &&
+        r.width < 56 && // wider is a logo or a picture
+        iconOnly(t.el) &&
+        !t.el.matches('[role=checkbox], [role=switch], [role=radio], a[href^="#"]') &&
+        !(t.el.href && new URL(t.el.href, location).pathname === '/') && // the logo
+        !iconNeighbors(t.el).length &&
+        !closest(t.el, '[role=toolbar]') &&
+        !(reach(1 - area / 2, 0) && reach(area / 2 - 1, 0) && reach(0, 1 - area / 2) && reach(0, area / 2 - 1)) &&
+        reach(0, 0)
+      )
+        lone.push({ ...describe(t.el), width: round(r.width), height: round(r.height) });
       if (!small(r) || inSentence(t.el) || cutAway(t.el, r.x + r.width / 2, r.y + r.height / 2)) continue;
       const cs = style(t.el);
       if (/^(checkbox|radio)$/.test(t.el.type) && cs.appearance === 'auto' && r.width <= 13.5) continue; // the browser's own size
@@ -821,6 +842,111 @@ globalThis.__vibe = (() => {
       .filter(({ el }) => el.isConnected && shown(el) && !line(style(el)) && style(el).forcedColorAdjust !== 'none')
       .map(({ el, was }) => ({ ...describe(el), was }));
 
+  // ---------- habits of a first draft ----------
+
+  // Each of these can be a right choice, so the report shows them apart from the faults.
+  function habits() {
+    const out = [];
+    const add = (rule, el, measured) => out.push({ rule, ...describe(el), measured });
+    const nodes = all().filter(shown);
+    const box = (el) => el.getBoundingClientRect();
+    const px = (value) => parseFloat(value) || 0;
+    const painted = (cs) => !seeThrough(cs.backgroundColor) || (px(cs.borderTopWidth) > 0 && !seeThrough(cs.borderTopColor));
+    const inside = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].filter((q) => q.width > 1 && q.height > 1);
+    };
+
+    // The same word in a small box, row after row
+    const chips = new Map();
+    for (const el of nodes) {
+      const text = (el.innerText ?? '').trim();
+      if (!LETTERS.test(text) || text.length > 28 || closest(el, `${CONTROLS}, th, nav, kbd, code, h1, h2, h3`)) continue;
+      const cs = style(el);
+      const q = box(el);
+      if (q.height > 36 || q.width > 240 || px(cs.borderTopLeftRadius) < 3 || !painted(cs)) continue;
+      const look = [Math.round(q.height), cs.borderTopLeftRadius, cs.fontSize].join();
+      chips.set(look, [...(chips.get(look) ?? []), { el, text }]);
+    }
+    for (const group of chips.values()) {
+      const counts = Map.groupBy(group, (c) => c.text);
+      const [text, same] = [...counts].sort((a, b) => b[1].length - a[1].length)[0];
+      if (same.length >= 4 && same.length >= group.length * 0.6)
+        add('same-chip', same[0].el, `"${text}" stands in a chip ${same.length} of ${group.length} times`);
+    }
+
+    // A thick colored bar on the left
+    const colored = (color) => {
+      const [r, g, b] = (color.match(/[\d.]+/g) ?? []).map(Number);
+      return !seeThrough(color) && Math.max(r, g, b) - Math.min(r, g, b) > 24;
+    };
+    for (const el of nodes) {
+      const q = box(el);
+      if (q.height < 30 || q.width < 80 || closest(el, 'nav, blockquote, [role=tablist], [aria-current], [aria-selected]')) continue;
+      const cs = style(el);
+      const bar = ['::before', '::after'].some((which) => {
+        const s = style(el, which);
+        return (
+          s.content !== 'none' &&
+          s.position === 'absolute' &&
+          px(s.left) <= 1 &&
+          s.left !== 'auto' &&
+          px(s.width) >= 3 &&
+          px(s.width) <= 8 &&
+          px(s.height) >= q.height * 0.6 &&
+          colored(s.backgroundColor)
+        );
+      });
+      const width = px(cs.borderLeftWidth);
+      if (bar || (width >= 3 && width > px(cs.borderRightWidth) + 1 && colored(cs.borderLeftColor)))
+        add('edge-stripe', el, `${bar ? 'a bar' : `${width}px`} on the left edge`);
+    }
+
+    // Buttons with less room at the sides than their height asks for, and rows of icons without words
+    for (const el of nodes) {
+      if (!el.matches('button, a[href], [role=button]')) continue;
+      if (iconOnly(el)) {
+        const row = iconNeighbors(el);
+        if (
+          row.length >= 4 &&
+          el.compareDocumentPosition(row[0]) & Node.DOCUMENT_POSITION_FOLLOWING &&
+          !closest(el, '[role=toolbar], footer')
+        )
+          add('bare-icons', el, `${row.length + 1} buttons in a row show only an icon`);
+        continue;
+      }
+      const cs = style(el);
+      const q = box(el);
+      const parts = inside(el);
+      if (!parts.length || !painted(cs) || cs.display === 'inline' || q.height < 24 || q.height > 64 || closest(el, 'nav')) continue;
+      const all = union(parts);
+      if (all.height > px(cs.fontSize) * 2) continue;
+      const [side, top] = [Math.min(all.left - q.left, q.right - all.right), Math.max(all.top - q.top, 0)];
+      if (side >= 0 && top >= 5 && side < top * 1.3)
+        add('tight-button', el, `${Math.round(side)}px at the sides, ${Math.round(top)}px above`);
+    }
+
+    // A label that stands nearer to the field above than to its own
+    const things = nodes.filter((el) => el.matches('input, select, textarea') || ownText(el));
+    for (const label of [...document.querySelectorAll('label')].filter(shown).slice(0, 60)) {
+      const field = label.control;
+      if (!field || !shown(field) || /^(checkbox|radio|file)$/.test(field.type)) continue;
+      const lines = inside(label).filter((q) => q.bottom <= box(field).top + 2);
+      if (!lines.length) continue;
+      const own = union(lines);
+      const near = things
+        .filter((el) => el !== label && !label.contains(el) && !el.contains(label))
+        .map((el) => (el.matches('input, select, textarea') ? box(el) : union(inside(el).length ? inside(el) : [box(el)])))
+        .filter((q) => q.left < own.right && q.right > own.left);
+      const below = Math.min(box(field).top, ...near.map((q) => q.top).filter((y) => y >= own.bottom - 2)) - own.bottom;
+      const above = own.top - Math.max(-Infinity, ...near.map((q) => q.bottom).filter((y) => y <= own.top + 2));
+      if (below >= 6 && above < below * 1.3)
+        add('far-label', label, `${Math.round(below)}px to what belongs to it, ${Math.round(above)}px to what stands above`);
+    }
+    return out;
+  }
+
   const api = {
     allow: [],
     box: null,
@@ -839,6 +965,8 @@ globalThis.__vibe = (() => {
     cutTexts,
     readTargets,
     smallTargetsInView,
+    loneIcons: () => lone,
+    habits,
     smallFields,
     viewportMeta,
     unsizedImages,

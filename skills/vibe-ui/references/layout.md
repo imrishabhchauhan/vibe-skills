@@ -46,7 +46,7 @@ not_here: {viewport height units and safe areas: mobile, app shell: app-screens,
 - Scroll anchoring does nothing at scroll position 0. Do not insert above the reader; offer "3 new".
 
 ## Defaults
-- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64. Label to control 6 to 8, inside a group 8 to 12, between groups 16 to 24, between sections 32 to 48.
+- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64. Inside a group 4 to 12, between fields and groups 24 to 32, between sections 48.
 - Phone, then desktop: page gutter 16, 24 to 32; card padding 16, 20 to 24; card gap 12, 16 to 24.
 - Between bordered controls 8 to 12; between the glyphs of borderless controls about 24.
 - Snap carousel item: `100% + side padding - gap - peek`, with a 16 to 32px peek.

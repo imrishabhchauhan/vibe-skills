@@ -39,7 +39,6 @@ Each is fine as a decision with a reason, and wrong as a reflex. "Avoid a generi
 | 01 / 02 / 03 on things with no order | Numbers only for real steps |
 | Three equal cards, each icon, title, two lines | One large example, a comparison, or a list |
 | A border on every group, cards inside cards | Space and headings; a box only for a separate object |
-| Thick colored left edge on cards and notes | Icon plus text, or a tinted background |
 | Pill badges, pulsing dots, sparkle icons, "New" | A mark only when the state is real and useful |
 | Everything centered, same radius, same shadow | One alignment axis; radius and depth by role |
 | Fake dashboard with gray bars | A real screen with believable data |

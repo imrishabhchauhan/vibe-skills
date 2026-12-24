@@ -27,6 +27,16 @@ const RULES = {
   console: ['errors in the console', 'none', 'states'],
   request: ['requests that failed', 'none', 'states'],
 };
+// Habits of a first draft. Each can be a right choice, so they do not count as faults and do not change the exit code.
+const HABITS = {
+  'same-chip': ['the same status in a chip on most rows', 'plain text for the normal state, a chip for the exception', 'second-look'],
+  'edge-stripe': ['a colored bar on the left of a box', 'an icon with a word, or a light tint', 'second-look'],
+  'lone-icon': ['a single icon button with a small area', '40x40px around the same icon, 32 in a dense bar for the mouse', 'second-look'],
+  'bare-icons': ['many buttons that show only an icon', 'names, or one button that opens a named menu', 'second-look'],
+  'tight-button': ['little room at the sides of a button', 'about twice the space of top and bottom', 'second-look'],
+  'far-label': ['a label nearer to the field above', 'three times more space above the label than below it', 'second-look'],
+};
+Object.assign(RULES, HABITS);
 const USAGE = `Usage: node look.mjs <url or file.html> [more] [options]
   --only <rules>         run only these rules, separated by commas
   --widths <list>        widths for the close look and the pictures (default 390,1440; under 700 acts as a phone)
@@ -38,7 +48,10 @@ const USAGE = `Usage: node look.mjs <url or file.html> [more] [options]
   --browser <path>       browser to use; --no-sandbox only for pages you trust, in containers
   --json                 every finding, not only the first ones
   Exit 0 nothing found, 1 findings, 2 a page could not be checked, or it sent the browser to another page.
-Rules: ${Object.keys(RULES).join(', ')}`;
+Rules: ${Object.keys(RULES)
+  .filter((r) => !HABITS[r])
+  .join(', ')}
+Habits, listed apart as "Look again", never a reason for exit 1: ${Object.keys(HABITS).join(', ')}`;
 
 const HEIGHT_LIMIT = 12_000;
 const TAB_LIMIT = 100;
@@ -177,7 +190,7 @@ async function walkDown(page, report, width, want, dark = false) {
   const { texts, decorative } = await page.call('readTexts');
   if (want('tiny-text') && !dark)
     for (const t of await page.call('tinyTexts')) report.add('tiny-text', where, { ...t, measured: `${t.size}px` });
-  const targets = want('small-target') && !dark ? await page.call('readTargets') : 0;
+  const targets = (want('small-target') || want('lone-icon')) && !dark ? await page.call('readTargets') : 0;
   const contrast = want('contrast');
   if (contrast) await page.call('look', 'noText', true);
   const { height, view, screenWidth } = await page.call('extent');
@@ -188,7 +201,7 @@ async function walkDown(page, report, width, want, dark = false) {
     await page.call('scrollTo', y);
     await page.frames();
     if (targets)
-      for (const t of await page.call('smallTargetsInView'))
+      for (const t of (await page.call('smallTargetsInView')).filter(() => want('small-target')))
         report.add('small-target', where, { ...t, measured: `${t.width}x${t.height}px, ${t.near} is ${t.distance}px from its center` });
     const lines = contrast ? await page.call('linesInView') : [];
     if (lines.length) {
@@ -253,6 +266,8 @@ async function walkDown(page, report, width, want, dark = false) {
     if (decorative && !dark) report.skip('contrast of texts marked decorative (aria-hidden or role=img)', `${decorative} at ${where}`);
     await page.call('look', 'noText', false);
   }
+  if (targets && want('lone-icon'))
+    for (const t of await page.call('loneIcons')) report.add('lone-icon', where, { ...t, measured: `${t.width}x${t.height}px` });
   if (height > HEIGHT_LIMIT && !dark) report.skip(`the page below ${HEIGHT_LIMIT}px`, `it is ${height}px tall at ${where}`);
   await page.call('look', 'still', false);
   await page.call('scrollTo', 0);
@@ -294,6 +309,7 @@ async function closeLook(page, report, width, want) {
     for (const i of await page.call('unsizedImages'))
       report.add('image-size', width, { ...i, measured: `content below moves ${i.jump}px when it arrives` });
   await walkDown(page, report, width, want);
+  for (const { rule, ...habit } of await page.call('habits')) if (want(rule)) report.add(rule, width, { ...habit, group: habit.kind });
   if (want('cut-text'))
     for (const c of await page.call('cutTexts'))
       report.add('cut-text', width, {
@@ -627,6 +643,7 @@ async function checkPage(browser, url, options) {
     'focus-trap',
     'console',
     'request',
+    ...Object.keys(HABITS),
   ];
   const lanes = [
     () => normal(main),
@@ -654,9 +671,13 @@ function print(report, only) {
     `${showUrl(report.url)}  ${report.status ? `status ${report.status}, ` : ''}"${report.title}", ${(report.ms / 1000).toFixed(1)}s`,
   );
   if (report.movedTo) console.log(`REDIRECTED: this checked ${showUrl(report.movedTo)}, not the page you asked for.`);
+  const habits = found.filter((item) => HABITS[item.rule]);
+  let announced = false;
   for (const [rule, [what, need, reference]] of Object.entries(RULES)) {
     const items = found.filter((item) => item.rule === rule);
     if (!items.length) continue;
+    if (HABITS[rule] && !announced)
+      announced = !console.log('\nLook again. Habits of a first draft, not faults: keep one that has a reason.');
     console.log(`\n${rule} (${items.length}): ${what}. Needs: ${need}. See ${reference}.`);
     for (const item of items.slice(0, SHOWN_PER_RULE))
       console.log(
@@ -664,7 +685,7 @@ function print(report, only) {
       );
     if (items.length > SHOWN_PER_RULE) console.log(`  ${items.length - SHOWN_PER_RULE} more; use --json to list all`);
   }
-  if (!found.length) console.log('\nNothing found by these checks.');
+  if (found.length === habits.length) console.log(`\n${habits.length ? 'No faults' : 'Nothing'} found by these checks.`);
   const accepted = report.list(true);
   if (accepted.length)
     console.log(
@@ -761,7 +782,7 @@ async function main() {
           shoot,
         });
         report.ms = Date.now() - start;
-        if (report.list(false).length) code = Math.max(code, 1);
+        if (report.list(false).some((item) => !HABITS[item.rule])) code = Math.max(code, 1);
         if (report.movedTo) code = 2; // another page was checked, such as a login page
         if (values.json)
           output.push({

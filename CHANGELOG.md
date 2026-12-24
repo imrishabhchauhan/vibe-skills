@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.5
+
+Vibe UI 1.2.0: after the first draft of a screen the agent goes once through a dozen habits that make it look generated, and `look.mjs` lists six of them.
+
 ## 1.3.4
 
 Vibe Copywriting 1.1.0: "make this sound human" starts the skill, and a rewrite keeps quotes, conditions, opinions and texts that are already good.

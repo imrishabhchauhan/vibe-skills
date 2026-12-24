@@ -2,7 +2,7 @@
 name: surfaces
 owns: [corner radius, borders, shadows and elevation, image edges, icon size and stroke, optical alignment, button look, gradients]
 open_when: "cards, buttons, icons or images look slightly off, flat, heavy or mismatched, or a depth or corner style is chosen"
-not_here: {contrast and forced colors: color, whether a box is needed: layout, press and hover motion: motion, hit area: accessibility, looks to avoid: taste}
+not_here: {contrast and forced colors: color, whether a box is needed: layout, press and hover motion: motion, hit area: accessibility, looks to avoid: taste, status chips and colored edges: second-look}
 ---
 # Surfaces
 
@@ -46,11 +46,10 @@ not_here: {contrast and forced colors: color, whether a box is needed: layout, p
 | Button height | Side padding | Text | Icon | Gap |
 | --- | --- | --- | --- | --- |
 | 32 | 12 | 14 | 16 | 6 |
-| 40 | 16 | 14 | 16 | 8 |
-| 48 | 20 | 16 | 20 | 8 |
+| 40 | 20 | 14 | 16 | 8 |
+| 48 | 24 | 16 | 20 | 8 |
 
 - **Main button:** solid accent. If the style wants depth, use a 1px ring in a darker shade of the fill (not gray), a 1px inner top line in white at 20 to 30%, and a short shadow tinted with the fill. The second button is surface color plus a border.
-- **Repeated status chips:** light tint with dark text. A solid fill repeated down a list shouts.
 
 ## Prove
 Nested corners. Fail: any line in the result.

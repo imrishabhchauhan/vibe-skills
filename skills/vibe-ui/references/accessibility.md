@@ -42,7 +42,7 @@ not_here: {contrast numbers and forced colors: color, dialog focus return: overl
 - `list-style: none` removes list semantics in Safari unless the list is inside `nav`. Add `role="list"` when the count matters.
 - `role="menu"` is for application commands and requires arrow keys. Site navigation is `nav` with links; an expandable group is a button with `aria-expanded`.
 - Toggle: change the name or the state, never both. "Mute, pressed" works; "Unmute, pressed" contradicts itself.
-- A card that is one big link reads all its text as the name. Link the title, stretch it with `::after`, keep other buttons above it.
+- A card that is one big link reads all its text as the name. Link only the title and stretch it (see second-look).
 
 ### Live regions
 - The region must be in the page before its text changes; start it empty. Mounting it together with the text is often silent.

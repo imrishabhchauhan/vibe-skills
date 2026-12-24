@@ -1,8 +1,8 @@
 ---
 name: data
-owns: [table or cards, columns, row height, row links and actions, sorting, filtering, paging, selection and bulk actions, export, chart choice, axes, meaning of zero missing and future values, comparisons and totals, tables on phones]
+owns: [table or cards, columns, row height, actions in a row, sorting, filtering, paging, selection and bulk actions, export, chart choice, axes, meaning of zero missing and future values, comparisons and totals, tables on phones]
 open_when: "the screen lists records or shows numbers, totals, trends or charts, also a table on a phone"
-not_here: {which numbers deserve a tile: app-screens, loading and empty: states, sticky and overflow: layout, digit style and truncation: type, status colors: color, date and number formats: words}
+not_here: {which numbers deserve a tile: app-screens, loading and empty: states, sticky and overflow: layout, digit style and truncation: type, status colors: color, status chips and rows that open: second-look, date and number formats: words}
 ---
 # Data
 ## Decide
@@ -40,7 +40,6 @@ not_here: {which numbers deserve a tile: app-screens, loading and empty: states,
 - Shift + click on a checkbox selects the range from the last one. The count and Clear stay in view.
 - The header checkbox selects this page. Offer "Select all 1,284 matching" as a second step, and send the filter to the server, not the ids. Before a delete the server compares the count that the person confirmed, and asks again if it differs. Report partial results ("47 archived, 3 failed") and keep the failed rows selected.
 - The bulk bar covers the toolbar in place; it must not push rows down under the pointer.
-- If the row is clickable, the name is still a real link, so open in new tab, keyboard and copy link work. Ignore the row click when text is selected or an inner control was hit.
 - Live data must not reorder rows under the pointer. Show "3 new" and apply it on click.
 - Sticky header cells lose their borders under `border-collapse: collapse`. Use `separate` with zero spacing.
 
