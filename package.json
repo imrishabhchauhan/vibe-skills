@@ -1,0 +1,27 @@
+{
+  "name": "vibe-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vibe UI, Vibe Performance, Vibe Security and Vibe Copywriting, installed with one command.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "update": "node tools/copy-skills.mjs",
+    "check": "node tools/copy-skills.mjs --check",
+    "test": "node --test \"test/*.test.mjs\"",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "author": "Rishabh Chauhan (https://github.com/imrishabhchauhan)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imrishabhchauhan/vibe-skills.git"
+  },
+  "homepage": "https://github.com/imrishabhchauhan/vibe-skills#readme",
+  "bugs": "https://github.com/imrishabhchauhan/vibe-skills/issues"
+}

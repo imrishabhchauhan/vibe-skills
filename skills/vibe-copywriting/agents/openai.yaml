@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe Copywriting'
+  short_description: 'Write and check copy that people read, trust and act on'
+  default_prompt: 'Use $vibe-copywriting to review this text. List the faults by harm to the reader and change nothing yet.'

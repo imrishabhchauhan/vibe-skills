@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe UI'
+  short_description: 'Audit, build and improve any user interface'
+  default_prompt: 'Use $vibe-ui to review this screen. Report the faults by harm and change nothing yet.'

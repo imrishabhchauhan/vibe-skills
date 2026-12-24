@@ -1,0 +1,14 @@
+{
+  "name": "vibe-family",
+  "description": "Vibe UI, Vibe Performance, Vibe Security and Vibe Copywriting in one plugin.",
+  "owner": {
+    "name": "Rishabh Chauhan"
+  },
+  "plugins": [
+    {
+      "name": "vibe-skills",
+      "source": "./",
+      "description": "Four skills that work together: interface, speed, security and copywriting."
+    }
+  ]
+}

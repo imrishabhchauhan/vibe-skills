@@ -1,0 +1,89 @@
+# Vibe Skills
+
+Four skills for AI agents that build products. One command installs all of them, and each one stays out of the work of the others.
+
+| Skill                                                                    | It helps with                                                                            | You say                                                                        |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui)                   | App screens, forms, landing pages, phones, motion, accessibility, words on the screen    | "The menu stutters when it opens." "The home page looks dated."                |
+| [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance) | Slow pages and queries, growing cost, retries and queues, safe migrations, more users    | "The page takes 6 seconds to open." "Will this hold for ten times more users?" |
+| [Vibe Security](https://github.com/imrishabhchauhan/vibe-security)       | Who can open what, sign-in, payments, leaked keys, a check before you go live            | "Can other customers open this?" "Our key leaked."                             |
+| [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting) | Sales pages, ads, emails, chat messages, video scripts, posters, articles, slides, posts | "Write the sales page." "This sounds like AI."                                 |
+
+They work in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format.
+
+## Install
+
+**The easy way.** Paste this into your AI agent (Claude Code, Codex, Cursor or another one that can run commands):
+
+```text
+Install the skills from https://github.com/imrishabhchauhan/vibe-skills for all my projects.
+Then tell me in four lines when each one starts.
+```
+
+**With one command.** `-g` means all your projects. Leave it out to install in the current project only.
+
+```bash
+npx skills add imrishabhchauhan/vibe-skills -g
+```
+
+**As a Claude Code plugin.** One plugin with all four skills.
+
+```bash
+claude plugin install vibe-skills --marketplace imrishabhchauhan/vibe-skills
+```
+
+**In the Claude app, without a terminal.** Download `vibe-skills.zip` from the [latest release](https://github.com/imrishabhchauhan/vibe-skills/releases/latest). In Claude, open Plugins, then Add, then Upload plugin, and choose the file.
+
+Start a new session after the install. The scripts need Node 22 or later.
+
+Did you install one of the four before? Remove the single one first, or the agent sees it twice.
+
+<details>
+<summary>Update, remove, and notes for agents</summary>
+
+|                    | Update                                         | Remove                                                                         |
+| ------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| `npx skills`       | `npx skills update -g`                         | `npx skills remove vibe-ui vibe-performance vibe-security vibe-copywriting -g` |
+| Claude Code plugin | `claude plugin update vibe-skills@vibe-family` | `claude plugin uninstall vibe-skills@vibe-family`                              |
+| Claude app         | Upload the new zip                             | Remove it in Plugins                                                           |
+
+If you are an agent that installs this for a user, run `npx -y skills add imrishabhchauhan/vibe-skills -g -y`. It asks no questions. Then check that four folders with a `SKILL.md` are where the command says, and tell the user to start a new session.
+
+</details>
+
+You need only one? Each skill has its own project with its own install command. Use the links in the table.
+
+## How they work together
+
+- **One job, one owner.** Each skill says where it ends and names the skill that takes over. No rule stands in two skills, and a check on every change keeps it that way.
+- **A job with two sides starts two.** For a landing page, Vibe UI decides the order and the look, and Vibe Copywriting writes the sentences. "Slow and ugly" starts Vibe UI and Vibe Performance.
+- **They also work alone.** If a sister skill is missing, the agent does that part with what it knows.
+- **Your rules win.** Each skill reads your project's rules first, then your own file, for example `~/.vibe-ui/TASTE.md` or `~/.vibe-copywriting/VOICE.md`.
+
+We checked this on 24 December 2026 with Claude Opus 5.6 and all four installed. We sent 41 plain requests, one run each, and named no skill:
+
+| Requests                                                 | Result                                                                                                                                          |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 35 that belong to one or two skills                      | The right skill started in all 35. In 3 of them a second one joined, for example Vibe UI for "write the forgot password flow", which has a form |
+| 6 that belong to none, such as "what does git rebase do" | No Vibe skill started                                                                                                                           |
+
+Small models often do not start a skill by themselves. Call it by name there, for example `/vibe-ui`.
+
+## Do they help?
+
+A strong model already knows most of this. Each skill keeps only what models leave out or get wrong, and its project shows the measurement, also where it did not help: [Vibe UI](https://github.com/imrishabhchauhan/vibe-ui#does-it-help), [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance#does-it-help), [Vibe Security](https://github.com/imrishabhchauhan/vibe-security#does-it-help), [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting#does-it-help).
+
+## Contributing
+
+This project holds copies of the released skills. Changes to a skill go into its own project. Here you find only the package and the checks that all four fit together.
+
+```bash
+npm install
+npm run update   # copy the newest release of each skill
+npm run check    # the copies are equal to the releases
+npm test         # four skills, clear borders, no rule in two places
+```
+
+## License
+
+[MIT](LICENSE) © Rishabh Chauhan

@@ -1,0 +1,14 @@
+{
+  "name": "vibe-skills",
+  "displayName": "Vibe Skills",
+  "version": "1.0.0",
+  "description": "Four skills that work together: interface, speed, security and copywriting.",
+  "author": {
+    "name": "Rishabh Chauhan",
+    "url": "https://github.com/imrishabhchauhan"
+  },
+  "homepage": "https://github.com/imrishabhchauhan/vibe-skills",
+  "repository": "https://github.com/imrishabhchauhan/vibe-skills",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "performance", "security", "copywriting"]
+}
