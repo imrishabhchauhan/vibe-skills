@@ -1,7 +1,7 @@
 ---
 name: human
-owns: [signs of machine-written text, plain words, idioms, one name for one thing, sentence rhythm, a personal voice]
-open_when: "a text sounds generated, stiff or generic, or it is long, personal or signed by a person (article, post, bio, letter)"
+owns: [what stays in a rewrite, signs of machine-written text, plain words, idioms, one name for one thing, sentence rhythm, a personal voice]
+open_when: "a text should sound human, or it sounds generated, stiff or generic, or it is long, personal or signed by a person (article, post, bio, letter)"
 not_here: {fixed rules for instructions: simple-english, facts and gaps: core}
 ---
 # Human
@@ -9,7 +9,17 @@ not_here: {fixed rules for instructions: simple-english, facts and gaps: core}
 ## Decide
 1. **Whose voice is it?** A person: first person, their own words from the request, one view they hold. A company: "we" for what it does, "you" for the reader.
 2. **Is there a sample of their writing?** Read it before you write. Copy sentence length, warmth and favorite words, not their mistakes.
-3. **Who reads it in a second language?** Many of your readers do. Then the idiom list below is a hard limit.
+3. **Is it already human?** Read the whole text first. Slang, a joke, an odd detail, a grumpy fragment, a sentence that changes its mind: a person wrote that. Return it as it is, with its dashes, its fragments and its paragraphs, and one line after it: "Unchanged, it already sounds like you." No praise, no joined sentence, no extra "so". That is a full answer, not a lazy one. If one part was pasted in from a machine, only that part changes or goes.
+4. **Who reads it in a second language?** Many of your readers do. Then the idiom list below is a hard limit.
+
+## What stays when you rewrite
+Smoothing does more harm than a stiff sentence. These come through unchanged:
+- **A quote,** letter by letter, with its odd commas, capitals and small mistakes. Also a title and a name.
+- **An opinion at its full strength.** "I refuse to sell it" does not become "we do not offer it". Keep the writer's own sentence.
+- **How sure it is.** "May", "they reported", "in our small test", "happened together", "we plan to" do not become "does", "they had", "always", "because" and "we will".
+- **What somebody has to do:** the date, the exception, "must", the safety line. "Must stay behind the line" is not "kindly stay behind the line".
+- **A true contrast.** "We did not lose the backups. We lost the keys." says two facts. Only a contrast with something that nobody claimed goes out.
+- **The parts.** Three thoughts stay three paragraphs, and a reason that you cut gets no new reason in its place.
 
 ## Traps
 **Patterns that say "a machine wrote this".** Current models have dropped the old hype words. These are left:

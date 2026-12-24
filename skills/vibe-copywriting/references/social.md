@@ -31,7 +31,7 @@ Nobody opened the app for you. Each line earns the next one.
 | X post | 280, a link counts 23, an emoji 2 | one idea; in a thread one per post |
 
 - The caption adds to the picture and does not describe it.
-- Hashtags: 3 to 5 on LinkedIn and Instagram, 0 to 2 on X, at the end. Tags people search, one of your place or trade.
+- Hashtags: 3 to 5 on LinkedIn and Instagram, 0 to 2 on X, at the end. Instagram allows 5 for each post, no more. Tags people search, one of your place or trade.
 - Profile headline: who you help, with what, the proof. Not a list of titles.
 - About: first person for a person, "we" for a company. End with one way to reach you.
 - Reply to a complaint: say what you understood, what happens now, then go to a private message. Never sell under another person's post.

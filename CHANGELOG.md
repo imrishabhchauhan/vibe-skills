@@ -1,8 +1,12 @@
 # Changelog
 
-## 1.3.3
+## 1.3.4
 
 Vibe Copywriting 1.1.0: "make this sound human" starts the skill, and a rewrite keeps quotes, conditions, opinions and texts that are already good.
+
+## 1.3.3
+
+Published by mistake with the files of 1.3.2. Use 1.3.4.
 
 ## 1.3.2
 

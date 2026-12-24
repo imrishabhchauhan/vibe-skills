@@ -1,10 +1,10 @@
 ---
 name: vibe-copywriting
-description: "Use before writing, rewriting, shortening or checking any text that must win, explain or tell something to a reader, even one headline, subject line or caption: web and sales pages, prices, ads, emails, WhatsApp and SMS, video scripts, posters, brochures, proposals, articles, slides, posts, bios, notices. Holds the faults that good drafts still have (facts said twice, small inventions, too long, a line any competitor could use), platform limits checked in December 2026, and a script that counts characters and finds repeats. Also use when a text sounds like AI, or a task needs such words and nobody mentions copy. Not for words inside a product's screens such as labels, errors and menus, for page layout or design, for code comments, commit messages or technical documentation, and not for answers in chat."
+description: "Use before writing, rewriting, shortening or checking any text that must win, explain or tell something to a reader, even one headline, subject line or caption: web and sales pages, prices, ads, emails, WhatsApp and SMS, video scripts, posters, brochures, proposals, articles, slides, posts, bios, notices. Holds the faults that good drafts still have (facts said twice, small inventions, too long, a line any competitor could use), platform limits checked in December 2026, and a script that counts characters and finds repeats. Also use when a text should sound human, natural or less like AI, whoever wrote it, or a task needs such words and nobody mentions copy. Not for words inside a product's screens such as labels, errors and menus, for page layout or design, for code comments, commit messages or technical documentation, and not for answers in chat."
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.3"
+  version: "1.1.0"
 ---
 # Vibe Copywriting
 
@@ -19,7 +19,7 @@ This file is only a map. **Work in this order. It decides if the skill helps:**
 | They ask | Do | End with |
 |---|---|---|
 | Write, create, "I need a ..." | **Write.** Draft, then section 2 | The finished text, then what to check |
-| Rewrite, improve, "sounds like AI" | **Rewrite.** Their text is the draft. Keep their facts and way of speaking. Open `human` too | The new text and one line on what changed |
+| Rewrite, improve, "make it sound human" | **Rewrite.** Their text is the draft. Open `human` first: it says what stays word for word. A sentence that works is not touched, and a text that works comes back as it is | The text first, nothing before it. Below it only a question whose answer changes the text |
 | Shorten, make it fit | **Cut.** Whole facts go, not small words. Change no other line | The text, its count, and which facts left |
 | Review, check, "is this good?" | **Review.** Change nothing | Faults by harm to the reader, each with its line and a better one, then ask |
 | Several channels at once | **Campaign.** One brief, then one channel at a time with its own file. Each has a new job | Each text in its real form |
@@ -34,7 +34,7 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 2. **Change a line only for a reason:** the reader is misled or slowed down, hears the same thing twice in one view, a statement has no source, a limit is broken, or a part cannot go out as it is.
 3. **Check the facts, sentence by sentence:** where does the user say this? An effect ("so nothing is forgotten"), a reason, an example or an offer of help that you added goes out. Each fact of the user stands. Ask only for what changes the text and cannot be found: at most 3 questions, all at once. Without a chat, make the text complete without the missing fact, and ask below it.
 4. **Run the script,** then the Prove list of the file. Fix and check again.
-5. **Hand over the text first,** ready to go out. Then up to three lines: what to check, what is missing. Nothing extra.
+5. **Hand over the text first,** ready to go out. Then up to three lines: what to check, what is missing. Nothing extra: no list of what you cut, no report about the script.
 
 ## 3. True and fair
 
@@ -49,7 +49,7 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 | When | Open |
 | --- | --- |
 | Always, when the draft is written and before the file for the channel: the brief, the ten versions and the check that every text needs | `references/core.md` |
-| A text sounds generated, stiff or generic, or it is long, personal or signed by a person (article, post, bio, letter) | `references/human.md` |
+| A text should sound human, or it sounds generated, stiff or generic, or it is long, personal or signed by a person (article, post, bio, letter) | `references/human.md` |
 | The first screen of a website, app page or event page needs its headline, subline, buttons or an idea for the scene | `references/hero.md` |
 | A landing page, website page, price section, product description, questions and answers, or the title and description for search | `references/sales-page.md` |
 | You write or check a Google, Meta, LinkedIn or YouTube ad, or the words on an ad picture | `references/ads.md` |
