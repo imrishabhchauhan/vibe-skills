@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+The version number of the plugin follows again, so installed copies update.
+
 ## 1.6.1
 
 Vibe Researcher 1.0.2 and Vibe Marketing 1.0.1: their scripts also work when the skill is opened through a linked folder. Before, they printed nothing.
