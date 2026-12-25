@@ -12,7 +12,7 @@ not_here: {code of a framework or host: frameworks, Next.js code: nextjs, bots o
 1. **Closed door:** password page, log-in, firewall challenge, 5xx, robots.txt that answers 5xx or 429.
 2. **Told to stay out:** noindex in the HTML, in the HTTP header, or added by a script.
 3. **Another address was named:** canonical or redirect to a different page.
-4. **Nothing to read:** the text comes only after JavaScript, or not at all.
+4. **Nothing to read:** the text comes only after JavaScript, or not at all. A page can look complete in the browser and send a fifth of its text, with menu and footer in place: count with `page-check`.
 5. **Nobody leads there:** no `<a href>` and no sitemap.
 6. **All fine from outside:** ask for Search Console, URL Inspection. "Discovered, not indexed": Google knows it and has not come. "Crawled, not indexed": it came and did not keep it. Google gives no reason and calls it no fault by itself. If steps 1 to 5 are clean, it is mostly the page, not a tag: compare with what ranks (`content`), link to it from strong pages.
 
@@ -35,6 +35,7 @@ not_here: {code of a framework or host: frameworks, Next.js code: nextjs, bots o
 - robots.txt: a group with the name of a bot **replaces** the group `*` for it. 4xx (not 429) means all is open. 5xx or 429 stops Google for 12 hours, then it uses its last copy, and without one it stays away. After about 30 days it reads a site that answers normally as if it had no robots.txt, with the closed parts too. `noindex:` and `crawl-delay:` do nothing at Google.
 - 404 and 410 are the same for Google. 401 and 403 are no way to slow it down. 200 with "not found" on it is a fault: Google calls it soft 404.
 - The live test in Search Console shows if a page could be read, not which canonical Google will choose. Google chooses itself; redirect and canonical are strong hints, the sitemap a weak one.
+- **Page indexing lists at most 1,000 example addresses, not all of them,** and the live test has a daily limit for each property. Keep it for pages that earn. "Not indexed" in the tens of thousands can be filter addresses that nobody misses: read the examples and look at the sitemap pages alone before you raise an alarm.
 - There is no duplicate penalty. One of the copies is shown, the others are not.
 - Google's Indexing API is only for job offers and live videos. IndexNow does not reach Google; it reaches Bing, Yandex, Naver, Seznam, Yep and Amazon.
 - `priority` and `changefreq` are ignored. `lastmod` counts only when it is true: the date of the text, not of the build. With a time it needs a time zone.

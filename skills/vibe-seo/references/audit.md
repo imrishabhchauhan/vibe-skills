@@ -18,7 +18,7 @@ not_here: {one page that is not in Google: indexing, lost traffic: traffic, chan
 
 **Order.** `S` is the `scripts` folder of this skill. Steps 1 to 3 run at the same time.
 1. `node S/site-crawl.mjs <url> --save before.json`. Set `--max` above the number of addresses in the sitemap, up to about 2,000. Larger: read it in parts and say which.
-2. `node S/page-check.mjs <url>` for one page of each kind: start page, the page that earns, a list, an article. Not more than five.
+2. `node S/page-check.mjs <url>` for **each page that earns** and each one that the crawl lists under "parts drawn only in the browser", then for one of every other kind. Two pages of the same kind can load their text in different ways.
 3. `node S/bots-check.mjs <url>`.
 4. With access: `node S/traffic-check.mjs <export>` (`traffic`).
 5. Read the page that should earn as the person who searches: open the results for its main query and compare (`content`). This is where most sites really lose, and no script sees it.

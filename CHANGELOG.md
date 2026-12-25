@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0
+
+- **Vibe SEO 1.2.0:** finds pages whose text comes only in the browser, titles that are only a code, and filter addresses that machines walk through at your cost. It puts visits and results side by side for each kind of page.
+- **Vibe Copywriting 1.3.2:** full names in search titles, and years that change only when the text was checked.
+
 ## 1.7.0
 
 **Vibe Security 1.2.0:** false mail in the name of your domain, how to close it without losing your own mail, and a check of the record from outside. Phone apps cover salary and bank data in the app switcher.

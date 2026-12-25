@@ -13,7 +13,7 @@ not_here: {how to read a number or a report: metrics, visits from AI services: a
 2. **Compared with what?** Same weekdays, 28 days against 28 days, and against last year for the season.
 3. **On which day?** The day decides more than any theory. Write it next to the releases of the site, days before it included.
 4. **Which part?** One folder, one country, one device, brand or other queries. One part fell and the rest did not: look for a release, noindex, robots.txt, canonical, redirects there (`indexing`).
-5. **Did an update of Google run then?** Only then it is a candidate, and it hits the whole site or a subject, seldom one template overnight.
+5. **Did an update of Google run then, or does one run today?** Look before you explain a change or start a set of new pages: while one runs, nobody can judge either. Only then it is a candidate, and it hits the whole site or a subject, seldom one template overnight.
 6. **Same positions, same impressions, fewer clicks:** the results page changed (AI answer, ads, map, shops). Open it.
 7. **Fewer impressions at the same positions:** fewer people search. Google Trends, last year.
 8. **Search Console, Manual actions and Security issues:** both must be empty.
@@ -22,7 +22,7 @@ not_here: {how to read a number or a report: metrics, visits from AI services: a
 
 ## Traps
 - **Google's impressions, CTR and positions from 13 May 2025 to 27 April 2026 are wrong** (a fault in the counting; clicks are right). Comparisons with that time show a fall that never was. More such days: FAQ results ended on 7 May 2026, the report on generative AI counted too little from 9 to 11 November, and since 5 December fewer queries count as brand. Google keeps the list under "Data anomalies in Search Console".
-- The start in Google's status list can be the day of the announcement. The December 2026 core update was announced on 24 November and ran from 2 to 18 December.
+- The start in Google's status list can be the day of the announcement. The December 2026 core update was announced on 24 November and ran from 2 to 18 December. An entry without an end can be only announced: "Preannounced" in its text is not "Released".
 - Judge a core update a full week after its end, against the week before its start. From place 2 to 4: do nothing. Do not delete pages in the days after. Recovery takes days to months. Since 24 November 2026 Search Console takes feedback on a named update; it changes nothing for a single site.
 - Updates of 2026: core 27 March to 8 April, 21 May to 2 June, 10 to 24 November, 2 to 18 December · spam 24 March, 24 June, 18 August, 24 September to 8 October, 8 December · Discover 5 to 27 February (only English readers in the USA). The next core update was announced for January 2027. Newer ones: `status.search.google.com`.
 - An algorithm is no penalty. A manual action stands in Search Console and can be appealed there. A normal loss of rank has no note and no appeal.

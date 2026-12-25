@@ -45,7 +45,7 @@ Disallow: /
 ## Defaults
 **A new site, no special wish:** robots.txt lets everybody in, the settings of Search Console stay on Include, the text stands in the first HTML, IndexNow tells Bing about changes. Then `ai-answers` for the work that gets a site named.
 
-**A firewall or CDN in front:** let the real bots through by their published addresses, not by their names. `node S/log-check.mjs <log>` compares both and shows who is refused, who meets errors and who never came. Take at least a week of the log of the CDN or server, with the address of the visitor in it.
+**A firewall or CDN in front:** let the real bots through by their published addresses, not by their names. `node S/log-check.mjs <log>` compares both and shows who is refused, who meets errors, who never came, and which addresses machines ask for without end (`structure`). Take at least a week of the log of the CDN or server, with the address of the visitor in it.
 
 ## Prove
 - `node scripts/bots-check.mjs <url>`: the wish from the table above stands there line by line, on the live host.

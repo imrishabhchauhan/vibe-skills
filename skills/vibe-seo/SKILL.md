@@ -4,7 +4,7 @@ description: "Use before writing, changing or answering anything about being fou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.4"
+  version: "1.2.0"
 ---
 # Vibe SEO
 
@@ -84,7 +84,7 @@ They are in this skill's folder, not in the project: run `node <folder of this f
 | `node scripts/page-check.mjs <url>` | One page: status, robots, canonical, title, text with and without JavaScript, languages, markup |
 | `node scripts/site-crawl.mjs <url>` | The whole site by kind of page: contradictions, dead links, copies, missing pages that answer 200. `--save` and `--compare` for releases, `--redirects` for a move |
 | `node scripts/bots-check.mjs <url>` | Which search engines and AI services may read the page, by robots.txt and firewall |
-| `node scripts/log-check.mjs <log>` | A server log: which bots are real, who is refused, who never came |
+| `node scripts/log-check.mjs <log>` | A server log: real bots, who is refused, endless addresses, data |
 | `node scripts/traffic-check.mjs <export>` | A Search Console export with dates: is a change real, since when, in which part, and which update ran then |
 | `node scripts/queries-check.mjs <export>` | Queries and pages: hidden and cut parts, click rate against your own pages, where a better place pays |
 | `node scripts/analytics-check.mjs <reports>` | GA4: faults in the set-up, sources, AI visits, results. `--search` joins it with Search Console |

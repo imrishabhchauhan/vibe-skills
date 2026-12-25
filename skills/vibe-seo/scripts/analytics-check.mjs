@@ -5,6 +5,7 @@ import { isPrivate, printReport, readText, report, runMain, safeText, usageError
 import {
   days,
   groupBy,
+  groupOf,
   joinFiles,
   MEDIUM,
   num,
@@ -394,6 +395,22 @@ function landing(file, r) {
   const count = file.counts.includes('converted') ? 'converted' : 'keyEvents';
   if (!all[count]) return;
   const usual = all[count] / all.sessions;
+  // Page by page, ten visits here and there say nothing. All articles together do.
+  const kinds = [
+    ...groupBy(
+      list.filter((x) => !unset.includes(x)),
+      (x) => groupOf(x.name),
+    ),
+  ].map(([name, rows]) => ({ name, rows, ...add(rows) }));
+  if (kinds.some((k) => k.rows.length > 1) && kinds.length > 1)
+    r.info(
+      'visits and results by kind of page',
+      'a kind with many visits and no result needs a next step for its reader, not more pages of that kind',
+      kinds
+        .sort((a, b) => b.sessions - a.sessions)
+        .slice(0, 8)
+        .map((k) => `${k.name}: ${visits(k)}, ${count === 'converted' ? `${num(k[count])} with a result` : keys(k[count])}`),
+    );
   const silent = list.filter((x) => !x[count] && !unset.includes(x) && x.sessions * usual >= 5);
   if (silent.length)
     r.look(

@@ -6,6 +6,7 @@ import { checkHtml, untranslated } from './page-check.mjs';
 import {
   address,
   blockedBy,
+  countWords,
   follow,
   get,
   groupFor,
@@ -54,6 +55,8 @@ It obeys robots.txt, stays on one host and stops when the site asks for fewer re
 Exit code: 0 no proven fault, 1 at least one, 2 could not read the site, 3 no fault but something was not read.`;
 
 const BOT = 'vibeseo';
+/** Below so many words in the main part, a sign of parts that only the browser draws is worth a second look. */
+const THIN = 200;
 const DOOR = /^\/(password|log-?in|sign-?in|account\/login|wp-login\.php|coming-soon|maintenance)\b/i;
 const strip = (host) => host.replace(/^www\./, '');
 /** Files that people open. Their address is asked, their content is not read. */
@@ -77,6 +80,59 @@ const pageNumber = (url) => {
   for (const [key, value] of searchParams) if (PAGING.test(key) && /^\d+$/.test(value)) return Number(value);
   return Number(/\/page\/(\d+)\/?$/.exec(pathname)?.[1] ?? 1);
 };
+
+/** What the main part leaves behind where only the browser will draw something. Null when nothing shows it. */
+export function drawnLater(html) {
+  const all = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ');
+  // A chat button or a menu that comes later, outside of the main part, takes no text away.
+  const shown = /<main[\s>][\s\S]*<\/main>/i.exec(all)?.[0] ?? all;
+  const waiting = [...shown.matchAll(/<!--\$\?--><template id="B:([\w-]+)"/g)].filter(([, id]) => !all.includes(`id="S:${id}"`));
+  const signs = [
+    [/<!--\$!-->/.test(shown), 'a part that React left to the browser'],
+    [waiting.length, 'a part that was still loading when the answer ended'],
+    [/<astro-island\b[^>]*\bclient="only"/i.test(shown), 'an Astro island with client:only'],
+    [/<(div|main|section)\b[^>]*\bid="(root|app|__next|__nuxt|___gatsby)"[^>]*>\s*<\/\1>/i.test(shown), 'an empty box for an app'],
+    [/<[a-z][\w-]*\b[^>]*(\baria-busy="true"|\bclass="([^"]*[\s_-])?skeleton)/i.test(shown), 'a placeholder that waits for its text'],
+  ];
+  return signs.find(([yes]) => yes)?.[1] ?? null;
+}
+/** Words of the main part. React sends late parts behind the page and moves them with a script: they were sent, so they count. */
+function sentWords(html, text) {
+  const late = html.search(/<div hidden(="")? id="S:/);
+  if (late < 0 || !/<main[\s>]/i.test(html)) return countWords(text);
+  const rest = html
+    .slice(late)
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return countWords(`${text} ${rest}`);
+}
+
+// ---------- titles ----------
+
+const segments = (title) => title.split(/\s+[|\u2013\u2014\u00b7\u2022-]\s+|:\s+/).filter(Boolean);
+const PLAIN_CAPITALS = /^(ABOUT|BLOG|FAQS?|HELP|HOME|JOBS?|LOGIN|MENU|NEWS|PRESS|SALE|SHOP|TEAM|TERMS)$/;
+/** "BBA", "B.Sc.", "HX-200", "MBA HR": initials or a code. The name of a thing in small letters is none. */
+const isCode = (text) => {
+  const words = text.split(/\s+/);
+  return (
+    words.length <= 2 &&
+    /[A-Z]/.test(text) &&
+    words.every(
+      (w) =>
+        !PLAIN_CAPITALS.test(w) &&
+        (/^[A-Z][A-Z&/]{0,5}$/.test(w) || /^(?=.*\d)[A-Z\d][A-Z\d./-]{0,9}$/.test(w) || /^([A-Z][a-z]{0,4}\.)+([A-Z][a-z]{0,4})?$/.test(w)),
+    )
+  );
+};
+/** Pages whose title is only a code, when the name of the site and other parts that many titles share are taken away. */
+export function codeTitles(pages) {
+  const count = new Map();
+  for (const p of pages) for (const part of new Set(segments(p.title))) count.set(part, (count.get(part) ?? 0) + 1);
+  return pages.filter((p) => {
+    const own = segments(p.title).filter((part) => count.get(part) < 3 && part !== p.siteName);
+    return new URL(p.url).pathname !== '/' && own.length > 0 && own.every(isCode);
+  });
+}
 
 // ---------- crawl ----------
 
@@ -193,6 +249,9 @@ export async function crawl(start, { max = 300, delay = 100, sitemaps = [], as =
       canonical,
       noindex: isNoindex(rules)?.from ?? null,
       words,
+      siteName: doc.metas.find((m) => m.property === 'og:site_name')?.content ?? '',
+      // A short page is fine. Few words beside a sign of a missing part are worth a second look.
+      later: sentWords(html, text) < THIN ? drawnLater(html) : null,
       print: hash(text),
       me: address(me),
       versions: versions.map((v) => [v.hreflang, address(full(v.href))]),
@@ -659,6 +718,15 @@ export async function judge(site, { alike = false } = {}) {
       urls,
     );
 
+  const later = open.filter((p) => p.later && !p.findings.some((f) => f.rule === 'almost no text in the HTML'));
+  if (later.length)
+    r.look(
+      'parts drawn only in the browser',
+      `${many(later.length, 'page')} with little text in the HTML and a sign that more comes later. Run page-check on these: it counts the words before and after JavaScript`,
+      withSample(show(later.map((p) => p.url)), `seen: ${later[0].later}`),
+      later.map((p) => p.url),
+    );
+
   // Texts that repeat
   const own = open.filter((p) => !p.canonical || p.canonical === p.url);
   const prints = new Map();
@@ -698,6 +766,24 @@ export async function judge(site, { alike = false } = {}) {
         ),
     );
   else if (open.length > 1) r.pass('each page has its own title');
+  const codes = codeTitles(own);
+  if (codes.length)
+    r.look(
+      'title has only initials or a code',
+      `${many(codes.length, 'page')}. Start with the full name that people search, then the short form. Right if the short form is what they type`,
+      withSample(show(codes.map((p) => p.url)), `seen: "${codes[0].title.slice(0, 70)}"`),
+      codes.map((p) => p.url),
+    );
+  const years = new Map();
+  for (const p of open)
+    for (const year of new Set(p.title.match(/(?<![\d.,/-])20[1-4]\d(?![\d,/])/g) ?? []))
+      years.set(year, [...(years.get(year) ?? []), p.url]);
+  if (years.size)
+    r.info(
+      'a year in the title',
+      'true only while the text under it was checked for that year. The year of a law, a report or an edition stays',
+      [...years].sort(([a], [b]) => a - b).map(([year, urls]) => `${year}: ${many(urls.length, 'page')}, for example ${safeUrl(urls[0])}`),
+    );
   const plain = open.filter((p) => !p.described);
   if (plain.length)
     r.info(

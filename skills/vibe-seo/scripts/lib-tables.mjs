@@ -76,7 +76,7 @@ export function nameTest(names) {
 // ---------- addresses ----------
 
 /** Added by ads, mails and Google's shopping listings. They do not change what the page shows. */
-const TRACKING = /^(utm_\w+|gclid|gbraid|wbraid|dclid|fbclid|msclkid|srsltid|igshid|mc_[ce]id|_gl|_ga|gad_\w+)$/i;
+export const TRACKING = /^(utm_\w+|gclid|gbraid|wbraid|dclid|fbclid|msclkid|srsltid|igshid|mc_[ce]id|_gl|_ga|gad_\w+)$/i;
 
 /** Under these names every customer has a site of his own. */
 const SHARED =

@@ -24,7 +24,8 @@ not_here: {what the page must answer: content, stars and other markup: markup, l
 - A video shows up as a video only from a page whose main subject it is. The same video inside an article gets at most a small badge, with or without markup. Its thumbnail needs an address that stays.
 - **SVG is not on Google's list for favicons.** Offer PNG or ICO beside it: square, larger than 48 pixels, one for each host name, open for Googlebot-Image. The change takes days to weeks.
 - Text from another language in the title is replaced or ignored: title and page share language and script.
-- "2026" in a title with a text of 2023 disappoints people. Change the text first.
+- **A year in a title** is a promise about the text. Change it only after the text was checked for that year. A template may write it only where the text stays true by itself, such as a list from live data. `site-crawl` lists the typed years. The year of a law, a report or an edition stays.
+- **Only initials or a code** ("BBA", "HX-200"), often from a field of the database: the full name comes first, unless people type the short form. `site-crawl` counts them by kind of page.
 
 ## Defaults
 **Title:** what the visitor searches, then what makes this page different, then the brand if there is room. True, one per page, in their words. If there is a `.vibe-copywriting/VOICE.md` in the project or the home folder, its spelling and forbidden words count here too.

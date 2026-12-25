@@ -21,6 +21,7 @@ Take it out of the sitemap, the lists and the links in texts at the same time. L
 **Filter pages:** is the combination searched for ("red running shoes")?
 - **Yes:** a real page with a clean address, own title, a sentence of help, links to it. A handful, not all.
 - **No:** close `/*?*color=` in robots.txt, or let the filter work without a new address. Canonical and nofollow are weaker for this. Two filter orders never make two open addresses, and an empty combination answers 404.
+- **A filter link is an open door.** Ten filters make millions of addresses, and robots.txt stops only bots that obey it. The others walk through them under the names of browsers, and you pay for each page. `node S/log-check.mjs <log>` shows it: hundreds of addresses asked for once, and their part of the data. Take the cause away: links only to the few real pages, all other filters work in the browser on one fixed file. A block in the firewall helps until then.
 
 **Many pages from data (cities, comparisons, templates)?** One question decides: would this page help somebody if there were no search engines, and does it hold data that the others lack? Yes: start with the best 20 to 50, look after some weeks if they are kept and visited, then go on. No: one good page for all. At thousands of pages: sitemaps made from the data (50,000 addresses for each file, one file for each kind of page, so that Search Console shows which kind is left out), pages without own data closed, hubs that link to each page.
 

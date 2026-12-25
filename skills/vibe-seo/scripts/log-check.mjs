@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Reads a server log: which search and AI bots really came, which only used their names, and what they were answered.
+// Reads a server log: which search and AI bots really came, which only used their names, what they were answered,
+// and which addresses are asked for without end.
 import dns from 'node:dns/promises';
 import fs from 'node:fs';
 import net from 'node:net';
 import readline from 'node:readline';
 import zlib from 'node:zlib';
 import { get, isPrivate, printReport, readText, report, runMain, safeText, say, usageError } from './lib.mjs';
-import { groupBy, num, share } from './lib-tables.mjs';
+import { groupBy, num, share, TRACKING } from './lib-tables.mjs';
 
 const USAGE = `Usage: node log-check.mjs <log> [more logs] [options]
   <log>              access log of nginx or Apache (combined), of CloudFront, of an AWS load balancer, or one JSON object a line
@@ -54,8 +55,9 @@ const FROM_AI =
 
 // ---------- one line ----------
 
-const COMBINED = /^(\S+) (\S+) .*?\[([^\]]+)\] "(?:[A-Z]+) (\S+)(?:[^"\\]|\\.)*" (\d{3}) \S+(?: "((?:[^"\\]|\\.)*)" "((?:[^"\\]|\\.)*)")?/;
-const BALANCER = /^(?:https?|h2|grpcs?|wss?) (\S+) \S+ (\S+):\d+ \S+ \S+ \S+ \S+ (\d{3}) .*?"[A-Z]+ (\S+)[^"]*" "([^"]*)"/;
+const COMBINED =
+  /^(\S+) (\S+) .*?\[([^\]]+)\] "(?:[A-Z]+) (\S+)(?:[^"\\]|\\.)*" (\d{3}) (\S+)(?: "((?:[^"\\]|\\.)*)" "((?:[^"\\]|\\.)*)")?/;
+const BALANCER = /^(?:https?|h2|grpcs?|wss?) (\S+) \S+ (\S+):\d+ \S+ \S+ \S+ \S+ (\d{3}) \S+ \S+ (\S+) "[A-Z]+ (\S+)[^"]*" "([^"]*)"/;
 const FIELDS = {
   agent:
     /^(client_?request_?user_?agent|cs\(user-agent\)|(http_)?user_?-?agent|proxy\.user_?agent(\.0)?|request\.headers\.user-agent(\.0)?)$/i,
@@ -63,6 +65,7 @@ const FIELDS = {
   path: /^(client_?request_?(uri|path)|cs-uri-stem|(request_?)?(uri|url|path)|proxy\.path|request\.uri)$/i,
   query: /^(cs-uri-query|args|query_?string|client_?request_?query)$/i,
   request: /^request(_?line)?$/i,
+  bytes: /^(edge_?response_?bytes|sc-bytes|sent_bytes|(body_)?bytes(_sent)?|response_?(size|bytes)|size)$/i,
   time: /^(edge_?start_?timestamp|date|time(stamp|_local|_iso8601)?|@timestamp|datetime|ts)$/i,
   referrer: /^(client_?request_?refer(r)?er|cs\(referer\)|(http_)?refer(r)?er|proxy\.referer|request\.headers\.refer(r)?er(\.0)?)$/i,
 };
@@ -110,10 +113,10 @@ function dayOf(text) {
 
 /** Reads a line in any of the known forms. Null when it is none. `head` holds the names of the columns of CloudFront. */
 export function readLine(line, head) {
-  let [ip, forwarded, told, time, path, status, referrer, agent] = [];
+  let [ip, forwarded, told, time, path, status, referrer, agent, bytes] = [];
   const named = (pairs) => {
     const of = (name) => String(pairs.find(([k, v]) => FIELDS[name].test(k) && v !== null && v !== '-')?.[1] ?? '');
-    [time, path, status, referrer, agent] = ['time', 'path', 'status', 'referrer', 'agent'].map(of);
+    [time, path, status, referrer, agent, bytes] = ['time', 'path', 'status', 'referrer', 'agent', 'bytes'].map(of);
     // The address as it was asked for. "args" can hold what the server itself put behind it (try_files ... /index.php?q=$uri).
     const whole = pairs.find(([k, v]) => WHOLE.test(k) && v && v !== '-')?.[1] ?? /^[A-Z]+ (\S+)/.exec(of('request'))?.[1];
     // Some logs hold the path twice, once without what stands after the question mark.
@@ -138,7 +141,7 @@ export function readLine(line, head) {
     const b = m ? null : BALANCER.exec(line);
     if (m) {
       let second;
-      [, ip, second, time, path, status, referrer = '', agent = ''] = m;
+      [, ip, second, time, path, status, bytes, referrer = '', agent = ''] = m;
       // Apache can write the name of the site first.
       if (!net.isIP(cleanIp(ip)) && net.isIP(cleanIp(second))) ip = second;
       // The usual log of nginx ends with X-Forwarded-For.
@@ -147,7 +150,7 @@ export function readLine(line, head) {
         ['remote_addr', ip],
         ['x-forwarded-for', list ?? last],
       ]));
-    } else if (b) [, time, ip, status, path, agent] = b;
+    } else if (b) [, time, ip, status, bytes, path, agent] = b;
     else return null;
   }
   if (!path || !/^\d{3}$/.test(status)) return null;
@@ -166,6 +169,7 @@ export function readLine(line, head) {
     status: Number(status),
     referrer: referrer ?? '',
     agent: agent === '-' ? '' : agent,
+    bytes: /^\d+$/.test(bytes ?? '') ? Number(bytes) : null,
   };
 }
 
@@ -232,12 +236,92 @@ async function provenByName(bot, ips, names = new dns.Resolver({ timeout: 3000, 
   return new Map(answers);
 }
 
+// ---------- addresses without end ----------
+
+const SAYS_BOT = /bot|crawl|spider|slurp|externalagent/i;
+/** Of the browser or the build, not of a person who chooses something. */
+const TECHNICAL = /^(_rsc|v|ver)$/;
+const MOST_ADDRESSES = 1_000_000;
+const size = (n) =>
+  n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${num(Math.round(n / 1e6))} MB` : `${num(Math.round(n / 1e3))} KB`;
+
+/** `/finder?*`, `/jobs/*`, `/jobs/*?*`: one line for all addresses of a kind, and what stands after the question mark. */
+function patternOf(path) {
+  const at = path.indexOf('?');
+  const name = at < 0 ? path : path.slice(0, at);
+  const chosen = at < 0 ? [] : [...new URLSearchParams(path.slice(at + 1))].filter(([key]) => !TRACKING.test(key) && !TECHNICAL.test(key));
+  const [first, ...deeper] = name.split('/').filter(Boolean);
+  return {
+    pattern: `/${first ?? ''}${deeper.length ? '/*' : ''}${chosen.length ? '?*' : ''}`,
+    address: chosen.length ? `${name}?${new URLSearchParams(chosen)}` : null,
+  };
+}
+/** 53 bits of the address: a month of a busy log fits in memory, and no address of a page is kept. */
+function shortOf(text) {
+  let [a, b] = [0xdeadbeef, 0x41c6ce57];
+  for (let i = 0; i < text.length; i++) {
+    a = Math.imul(a ^ text.charCodeAt(i), 2654435761);
+    b = Math.imul(b ^ text.charCodeAt(i), 1597334677);
+  }
+  return (b >>> 11) * 2 ** 32 + (a >>> 0);
+}
+
+function countPatterns() {
+  const patterns = new Map();
+  let kept = 0;
+  return {
+    add({ path, bytes, agent }) {
+      const { pattern, address } = patternOf(path);
+      const known = patterns.get(pattern) ?? { n: 0, bytes: 0, bots: 0, seen: new Map() };
+      patterns.set(pattern, known);
+      known.n += 1;
+      known.bytes += bytes ?? 0;
+      if (SAYS_BOT.test(agent)) known.bots += 1;
+      if (!address) return;
+      const key = shortOf(address);
+      if (known.seen.has(key)) known.seen.set(key, known.seen.get(key) + 1);
+      else if (kept < MOST_ADDRESSES) {
+        known.seen.set(key, 1);
+        kept += 1;
+      }
+    },
+    judge(r, lines) {
+      const list = [...patterns].map(([pattern, x]) => ({ pattern, ...x, once: [...x.seen.values()].filter((n) => n === 1).length }));
+      const bytes = list.reduce((sum, x) => sum + x.bytes, 0);
+      const cost = (x) => (bytes ? `, ${size(x.bytes)} (${share(x.bytes / bytes)} of all data)` : '');
+      // People ask for the same few filters again and again. Hundreds of addresses that are asked for once are a machine.
+      const endless = list
+        .filter((x) => x.seen.size >= 100 && x.once >= x.seen.size * 0.7 && (x.n >= lines * 0.05 || x.bytes >= bytes * 0.05))
+        .sort((a, b) => b.bytes - a.bytes || b.n - a.n);
+      if (endless.length)
+        r.look(
+          'addresses without end',
+          `filters, a search or a calendar that machines walk through, a new address nearly each time. Each one is a page that your server makes and pays for, and robots.txt stops only bots that obey it. Take the cause away: few real addresses, the rest filtered in the browser (structure)${bytes ? '' : '. This log does not hold the size of the answers'}`,
+          endless.map(
+            (x) =>
+              `${safeText(x.pattern)}: ${num(x.n)} requests, ${kept >= MOST_ADDRESSES ? 'at least ' : ''}${num(x.seen.size)} addresses, ${num(x.once)} of them asked for once${cost(x)}, ${num(x.bots)} requests by a name of a bot`,
+          ),
+        );
+      if (bytes)
+        r.info(
+          'where the data goes',
+          `${size(bytes)} sent in this log`,
+          list
+            .sort((a, b) => b.bytes - a.bytes)
+            .slice(0, 6)
+            .map((x) => `${safeText(x.pattern)}: ${num(x.n)} requests${cost(x)}`),
+        );
+    },
+  };
+}
+
 // ---------- the report ----------
 
 export async function checkLogs(names, { addresses, dns: resolver, today = new Date() } = {}) {
   const r = report();
   const claims = new Map(BOTS.map(([bot]) => [bot, new Map()]));
   const days = new Set();
+  const patterns = countPatterns();
   let [lines, unread, people, nameless, forwarded] = [0, 0, 0, 0, 0];
   const fromAi = new Map();
   for (const name of names)
@@ -248,6 +332,7 @@ export async function checkLogs(names, { addresses, dns: resolver, today = new D
         continue;
       }
       if (x.day) days.add(x.day);
+      patterns.add(x);
       if (!x.agent) nameless += 1;
       if (x.forwarded) forwarded += 1;
       const bot = BOTS.find(([, , token]) => token.test(x.agent))?.[0];
@@ -397,6 +482,7 @@ export async function checkLogs(names, { addresses, dns: resolver, today = new D
         );
     } else r.open('who never came', `the log covers ${days.size} day${days.size === 1 ? '' : 's'}. Take a week or more`);
   }
+  patterns.judge(r, lines - unread);
   if (fromAi.size)
     r.info(
       'people who came from an AI answer',

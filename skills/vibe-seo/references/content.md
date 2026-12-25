@@ -12,6 +12,8 @@ not_here: {title and description: page, city pages and pages made from data: str
 2. A page of this kind can win. Open the results: if only shops, tools or official offices stand there, an article will not. Small sites, forums and old texts in the top ten are a chance.
 3. You have something that the others lack: own numbers, tests, prices, pictures, cases, a tool, or experience with a name. If not, ask the owner for it. Without it the text is copy number eleven.
 
+**More articles?** First put visits and results (orders, enquiries) side by side for each kind of page: `node S/analytics-check.mjs <report by landing page>`. Many visits and no result: those pages need a next step that fits their reader, or other subjects. More of the same brings more of the same.
+
 **New page or old page?** Search the site first. If a page already answers it, make that one better.
 
 **Two pages for one query** are no fault by themselves. Act when both do the same job **and** both stand low, swap places, or the wrong one wins. Then: move what is good into the stronger one, 301, change the links. Two separate exports (queries, pages) cannot show it: in Search Console filter on the query, then open the tab Pages, or get both in one table (`traffic`).

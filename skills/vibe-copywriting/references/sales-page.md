@@ -28,7 +28,7 @@ Layout, forms and section design belong to `vibe-ui`. This file decides the sent
 - Price: what is included, the amount with its period and tax, then the button, then what happens after paying.
 - Compare plans in the same order of points, the real difference first. Say which plan most people take only if it is true.
 - Around a form: the title is the promise ("Get a price for your own roof"), under the button stands what happens next and when. Promise only what the team really does.
-- Search title and description: the skill `vibe-seo` says what they must hold, if it is installed. Without it: search words first in the title, a fact that decides in the description. Google has no fixed limit and cuts by width: about 60 and 155 characters are seen in full, and what decides stands before that.
+- Search title and description: the skill `vibe-seo` says what they must hold, if it is installed. Without it: search words first in the title, a fact that decides in the description. The title starts with the full name that people type, not with your internal code or short form: "Bachelor of Business Administration (BBA)", not "BBA-24". Google has no fixed limit and cuts by width: about 60 and 155 characters are seen in full, and what decides stands before that.
 - Pages at the reading level of grade 5 to 7 converted at 11.1% in one large report, more than twice the rate of pages in professional language. That is a link, not a proof, and still a good reason for short words.
 
 ## Prove
