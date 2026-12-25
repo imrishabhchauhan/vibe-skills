@@ -4,51 +4,66 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.3.2"
+  version: "1.4.1"
 ---
 # Vibe Copywriting
 
-This file is only a map. **Work in this order. It decides if the skill helps:**
+**Most texts need one reading step, then the answer.** Two at most, when the script has to count.
 
-1. **Read the voice file, the rules that win over this skill:** the project's agent instructions and `.vibe-copywriting/VOICE.md`, then the user's own `~/.vibe-copywriting/VOICE.md`. Look in the home folder every time; no file there is fine. The project's rules win over the user's. A voice file may name more files for one brand or channel: open only the one that fits. For a public page, `.vibe-seo/SITE.md` there or in the home folder can hold what may be claimed and what never.
-2. **Write the whole draft down now, in your own way,** from the request and the voice file: into a temporary file, because the script needs one. Without file tools, as a message that starts with "Draft:". No reference file is open yet. In our blind tests, texts written with the rules in mind were flatter and no better. The same rules used to edit a finished draft won.
-3. **Only after the draft exists, open `core` and the file for the channel** (section 4), also when the text is short, and edit the draft with them. A name such as `email` means `references/email.md`. Two or three files are enough.
+1. **Read everything in one call:** both voice files and the file for the channel (section 4, usually one, rarely two). `SKILL` is the folder of this file:
+
+   ```bash
+   tail -n +1 .vibe-copywriting/VOICE.md ~/.vibe-copywriting/VOICE.md "SKILL/references/email.md" 2>/dev/null; true
+   ```
+
+   Without this shell, open the same files side by side in one step. **A voice file that does not show up does not exist: do not search for it again.** If there is one, it wins over this skill, and the project's wins over the user's; the project's agent instructions count too. It may name more files for one brand or channel: open only the one that fits. For a public page add `.vibe-seo/SITE.md` and `~/.vibe-seo/SITE.md` to the call: what may be claimed and what never.
+2. **Draft in your own way,** from the request and the voice file, without writing it out for the user. Then edit it with section 2 and the channel file. They are a check list, not a style: in blind tests, texts written to the rules were flatter, and finished drafts edited with them won.
+3. **Run the script only where section 5 says so.** Then hand over.
 
 ## 1. Pick the mode from the user's words
 
 | They ask | Do | End with |
 |---|---|---|
-| Write, create, "I need a ..." | **Write.** Draft, then section 2 | The finished text, then what to check |
-| Rewrite, improve, "make it sound human" | **Rewrite.** Their text is the draft. Open `human` first: it says what stays word for word. A sentence that works is not touched, and a text that works comes back as it is | The text first, nothing before it. Below it only a question whose answer changes the text |
+| Write, create, "I need a ..." | **Write** | The finished text, then what to check |
+| Rewrite, improve, "make it sound human" | **Rewrite.** Their text is the draft. Read `human`: it says what stays word for word. A sentence that works is not touched, and a text that works comes back as it is | The text first, nothing before it. Below it only a question whose answer changes the text |
 | Shorten, make it fit | **Cut.** Whole facts go, not small words. Change no other line | The text, its count, and which facts left |
-| Review, check, "is this good?" | **Review.** Change nothing | Faults by harm to the reader, each with its line and a better one, then ask |
-| Several channels at once | **Campaign.** One brief, then one channel at a time with its own file. Each has a new job | Each text in its real form |
+| Review, check, "is this good?" | **Review.** Change nothing. "I would send it as it is" is a full answer | Faults by harm to the reader, each with its line and a better one, then ask |
+| Several channels at once | **Campaign.** One brief, all channel files in the one call. Each text has a new job | Each text in its real form |
 
-A text that works stays. "I would send it as it is" is a full answer to a review.
+**Where this skill ends,** if the others are installed. `vibe-ui`: labels, errors and layout of a product. `vibe-seo`: what people search, search titles. `vibe-security`: what a login or payment message may reveal. `vibe-researcher`: facts to be found. `vibe-marketing`: the offer, the plan, what numbers say. `vibe-performance`: slow pages. Without `vibe-ui`, a label or an error says what happened and what to do now, with the same verb everywhere. Asked to check everything, start each that fits and give one list: every fault once, worst first.
 
-**Where this skill ends.** Labels, buttons, errors and empty states inside a product, and the layout of any page, belong to the skill `vibe-ui`, if it is installed. On a landing page `vibe-ui` decides the order and the look, this skill the sentences. Without `vibe-ui`, write a label or an error with `core` alone: what happened, what to do now, the same verb everywhere. How fast a page loads belongs to `vibe-performance`. What people search, whether a page is worth writing for it, what its search title and description must hold, and how search engines read it belong to `vibe-seo`: take its brief, then write. What a login, reset or payment message may reveal, and who gets it, belongs to `vibe-security`. Facts, examples and opinions that must first be found come from `vibe-researcher`. Which posts to make, where and how often, the offer itself, and what the numbers say belong to `vibe-marketing`; this skill writes the words. Alternative texts are written here (`pictures`). Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
+## 2. Edit the draft
 
-## 2. How to edit the draft
+Keep every line that works, with its warmth. Change a line only when one of these fails:
 
-1. **Keep every line that works,** with its warmth and its own idea. The files are a check list, not a style.
-2. **Change a line only for a reason:** the reader is misled or slowed down, hears the same thing twice in one view, a statement has no source, a limit is broken, or a part cannot go out as it is.
-3. **Check the facts, sentence by sentence:** where does the user say this? An effect ("so nothing is forgotten"), a reason, an example or an offer of help that you added goes out. Each fact of the user stands. Ask only for what changes the text and cannot be found: at most 3 questions, all at once. Without a chat, make the text complete without the missing fact, and ask below it.
-4. **Run the script,** then the Prove list of the file. Fix and check again. After a rewrite or a cut, save the old text too and add `--against`: it lists what was lost and what is new.
-5. **Hand over the text first,** ready to go out. Then up to three lines: what to check, what is missing. Nothing extra: no list of what you cut, no report about the script.
+- **The real reason.** Why people buy, come or answer often stands in the request in passing ("a quiet evening"). It belongs in the headline or the first two sentences.
+- **Small inventions,** sentence by sentence: where does the user say this? These slip in: a service, area or guarantee that is usual in the trade, an effect ("so nothing is forgotten"), what happens on a first visit, how the owner felt, how fast somebody answers, what stays free. They go out, or become a question below the text.
+- **A number keeps its condition** in each part that is read alone: "usually", "from", "in a trial of four weeks", "one customer". No room for both? Then the number goes.
+- **The same fact twice in one view:** headline and subline, subject and preview, intro and closing box. Give it its one strongest place.
+- **A part that needs another part.** Subject, picture, button and body are often read alone. The body is complete without the lines around it; the price, the date or what to do may stand in two parts.
+- **Lost facts.** Each fact of the user stands, or you say below the text that it left.
+- **The biggest doubt** (price, time, trust) is answered before the action. One action, and its words say what the reader gets.
+- **A text that stays is true next year:** "since 2014", not "12 years"; "3,400 students by December 2026"; no new, now, currently. A year in a title goes up only when the content was checked for that year; a year that names a law, a report or an edition stays. Name below it what to check again.
+- **A fault that words cannot repair** (the price, the timing, the list, a law, a platform rule): write what is true today and say in one line what has to change.
+- **Length.** First drafts run 30% to 100% over. Cut repeats, then explanations, then the summary at the end.
+
+**Hand over the text first,** ready to copy, in its real form and in the language of its readers. Then up to three lines: what must be checked or known before it goes out, and what is missing. Ask only for what changes the text, all at once, and make the text complete without it. A `[bracket]` stands only for a link, a phone number or a date that nobody gave you. No extras, no list of what you cut, no report about files or the script.
+
+**The user corrects a line?** Fix it, look for the same fault in the rest, and offer to write the rule into their `VOICE.md`, not into this skill's files.
 
 ## 3. True and fair
 
 - No invented number, customer, quote, rating, award, feeling or process step. Not as an example either, unless it is marked as one.
 - A claim about health, money, law or results needs a source that the user can show.
 - Do not write reviews by people who do not exist, or a message that hides who sends it.
-- Check that a weekday fits its date, and that a date is not in the past. A text that stays for years is true next year too (`core`).
+- Check that a weekday fits its date, and that a date is not in the past.
 - Nothing is sent, posted or published by you without a clear yes for this text.
 
 ## 4. Map
 
 | When | Open |
 | --- | --- |
-| Always, when the draft is written and before the file for the channel: the brief, the ten versions and the check that every text needs | `references/core.md` |
+| A headline or title has to carry the text, the user wants versions to choose from, or no other file fits | `references/core.md` |
 | A text should sound human, or it sounds generated, stiff or generic, or it is long, personal or signed by a person (article, post, bio, letter) | `references/human.md` |
 | The first screen of a website, app page or event page needs its headline, subline, buttons or an idea for the scene | `references/hero.md` |
 | A landing page, website page, price section, product description, questions and answers, or the title and description for search | `references/sales-page.md` |
@@ -65,20 +80,27 @@ A text that works stays. "I would send it as it is" is a full answer to a review
 
 ## 5. The script
 
-It is in this skill's folder, not in the project: run `node <folder of this file>/scripts/copy-check.mjs`. It needs Node 22 and installs nothing.
+**Run it** when a platform refuses or cuts at a number (ads, SMS, WhatsApp template, X, bio, search title), when a rewrite or cut had many facts, and for a text over about 300 words. **Skip it** for a short email, chat message, caption or reel, for a review, and for word patterns in other languages (it knows English only; the counts are always right).
 
-| Command | Use |
+It needs Node 22, installs nothing, and takes the draft directly, without a temporary file:
+
+```bash
+node "SKILL/scripts/copy-check.mjs" - --channel google-ad <<'E'
+Headlines:
+...
+Descriptions:
+...
+E
+```
+
+In other shells give a file name instead of `-`. Run it once; a second time only if you changed a line that was over a limit.
+
+| Option | Use |
 |---|---|
-| `node scripts/copy-check.mjs text.md` | Long sentences, machine patterns, repeated facts, leftover placeholders |
-| `node scripts/copy-check.mjs text.md --channel email` | The same, and the limits of each part. `--channels` lists all names and how to mark the parts |
-| `node scripts/copy-check.mjs text.md --against old.md` | Also numbers, prices, dates, links, quotes, conditions and "not" that the old text has and the new one lost, and numbers that are new |
-| `node scripts/copy-check.mjs text.md --words FILE` | Also words that the user does not want, one pattern per line |
+| none | Long sentences, machine patterns, repeated facts, leftover placeholders |
+| `--channel email` | Also the limits of each part. `--channels` lists all names and how to mark the parts |
+| `--against old.md` | Also numbers, prices, dates, links, quotes, conditions and "not" that the old text has and the new one lost, and numbers that are new |
+| `--words FILE` | Also words that the user does not want, one pattern per line |
+| `--year 2027` | Also whether weekdays fit their dates |
 
-Exit code 1 means that there is something to look at, 2 that the script could not tell: that is not a pass. A hit in a quote or a product name is fine; say so. "Clear" does not mean that the text is good.
-
-## 6. Done
-
-- The Prove list of the channel file was run, not only read.
-- Every fact has a source. Each part that is read alone is complete.
-- The user can send the text as it is. A bracket stands only for a link, a phone number or a date that nobody gave you.
-- **The user corrects a line?** Fix it, look for the same fault in the rest, and offer to write the rule into their `VOICE.md`. Not into this skill's own files.
+Exit code 1 means that there is something to look at, 2 that the script could not tell: that is not a pass. A hit can be right, for example in a quote or a product name. "Clear" does not mean that the text is good.

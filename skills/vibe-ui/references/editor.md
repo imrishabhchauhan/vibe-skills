@@ -1,7 +1,7 @@
 ---
 name: editor
 owns: [rich text editor, toolbar and selection, paste, placeholder in an editor, saving while typing, photo and file grids, range and box selection, keyboard shortcuts on letter keys, resizable panels]
-open_when: "a person writes formatted text, selects many photos, files or cards, uses a canvas or board, or resizes panels"
+open_when: "formatted text, selecting many items, canvas or board, resizing panels"
 not_here: {single fields: forms, rows in a table: data, drag to reorder and touch drags: gestures, dialogs: overlays, save and conflict messages: states}
 ---
 # Editors and galleries

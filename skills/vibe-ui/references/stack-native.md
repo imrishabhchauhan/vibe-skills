@@ -1,7 +1,7 @@
 ---
 name: stack-native
-owns: [React Native and Expo screens, SwiftUI, Compose, Flutter, system bars in native apps, on-screen keyboard in native apps, native lists and chats, system text size]
-open_when: "a phone or tablet app in Expo, React Native, SwiftUI, Compose or Flutter"
+owns: [React Native and Expo screens, SwiftUI, Compose, Flutter, system bars in native apps, on-screen keyboard in native apps, native lists and chats, system text size, screen transitions in native apps]
+open_when: "expo, React Native, SwiftUI, Compose, Flutter, their motion included"
 not_here: {a web page on a phone: mobile, feel of a drag or throw: gestures, words on screen: words}
 ---
 # Native apps
@@ -12,6 +12,7 @@ not_here: {a web page on a phone: mobile, feel of a drag or throw: gestures, wor
 
 ## Traps
 ### All toolkits
+- **Motion:** what people see many times a day stays short (150 to 300 ms) and small (scale from .96, a few degrees at most). A big effect belongs to one rare moment, such as the start or end of a session. The next screen takes taps at once.
 - Text follows the system size. Test at the largest setting; let rows grow and stack instead of fixing heights. Do not turn scaling off.
 - Sizes are points (iOS, 44 minimum) and dp (Android, 48 minimum), not pixels.
 - A number keyboard has a comma in some countries and a point in others. Accept both and format on blur. On iOS it has no Done key, so give a way to close it.
@@ -30,7 +31,11 @@ not_here: {a web page on a phone: mobile, feel of a drag or throw: gestures, wor
 
 ### SwiftUI
 - `.font(.custom(name, size:))` scales with Dynamic Type; `fixedSize:` does not. Scale icons and paddings with `@ScaledMetric`.
-- Read `accessibilityReduceMotion` and replace large movement with a fade.
+- Read `accessibilityReduceMotion` and replace large movement with a fade. Zoom, spin and parallax over the full screen make some people dizzy, so this is not optional there.
+- `.transition` runs only when a view is inserted or removed inside an animation: `withAnimation` around the state change, or `.animation(_:value:)` on the container that stays. It does nothing to a `NavigationStack` push, a sheet or a tab. There the choice is the system's: `.navigationTransition(.zoom(sourceID:in:))` with `matchedTransitionSource`, from iOS 18.
+- A custom one: `AnyTransition.modifier(active:identity:)` works from iOS 13, the `Transition` protocol from iOS 17. Use `.asymmetric` so that the old screen leaves with less movement.
+- Switching screens with `.id(...)` makes a new view and loses its `@State`. Switch on an enum in a `ZStack`, and keep running things (audio, timers) above it.
+- A full screen that turns or shrinks shows what is behind its corners: put the same background on the container, with `.ignoresSafeArea()`.
 - Empty space in a row may not take taps. Set `.contentShape(Rectangle())` on the label.
 
 ### Compose

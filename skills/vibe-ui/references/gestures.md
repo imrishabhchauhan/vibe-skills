@@ -1,7 +1,7 @@
 ---
 name: gestures
 owns: [drag, swipe, draggable sheets and drawers, velocity springs, momentum and projection, snap points, rubber band, drag to reorder, haptics]
-open_when: "a person drags, swipes, throws, pulls or reorders something with a finger or pointer"
+open_when: "drag, swipe, throw, pull, reorder"
 not_here: {durations and curves without a gesture: motion, path without dragging and target size: accessibility, tap and hover on touch: mobile, pull to refresh: mobile, sheet or dialog: overlays}
 ---
 # Gestures

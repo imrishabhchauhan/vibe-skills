@@ -1,7 +1,7 @@
 ---
 name: taste
 owns: [design direction, default looks to avoid, project design file, measuring a reference site, matching a design exactly, borrowing one trait, comparing variants, turning corrections into rules]
-open_when: "new work has no set look, a result looks generic, the user shows a reference or design file, asks for options, or corrects the look"
+open_when: "no set look yet, a generic result, a reference or design file, options, a corrected look"
 not_here: {contrast and tokens: color, type values: type, landing structure: landing, review of a finished screen: review}
 ---
 # Taste

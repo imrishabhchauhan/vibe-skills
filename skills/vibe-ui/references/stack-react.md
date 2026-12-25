@@ -1,7 +1,7 @@
 ---
 name: stack-react
 owns: [React, Next.js App Router, Tailwind 4, Base UI, Radix, shadcn and Motion behavior that changes what the user sees]
-open_when: "the project uses React, Next.js, Tailwind, Base UI, Radix, shadcn or Motion"
+open_when: "a fault that comes from React, Next.js, Tailwind, Base UI, Radix, shadcn or Motion, or a build in them"
 not_here: {dialogs and toasts in general: overlays, other stacks: stack-other}
 ---
 # React stack

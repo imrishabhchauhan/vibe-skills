@@ -18,7 +18,7 @@ People see each part of an ad alone, next to things they like more. Style rules 
 - **Two Google headlines with one meaning.** "Piano tuning at your home" and "We come to you" can appear side by side. Keep one, or give the second a new fact.
 - **A slot filled with a limit or a mood:** "A Team of 2 Tuners", "Nervous about the noise?". The search words with the city, or a request to act ("Call Now, Tuned This Week"), work harder.
 - **"Fixed price from €95."** Fixed or from, not both.
-- Google refuses a phone number in the text, symbols for effect and words in all capitals for effect.
+- Google refuses a phone number in the text, repeated or decorative punctuation and symbols, and words in all capitals for effect. Leave "!" out of headlines.
 - Meta refuses text that says or suggests that you know something personal about the reader: health, money trouble, religion, age. "Do you have diabetes?" is refused, "New diabetes treatment available" is allowed.
 
 ## Defaults
@@ -39,6 +39,6 @@ People see each part of an ad alone, next to things they like more. Style rules 
 - YouTube: the gain and the name in the first 5 seconds, before Skip.
 
 ## Prove
-- `node scripts/copy-check.mjs FILE --channel google-ad` (also `meta-ad`, `linkedin-ad`) counts each line and finds headlines with the same meaning words.
-- Read each part alone: the picture, the headline, the text. Each one says what is offered.
-- Every price has its condition, and each claim stands in the request.
+- Script: `--channel google-ad` (also `meta-ad`, `linkedin-ad`) counts each line and finds headlines with the same meaning words. Put all lines in one run: `Headlines:` and `Descriptions:`, one ad line below the other.
+- Each part read alone says what is offered. Each service named in a line stands in the request.
+- Hand over one plain line per slot, ready to paste.

@@ -39,6 +39,6 @@ Nobody opened the app for you. Each line earns the next one.
 
 ## Prove
 - Cover all but the first line. Would the reader from step 1 stop?
-- `node scripts/copy-check.mjs FILE --channel linkedin-post` (also `x`, `instagram-bio`, `instagram-caption`).
+- Script, for X and bios: `--channel x` or `instagram-bio` (also `linkedin-post`, `instagram-caption` when a text is near its limit).
 - Mark each sentence: fact from the person, or yours? Yours goes, unless it follows from a fact.
 - Take out the last paragraph. If the action is still clear, leave it out.

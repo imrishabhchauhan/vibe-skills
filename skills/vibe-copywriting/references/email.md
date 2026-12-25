@@ -36,7 +36,7 @@ not_here: {WhatsApp and SMS: chat-messages, letters and offers on paper: print}
 - Dates with the weekday. Check that the weekday fits the year.
 
 ## Prove
-- Save it with `Subject:`, `Preview:`, `Body:` and `Button:` lines, then `node scripts/copy-check.mjs FILE --channel email --max-words 90`.
+- Script, for a newsletter, a series or a template to many people: `--channel email --max-words 90`, with `Subject:`, `Preview:`, `Body:` and `Button:` lines.
 - Read only subject and preview. You know what it is about and why today.
 - Read it as somebody who already did it. One line tells them that they can ignore it, or the sending rule excludes them.
 - Fill in the longest real name and an empty value. No raw placeholder is left.

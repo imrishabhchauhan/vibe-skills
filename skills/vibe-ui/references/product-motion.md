@@ -1,7 +1,7 @@
 ---
 name: product-motion
 owns: [product demos in code, scripted cursor, Lottie and vector files, player choice and budgets, animated icons and illustrations, scroll-driven scenes]
-open_when: "a page shows the product working by itself, plays a Lottie or vector file, or moves with the scroll"
+open_when: "product demo that plays by itself, Lottie or vector file, movement with the scroll"
 not_here: {interface transitions and reduced motion in libraries: motion, hero and page story: landing, drag: gestures, loading signs: states, pause rule and names: accessibility}
 ---
 # Product motion

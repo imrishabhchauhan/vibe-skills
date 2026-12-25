@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0
+
+- **Vibe Copywriting 1.4.1:** the same quality in fewer steps. In a blind test with 24 writing jobs it cost 28% less and took about a third less time. Three facts are corrected.
+- **Vibe UI 1.4.1:** a shorter start file, tested blind against the last version on hard questions and ten new screens with no loss. New: tables on a phone that start with the job, motion in native apps, consent to marketing.
+
 ## 1.8.0
 
 - **Vibe SEO 1.2.0:** finds pages whose text comes only in the browser, titles that are only a code, and filter addresses that machines walk through at your cost. It puts visits and results side by side for each kind of page.

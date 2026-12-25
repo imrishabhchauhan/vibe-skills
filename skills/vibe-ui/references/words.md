@@ -1,7 +1,7 @@
 ---
 name: words
 owns: [labels, button text, action vocabulary, error text, empty text, confirmation text, status text, plurals, dates and numbers in the reader's locale, capitalization, leaked internal text]
-open_when: "you write or change any text a person reads in the interface"
+open_when: "any other text in the interface"
 not_here: {marketing copy and headlines: landing, hints and placeholders and validation timing: forms, which state to show: states, truncation and wrapping: type, accessible name mechanics: accessibility}
 ---
 # Words

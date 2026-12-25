@@ -18,6 +18,8 @@ It arrives between messages from family. Be useful in two seconds, or be muted.
 - **A template that starts or ends with a variable is refused.** So is one with two variables side by side, a gap in the numbers, or too many variables for its length. Put real words around them: "Your glasses are ready, {{1}}. We are open until 18:00." is fine, "{{1}}" as the last thing is not.
 - **A relative time in a template.** "In 10 days" is wrong when it is read later. Use a variable with the date.
 - **An order number as a public link** can be guessed. Tell the developer to use a random code.
+- **A free broadcast to a big old list.** One list holds 256 contacts and reaches only people who saved the business number, and some countries cap free broadcasts per month. To reach the rest: paid business broadcasts in the app, where they are offered, or a marketing template on the WhatsApp Business Platform, both paid per delivered message. All of them need people who agreed; blocks and reports can cost the number. Say this in one or two lines below the text, with the first step: send to those who agreed. (WhatsApp help pages, 25 December 2026)
+- **An offer without its edges.** What the discount applies to, for how long and until which day. What the request leaves open is one question below the text, not a guess in it.
 - **SMS: one curly quote, emoji or long dash makes the whole message use another alphabet.** The limit falls from 160 to 70 characters, and you pay for more parts.
 
 ## Defaults
@@ -35,9 +37,9 @@ It arrives between messages from family. Be useful in two seconds, or be muted.
 - Emoji as a sign at a line start, 0 to 3. None for bad news or a senior person.
 - SMS: the sender's name first, one short link, 160 plain characters. Longer ones are cut into parts of 153, or 67 with special letters.
 - Say how to reach a person, and for marketing how to stop.
-- Limits checked on 24 December 2026.
+- Limits in the table checked on 24 December 2026.
 
 ## Prove
-- `node scripts/copy-check.mjs FILE --channel whatsapp-template` checks lengths and the rules for variables. `--channel sms` shows the alphabet, the parts and the letter that costs you.
+- Script, for a template or an SMS only: `--channel whatsapp-template` checks lengths and the rules for variables. `--channel sms` shows the alphabet, the parts and the letter that costs you.
 - Fill in the longest real name and product. Read it on a phone screen: the action is visible without "Read more".
 - Show only the first line to somebody who forgot you. They know who writes and why.

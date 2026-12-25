@@ -1,7 +1,7 @@
 ---
 name: flows
 owns: [sign-up, log-in, codes and email links, password reset, invites, onboarding, first run, setup checklist, permission prompts, announcements, trial and upgrade screens, cancel and delete account, rewards and streaks]
-open_when: "someone joins, logs in, is invited, sets up, pays, leaves or earns rewards"
+open_when: "join, log in, invite, set up, pay, leave, earn rewards"
 not_here: {field rules and steps: forms, assistant in the product: ai-chat, empty states: states, pricing blocks on marketing pages: landing, wording: words, dialogs: overlays}
 ---
 # Flows

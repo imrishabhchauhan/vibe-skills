@@ -1,7 +1,7 @@
 ---
 name: second-look
 owns: [last pass over a draft, what to take away, titles that greet or sell, repeated status chips, rows that open something, area of a lone icon button, tools hidden behind one button, amount beside its action, dialogs opened from dialogs, colored edges, side padding of buttons]
-open_when: "every screen or part you build, restyle or clean up: once, after the first draft and before you show it"
+open_when: "last pass over what you built or restyled"
 not_here: {default looks of whole pages: taste, order and grouping: layout, wording: words, method and report of an audit: review}
 ---
 # Second look

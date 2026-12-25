@@ -1,7 +1,7 @@
 ---
 name: app-screens
 owns: [app shell, sidebar, global header, current place, tabs, page headers, breadcrumbs, dashboards, KPI tiles, record pages, inline editing, density of content, calendars, dots and counts on navigation, connected screens, phone form of work screens]
-open_when: "a signed-in screen: dashboard, admin page, record page, calendar, notifications, the navigation around them, or people cannot find something"
+open_when: "signed-in screen: dashboard, admin, record, calendar, notifications, navigation"
 not_here: {tables and charts: data, what a number means: data, gutters and breakpoints: layout, text sizes: type, menus and command palette: overlays, first run: flows, page motion: motion, safe areas: mobile}
 ---
 # App screens

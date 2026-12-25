@@ -24,12 +24,11 @@ People hear it once and cannot scroll back.
 - Hook in the first 3 seconds, up to 12 words: one fact, result or scene. No greeting, no name, no "in this video".
 - One idea per sentence, up to 15 words. Something new every 5 to 8 seconds.
 - Screen text up to 6 words at a time, on the screen for half a second plus 0.3 seconds per word.
-- Two columns, voice and picture; a third for screen text. A time for each row.
+- One person talking to the camera: blocks with a time, the spoken words, and the screen text on its own line below, easy to read from a phone. A film with changing pictures: a table with time, voice, picture and screen text.
 - Title for YouTube: up to 100 characters, the first 50 carry it. Thumbnail: 3 to 5 words that the title does not say. The description may have 5,000 characters; the first 2 lines count.
 - One line about sound or tone is enough, unless they ask for a production plan.
 
 ## Prove
-- Read it aloud with a clock, with the pauses.
-- `node scripts/copy-check.mjs FILE --channel video:60` counts only the spoken words. Put each spoken line after `Voice:` and screen text after `Screen:`.
+- Count the spoken words against the length. Script, only when the length is fixed to the second (paid spot, recorded voice-over): `--channel video:60`, with each spoken line after `Voice:` and screen text after `Screen:`.
 - Mute it: is the message still clear? Close your eyes: is it still clear?
 - Take the joke out. The film still makes sense, and the last line still says what to do.

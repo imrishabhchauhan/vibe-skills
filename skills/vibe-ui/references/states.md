@@ -1,7 +1,7 @@
 ---
 name: states
 owns: [loading, skeleton or spinner, empty, error, partial data, offline, no permission, stale data, optimistic updates, honest saving, success, worst-case data]
-open_when: "a screen fetches or saves, or can be empty, slow, wrong or blocked"
+open_when: "fetching and saving; empty, slow, wrong or blocked"
 not_here: {zero and missing values: data, field errors and drafts: forms, toasts and dialogs: overlays, wording: words, answers that stream in: ai-chat, space kept free: layout, live regions: accessibility}
 ---
 # States

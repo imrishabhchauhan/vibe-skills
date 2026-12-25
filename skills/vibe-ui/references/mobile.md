@@ -1,7 +1,7 @@
 ---
 name: mobile
 owns: [viewport units, safe areas, on-screen keyboard, tap feedback and hover on touch, input zoom, pull to refresh, scroll chaining, browser bar color, installed web apps]
-open_when: "a web screen runs on a phone or tablet, or something is cut off, covered, zoomed or stuck on touch"
+open_when: "web screen on touch: cut off, covered by keyboard or bars, zoomed, stuck"
 not_here: {breakpoints and what moves where: layout, drag and swipe: gestures, target size and zoom rules: accessibility, dialog or sheet: overlays, a native app: stack-native, field types: forms, phone form of work screens: app-screens}
 ---
 # Mobile

@@ -1,7 +1,7 @@
 ---
 name: overlays
 owns: [popover or dialog or side panel or page, menus, popovers, tooltips, dialogs, confirmation or undo, backdrops, side panels, toasts, command palette, closing rules, focus return, nesting]
-open_when: "something opens on top of the page (menu, tooltip, dialog, sheet, toast, command palette), or an action deletes, sends or cannot be undone"
+open_when: "menu, tooltip, dialog, sheet, toast, command palette; delete, send, no way back"
 not_here: {open and close motion: motion, drag to close: gestures, z-index and scrollbar gap: layout, button text: words, fields: forms, roles and keys: accessibility, saved or failed: states}
 ---
 # Overlays

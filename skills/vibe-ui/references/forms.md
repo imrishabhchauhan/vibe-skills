@@ -1,13 +1,13 @@
 ---
 name: forms
 owns: [field order, which control, required marks, hints and placeholders, validation timing, error placement, autofill and keyboards, smart defaults, settings pages, save bars, unsaved changes, multi-step forms, uploads]
-open_when: "a person types, picks, uploads, changes settings or saves"
+open_when: "people type, pick, tick, consent, upload, change settings or save"
 not_here: {error wording: words, log-in and codes: flows, dialog or page: overlays, keyboard covering fields: mobile, labels and error links in code: accessibility, honest saving: states}
 ---
 # Forms
 ## Decide
 1. For each field, name who uses the answer and when. Derive it (time zone, currency), ask later, or drop it. Do not ask twice in one process (WCAG 3.3.7).
-2. Put sensitive or hard questions late.
+2. Sensitive questions come late.
 3. Match the control to the answer.
 
 | Answer | Control |
@@ -23,9 +23,9 @@ not_here: {error wording: words, log-in and codes: flows, dialog or page: overla
 | Code made of digits | Text with `inputmode="numeric"` |
 | Many from a long list | Searchable checklist with a selected count. Two lists side by side only on wide screens, when the chosen set needs its own review or order |
 
-4. Use steps only for a real order, a branch, or more than about 12 fields. Splitting three questions slows people down. The first step saves something useful.
+4. Use steps only for a real order, a branch, or more than about 12 fields. The first step saves something useful.
 5. One saving model per page: each control saves itself (independent, low risk), or a save bar (linked or risky values). If both appear, mark which is which.
-6. Validation time: on submit. After the first error, check that field on each change and clear the message as soon as it is right. Exceptions: length counters, new-password rules, name availability. Nothing turns red while a person is still typing a first answer.
+6. Validation time: on submit. After the first error, check that field on each change and clear the message once it is right. Exceptions: counters, new-password rules, name availability. Nothing turns red while a person is typing a first answer.
 
 ## Traps
 - Enter activates the first submit button in the markup, and a `<button>` without `type` is a submit button. A "Remove row" button above Save deletes a row. A disabled first submit button blocks Enter. With two text fields and no submit button, Enter does nothing.
@@ -41,13 +41,14 @@ not_here: {error wording: words, log-in and codes: flows, dialog or page: overla
 - `beforeunload` fires unreliably on phones, needs a prior tap, shows only browser text, and does not run on in-app navigation. Add it only while there are changes, add a router guard, and store a draft on `visibilitychange`: for this user only, with an end date, never passwords, codes or card data.
 - Changed means different from the loaded value, not touched. Typing a value back clears the save bar.
 - File `accept` is a hint, so check type and size in code and on the server. Picking the same file again fires `cancel`, not `change`; clear the input after a failed upload.
-- Upload percentage comes from `XMLHttpRequest.upload` progress events.
+- Upload percentage: `XMLHttpRequest.upload` progress events.
 
 ## Defaults
 - **Labels** sit above the field and stay visible. Format help sits under the label, not in the placeholder. A placeholder is optional and shows only a shape, as in `name@example.com`. An example that could pass for a filled value (a name, a city, an amount) starts with "e.g." or goes. Empty select: "Select".
 - **Required:** show it before submit. Red `*` after the label plus one legend line. If nearly every field is required, mark the few optional ones instead.
-- **Columns:** one. Pair only parts of one answer (first and last name, city and postcode). Two or three columns suit dense staff entry on wide screens. Field width hints at answer length.
+- **Columns:** one. Pair only parts of one answer (first and last name, city and postcode). More only for dense staff entry on wide screens. Field width hints at answer length.
 - **Preselect** only what is likely, visible, cheap and reversible. Never consent, paid extras or a destructive choice.
+- **Marketing consent** apart from the terms: who writes, what, how often, how to stop.
 - **Errors** go under the field and keep the input. One screen: focus the first wrong field. Longer: a summary at the top that takes focus and links to each field. Map server errors to their fields too.
 - **Save bar:** appears on the first change with "Unsaved changes", Discard and Save, and stays in view.
 - **After sending**, replace a one-time form with the result. A full form under a success message invites a second send.

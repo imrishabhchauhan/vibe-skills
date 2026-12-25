@@ -1,7 +1,7 @@
 ---
 name: surfaces
 owns: [corner radius, borders, shadows and elevation, image edges, icon size and stroke, optical alignment, button look, gradients]
-open_when: "cards, buttons, icons or images look slightly off, flat, heavy or mismatched, or a depth or corner style is chosen"
+open_when: "cards, buttons, icons, images, depth and corners that look off"
 not_here: {contrast and forced colors: color, whether a box is needed: layout, press and hover motion: motion, hit area: accessibility, looks to avoid: taste, status chips and colored edges: second-look}
 ---
 # Surfaces

@@ -1,7 +1,7 @@
 ---
 name: accessibility
 owns: [accessible names, roles, focus order and visibility, focus on route change and delete, live regions, keyboard patterns, target size, drag alternatives, zoom and reflow, time limits]
-open_when: "custom controls, icon buttons, status messages, shortcuts, drag, or any claim that a screen is accessible"
+open_when: "custom controls, icon buttons, status messages, shortcuts, any claim of being accessible"
 not_here: {contrast numbers and forced colors: color, dialog focus return: overlays, tooltips and hover content: overlays, log-in rules: flows, field errors and first invalid field: forms, reduced motion: motion, wording of names: words}
 ---
 # Accessibility

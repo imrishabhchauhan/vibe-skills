@@ -1,7 +1,7 @@
 ---
 name: layout
 owns: [hierarchy, grouping, spacing scale and density, shrink and overflow rules, breakpoints, container queries, sticky and scroll containers, layout shift, z-index]
-open_when: "a screen is built or rearranged, or something overflows, gets clipped, jumps while loading, or breaks between two widths"
+open_when: "a screen is built or rearranged; overflow, clipping, jumps while loading, breaks between widths"
 not_here: {viewport height units and safe areas: mobile, app shell: app-screens, truncation and line length: type, skeletons: states, overlay choice and focus: overlays, zoom and reflow rules: accessibility}
 ---
 # Layout

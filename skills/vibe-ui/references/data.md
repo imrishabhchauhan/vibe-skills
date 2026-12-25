@@ -1,7 +1,7 @@
 ---
 name: data
 owns: [table or cards, columns, row height, actions in a row, sorting, filtering, paging, selection and bulk actions, export, chart choice, axes, meaning of zero missing and future values, comparisons and totals, tables on phones]
-open_when: "the screen lists records or shows numbers, totals, trends or charts, also a table on a phone"
+open_when: "lists of records, tables (on a phone too), numbers, trends, charts, export"
 not_here: {which numbers deserve a tile: app-screens, loading and empty: states, sticky and overflow: layout, digit style and truncation: type, status colors: color, status chips and rows that open: second-look, date and number formats: words}
 ---
 # Data
@@ -61,7 +61,7 @@ not_here: {which numbers deserve a tile: app-screens, loading and empty: states,
 - **Actions:** the row opens the record. One frequent action may be a small visible button. The rest sit in a menu button that is always visible, not on hover only. Colored text is for links, not actions.
 - **Toolbar:** search, then 3 or 4 filters as "Status: Active", then Reset, with the count; export and Add at the end. A second row only when one is full. Rare filters go in a panel with a count of active ones.
 - **Column choice and density** are saved per person.
-- **Phone:** never lose data. Finding one record: each row becomes a stacked block with name, two key fields, status and menu, the rest one tap away. Comparing across rows: keep the table, scroll sideways, pin the first column. The project's rule wins.
+- **Phone:** never lose data. First ask what is done there. One job on a list (pack, deliver, approve): a view of its own beside the desktop table, already filtered to open work, oldest first. The card shows what the hands need (item lines with quantity, the note as a warning), then one full-width button that finishes the job, with Undo. Fields for the office are one tap away, phone and email are links. Two people on one list: show who took it; the server refuses the second. Finding one record: each row becomes a stacked block with name, two key fields, status and menu, the rest one tap away. Comparing across rows: keep the table, scroll sideways, pin the first column. The project's rule wins.
 
 ## Prove
 - Add up the visible rows and compare with the total, the tile and the export. Fail: any difference without a stated reason.

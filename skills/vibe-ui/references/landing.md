@@ -1,7 +1,7 @@
 ---
 name: landing
 owns: [marketing page plan, hero, section order, proof, product pictures, pricing blocks, FAQ, lead forms, share image]
-open_when: "a public page must sell, explain or collect sign-ups, or needs a share image"
+open_when: "public page that sells, explains or collects sign-ups; share image"
 not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, scroll scenes and coded demos: product-motion, field rules: forms, small interface text: words, upgrade screens in the product: flows}
 ---
 # Landing

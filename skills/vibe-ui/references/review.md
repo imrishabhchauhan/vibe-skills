@@ -1,7 +1,7 @@
 ---
 name: review
 owns: [audit method, what counts as a finding, evidence levels, severity, review of a change, limits on a report, report format, fresh reader test]
-open_when: "the user wants an audit, a review, a second opinion or a list of problems, or a change is about to be merged"
+open_when: "audit of a running screen or a product, second opinion, a change about to be merged"
 not_here: {comparing design variants: taste, worst-case data: states, WCAG failure or advice: accessibility}
 ---
 # Review

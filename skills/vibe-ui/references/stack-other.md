@@ -1,7 +1,7 @@
 ---
 name: stack-other
 owns: [server-rendered templates, plain CSS, htmx, Turbo, Vue, Svelte, Astro, limits of the scripts per stack]
-open_when: "a web project without React: Blade, ERB, Twig, Jinja, htmx, Turbo, Vue, Svelte or Astro"
+open_when: "blade, ERB, Twig, Jinja, htmx, Turbo, Vue, Svelte, Astro"
 not_here: {React or Next.js or Tailwind: stack-react, phone apps: stack-native}
 ---
 # Other stacks

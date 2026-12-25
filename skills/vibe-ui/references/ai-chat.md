@@ -1,7 +1,7 @@
 ---
 name: ai-chat
 owns: [chat and assistant screens, scroll position in a conversation, streaming output, message box, stop and retry, what an assistant may do by itself, steps and sources]
-open_when: "a person writes with an assistant or with other people: chat, message box, streamed answer, a suggestion made by a model"
+open_when: "chat with an assistant or people, message box, streamed answer, suggestion by a model"
 not_here: {empty and failed screens in general: states, safe area and keyboard units: mobile, words of a refusal or error: words, a chat in a phone app: stack-native}
 ---
 # Chat and assistant

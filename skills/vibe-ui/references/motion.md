@@ -1,7 +1,7 @@
 ---
 name: motion
 owns: [when to animate, when to remove motion, durations, easing, transform origin and scale, stagger, interruption, reduced motion, view transitions, motion performance]
-open_when: "anything moves, should move, or feels slow or janky while moving"
+open_when: "anything on the web that moves, should move or stutters"
 not_here: {drag and swipe: gestures, springs after a throw: gestures, coded demos and Lottie: product-motion, scroll scenes: product-motion, skeleton or spinner: states, layout shift: layout}
 ---
 # Motion

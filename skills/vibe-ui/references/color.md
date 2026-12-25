@@ -1,7 +1,7 @@
 ---
 name: color
 owns: [contrast ratios, what counts as large text, color roles and tokens, ramps, light and dark themes, theme switching, increased contrast, forced colors, status colors]
-open_when: "colors are chosen, changed or checked, a token or theme is added, dark mode looks wrong, or text is hard to read"
+open_when: "colors, contrast, tokens, themes, dark mode"
 not_here: {borders and shadows and gradients: surfaces, choosing a palette or brand look: taste, chart series: data, when a focus ring shows: accessibility}
 ---
 # Color
