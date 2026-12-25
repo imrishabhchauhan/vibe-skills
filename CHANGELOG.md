@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+**Vibe Security 1.2.0:** false mail in the name of your domain, how to close it without losing your own mail, and a check of the record from outside. Phone apps cover salary and bank data in the app switcher.
+
 ## 1.6.2
 
 The version number of the plugin follows again, so installed copies update.
