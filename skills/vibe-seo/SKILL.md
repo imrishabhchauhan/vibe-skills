@@ -4,7 +4,7 @@ description: "Use before writing, changing or answering anything about being fou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 # Vibe SEO
 

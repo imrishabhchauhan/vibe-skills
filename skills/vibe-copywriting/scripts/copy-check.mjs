@@ -538,6 +538,7 @@ function main() {
     if (unknownLanguage)
       console.log('could not tell: the text does not look English, so the word patterns say nothing. Only the counts are valid.');
   }
+  if (!v.json) console.log('These lines are for you: the user gets the text, not this report.');
   process.exitCode = findings.length ? 1 : unknownLanguage ? 2 : 0;
 }
 

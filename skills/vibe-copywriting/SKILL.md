@@ -4,7 +4,7 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 # Vibe Copywriting
 
@@ -16,7 +16,7 @@ metadata:
    tail -n +1 .vibe-copywriting/VOICE.md ~/.vibe-copywriting/VOICE.md "SKILL/references/email.md" 2>/dev/null; true
    ```
 
-   Without this shell, open the same files side by side in one step. **A voice file that does not show up does not exist: do not search for it again.** If there is one, it wins over this skill, and the project's wins over the user's; the project's agent instructions count too. It may name more files for one brand or channel: open only the one that fits. For a public page add `.vibe-seo/SITE.md` and `~/.vibe-seo/SITE.md` to the call: what may be claimed and what never.
+   Without this shell, open the same files side by side in one step. **A voice file that does not show up does not exist: do not search for it again.** If there is one, it wins over this skill, except for the reader's language (section 2), and the project's wins over the user's; the project's agent instructions count too. It may name more files for one brand or channel: open only the one that fits. For a public page add `.vibe-seo/SITE.md` and `~/.vibe-seo/SITE.md` to the call: what may be claimed and what never.
 2. **Draft in your own way,** from the request and the voice file, without writing it out for the user. Then edit it with section 2 and the channel file. They are a check list, not a style: in blind tests, texts written to the rules were flatter, and finished drafts edited with them won.
 3. **Run the script only where section 5 says so.** Then hand over.
 
@@ -47,7 +47,7 @@ Keep every line that works, with its warmth. Change a line only when one of thes
 - **A fault that words cannot repair** (the price, the timing, the list, a law, a platform rule): write what is true today and say in one line what has to change.
 - **Length.** First drafts run 30% to 100% over. Cut repeats, then explanations, then the summary at the end.
 
-**Hand over the text first,** ready to copy, in its real form and in the language of its readers. Then up to three lines: what must be checked or known before it goes out, and what is missing. Ask only for what changes the text, all at once, and make the text complete without it. A `[bracket]` stands only for a link, a phone number or a date that nobody gave you. No extras, no list of what you cut, no report about files or the script.
+**Hand over the text first,** ready to copy, in its real form and in the reader's language: French for guests from Quebec, whatever language the request is in, with the user's language below it to check. "English only" in a voice file speaks of the user's own market. Only a reason not to send it at all (a law, a wrong fact) stands above the text, in one or two lines. Then up to three lines: what must be checked or known before it goes out, and what is missing. Ask only for what changes the text, all at once, and make the text complete without it. A `[bracket]` stands only for a link, a phone number or a date that nobody gave you. No extras, no list of what you cut, no report about files or the script.
 
 **The user corrects a line?** Fix it, look for the same fault in the rest, and offer to write the rule into their `VOICE.md`, not into this skill's files.
 
@@ -103,4 +103,4 @@ In other shells give a file name instead of `-`. Run it once; a second time only
 | `--words FILE` | Also words that the user does not want, one pattern per line |
 | `--year 2027` | Also whether weekdays fit their dates |
 
-Exit code 1 means that there is something to look at, 2 that the script could not tell: that is not a pass. A hit can be right, for example in a quote or a product name. "Clear" does not mean that the text is good.
+Exit code 1 means that there is something to look at, 2 that the script could not tell: that is not a pass. A hit can be right, "clear" does not mean good.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.1
+
+- **Vibe Copywriting 1.4.2:** the text comes in the language of its reader, also when the user works in another one, and a reason not to send it stands above the text. Better on Claude Opus and level on Claude Sonnet in 48 new jobs, at the same cost.
+- **Vibe SEO 1.2.1:** what the new report "Generative AI" in Google Analytics can and cannot say.
+
 ## 1.9.0
 
 - **Vibe Copywriting 1.4.1:** the same quality in fewer steps. In a blind test with 24 writing jobs it cost 28% less and took about a third less time. Three facts are corrected.
