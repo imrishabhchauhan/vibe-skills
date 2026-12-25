@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Looks through a file of posts for what a tired eye misses: numbers from nowhere, copies, missing sources, too much work.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const USAGE = `Usage: node posts.mjs FILE [--stories STORIES.md] [--hours 5] [--json]
 
@@ -158,7 +158,7 @@ function main() {
   return found.length ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     process.exitCode = main();
   } catch (error) {

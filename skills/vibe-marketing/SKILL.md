@@ -4,7 +4,7 @@ description: "Use before planning or answering anything about getting known, get
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Vibe Marketing
 

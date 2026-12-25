@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Reads a table of past posts without fooling the reader: middle values, lucky posts, small groups, mixed causes.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const USAGE = `Usage: node numbers.mjs FILE.csv --value COLUMN [--value COLUMN] [--by COLUMN] [--by COLUMN] [--json]
 Without --value it lists the columns. FILE is a CSV with a line of names on top; save an Excel export as CSV first.
@@ -152,7 +152,7 @@ function main() {
   return 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     process.exitCode = main();
   } catch (error) {

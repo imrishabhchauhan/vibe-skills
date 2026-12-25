@@ -4,7 +4,7 @@ description: "Use before you open, read or search anything outside the project t
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # Vibe Researcher
 

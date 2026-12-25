@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+Vibe Researcher 1.0.2 and Vibe Marketing 1.0.1: their scripts also work when the skill is opened through a linked folder. Before, they printed nothing.
+
 ## 1.6.0
 
 New: Vibe Marketing 1.0.0. It plans posts from real work, offers, free tools and groups, and reads post numbers honestly. The six other skills name it. Vibe UI 1.3.1 also keeps a waiting button at its size.

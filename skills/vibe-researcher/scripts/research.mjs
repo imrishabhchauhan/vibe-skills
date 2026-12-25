@@ -8,7 +8,7 @@
 //            --outliers   posts at three times the normal of their own author
 // For both:  --max N      characters of each text
 // Exit code: 0 all read, 1 something is missing or needs a look, 2 could not read.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const READER = 'https://r.jina.ai/';
@@ -573,7 +573,7 @@ async function main([command, ...args]) {
   return code;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url))
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url))
   process.exitCode = await main(process.argv.slice(2)).catch((error) => {
     console.error(error.message);
     return 2;
