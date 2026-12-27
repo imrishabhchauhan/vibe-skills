@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0
+
+- **Vibe UI 1.5.0:** after a build the agent lists the decisions that it took alone, each with the option it did not take, so that "1b" is a full answer. In 22 new build jobs this list was there 0 or 1 times before and 21 or 22 times now. The other rules cost nothing on ordinary questions.
+- **Vibe Copywriting 1.5.0:** slideshows for an app start without the app; what a list of viral titles proves and what not.
+- **Vibe Performance 2.3.0:** test the way back with new data before a rename in a live database.
+
 ## 1.9.1
 
 - **Vibe Copywriting 1.4.2:** the text comes in the language of its reader, also when the user works in another one, and a reason not to send it stands above the text. Better on Claude Opus and level on Claude Sonnet in 48 new jobs, at the same cost.

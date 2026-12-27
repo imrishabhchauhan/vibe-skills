@@ -44,6 +44,7 @@ not_here: {borders and shadows and gradients: surfaces, choosing a palette or br
 - Use one switch: the media query or a class. Tokens on one and utilities on the other give a half-dark page when a person overrides the system. Save the choice (system, light or dark) and set it before the first paint.
 - `light-dark()`, native controls and scrollbars follow `color-scheme`, not your class. The toggle must set `color-scheme` too.
 - Set the theme before first paint, from a cookie or a small inline script in the head. Turn transitions off for the moment of the switch, or every element fades at its own speed.
+- One transparent layer for every hover fails on tinted surfaces: `#FAF9F7` under 10% black is `#E1E0DE`, nearly the page `#E6E3DF`, and the button is gone. Hover, pressed and selected get a solid value per role and theme. Layers are for backdrops and pictures.
 - One `prefers-contrast: more` block for both themes darkens the accent on dark as well and lowers contrast there. Write one per theme.
 
 **Forced colors (Windows contrast themes)**

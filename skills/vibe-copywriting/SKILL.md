@@ -4,7 +4,7 @@ description: "Use before writing, rewriting, shortening or checking any text tha
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.4.2"
+  version: "1.5.0"
 ---
 # Vibe Copywriting
 

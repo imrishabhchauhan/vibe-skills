@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.4.1"
+  version: "1.5.0"
 ---
 # Vibe UI
 
@@ -29,6 +29,10 @@ The listing shows no project, or the message holds all the code? Work from the m
 | A new product, or a page with no look yet | Section 4 | A brief and a yes, then one finished screen, then the rest |
 
 A small change (one text, one color, one control that changes no data) needs no report: change it, look once, done. With the exact text or value given, open no file: change it, also in labels for screen readers and translations. A shared token, or a button that deletes, sends or pays, is not small.
+
+**End each build with the decisions you took for them,** also when the code stands in the chat: a rule of the business (how long, how many, who may), what comes first, what an unknown value shows, what happens after the button. The 2 to 5 they might want otherwise, hardest to undo first, numbered, each with the option you did not take, so that "1b" is a full answer:
+`1. A pause ends by itself after 3 months. b) They choose 1 to 3 months. c) It runs until they resume.`
+No sizes or shades. A price, limit or contact that the code also uses stands once, in the settings or in a marked block at the top of the script, and the sentence that names it is filled from there.
 
 They want something you advise against? Say why once and still give a version that works and is safe; if it is unlawful or locks people out, the nearest version that is allowed. Sound code is called sound.
 
@@ -100,4 +104,4 @@ For work in files, not for an answer in chat. Run `node <folder of this file>/sc
 - A clean run proves only its own rules, and exit code 2 means not checked.
 - Pages behind a log-in: `--storage` or `--header`, see `--help`. Never type a secret into a command, and delete pictures of signed-in pages after the job.
 
-**Done** means: the main task works with real, worst-case and no data, by keyboard, at 390 and 1440, in each theme; you saw every state you added; a fault that could come back has a check of a kind the project already uses, shown to fail on the old code. Report briefly: what changed for the person using it, pictures, choices you made, what you did not check.
+**Done** means: the main task works with real, worst-case and no data, by keyboard, at 390 and 1440, in each theme; you saw every state you added; a fault that could come back has a check of a kind the project already uses, shown to fail on the old code. Report briefly: what changed for the person using it, pictures, the decisions of section 2, what you did not check.

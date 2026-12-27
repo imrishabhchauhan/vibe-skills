@@ -17,6 +17,7 @@ People hear it once and cannot scroll back.
 - **Screen text too thin for people without sound.** Many watch muted. Read only the screen column: does it tell the problem, the steps and the offer? If not, write more of it, or say that the voice gets full captions. Where voice and screen say the same, let the screen carry the number, the name or the step.
 - **A lecture in the middle.** How the product works gets two short lines, each with something to see. Give the person or thing from the opening a last moment at the end.
 - **A tag after the action.** End on the action. No second slogan, no logo speech.
+- **A title template from a viral list.** Such lists show the winners of large channels. The same words brought one video 200,000 views and another 300, so the template is not the reason. Say this if the user brings one, use it only if the video keeps its promise, and compare a title with the channel's own usual number.
 - **Names, prices and web addresses that the ear cannot catch.** Say them once, slowly, and show them.
 
 ## Defaults

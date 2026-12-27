@@ -19,6 +19,7 @@ A picture gets one look. If the reader must stop to read, it is an article.
 - **The welcome in the small print.** What takes away the fear of a newcomer ("First time? Come in.") stands beside the action, large enough to read. Small print is for the organizer, rules and extras. Notes for the designer (size, "small print") never stand between the words of the poster.
 - **A topic as an infographic title.** "Cycling in our town" is a folder. "Half of us live 10 minutes by bike from work" is the finding. Source in small readable text.
 - **A carousel that needs all its slides.** People share one. Each slide makes sense alone: a promise on the first, one point each, one action on the last.
+- **A slideshow for an app or a service** that says so on slide 1. The first slide is a trouble, a mistake or a ranking that is worth a swipe without the product; the product comes on slide 3 or later. (Goods that people buy by eye may stand on slide 1.) The last slide shows the name as people must type it: many search the name and do not tap a link. Below the text goes one line for the owner: "The first picture in the store has to say ...", with the promise of slide 1, or new people think they are in the wrong place.
 - **Long text for an image tool.** Give the exact words in quotes, few and large, and say that no other text may appear. Then read each letter on the result. Small text is set in the design file.
 
 ## Defaults
