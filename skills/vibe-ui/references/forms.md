@@ -25,48 +25,48 @@ not_here: {error wording: words, log-in and codes: flows, dialog or page: overla
 
 4. Use steps only for a real order, a branch, or more than about 12 fields. The first step saves something useful.
 5. One saving model per page: each control saves itself (independent, low risk), or a save bar (linked or risky values). If both appear, mark which is which.
-6. Validation time: on submit. After the first error, check that field on each change and clear the message once it is right. Exceptions: counters, new-password rules, name availability. Nothing turns red while a person is typing a first answer.
+6. Validation time: on submit. After the first error, check that field on each change and clear the message once it is right. Exceptions: counters, new-password rules, name availability. Nothing turns red during a first answer.
 
 ## Traps
 - Enter activates the first submit button in the markup, and a `<button>` without `type` is a submit button. A "Remove row" button above Save deletes a row. A disabled first submit button blocks Enter. With two text fields and no submit button, Enter does nothing.
-- Keep Save enabled until a request starts. A Save that is disabled until the form is valid hides what is missing.
-- `type="number"`: the wheel changes a focused value in Chromium, and "1e" reads back as an empty string. Use it only for amounts people step up and down.
+- A double click is two clicks. After Remove the list moves up, so the second one removes the next row; after Add the second one submits the emptied form and shows an error. Once a row was added or removed, ignore clicks on these buttons for about 400 ms.
+- Keep Save enabled until a request starts. One that waits for a valid form hides what is missing.
+- `type="number"`: the wheel changes a focused value in Chromium, and "1e" reads as empty. Use it only for amounts people step up and down.
 - `maxlength` cuts a pasted value without telling anyone. Let the text run over, show the count and flag it.
 - Clean input instead of refusing it: trim, drop spaces and dashes from phone, card and code. If a field does filter keys, say why at that moment. Names need accents, apostrophes, hyphens, digits and single words.
-- Disabled fields, and those in a disabled `fieldset` (except inside its first `legend`), are missing from `FormData`. Read the values before you lock the form. `readonly` does nothing on select, checkbox and radio.
-- A select whose stored value is no longer an option shows blank or the first option, and saves that. Add the old value as an option marked as retired.
-- A background refetch that resets the form wipes typing. Load server values into the form once per record or version.
+- Disabled fields, and those in a disabled `fieldset` (except inside its first `legend`), are missing from `FormData`. Read values before locking the form. `readonly` does nothing on select, checkbox and radio.
+- A select whose stored value is no longer an option shows blank or the first option, and saves that. Add the old value, marked as retired.
+- A background refetch that resets the form wipes typing. Load server values once per record or version.
 - Enter that confirms Chinese, Japanese or Korean input also fires `keydown`. Ignore it when `event.isComposing` or `keyCode === 229`.
-- `<input type="date">` shows the browser's date order, not the app's. Do not print a different format beside it.
-- `beforeunload` fires unreliably on phones, needs a prior tap, shows only browser text, and does not run on in-app navigation. Add it only while there are changes, add a router guard, and store a draft on `visibilitychange`: for this user only, with an end date, never passwords, codes or card data.
+- `<input type="date">` shows the browser's date order, not the app's. Print no other format beside it.
+- `beforeunload` is unreliable on phones, needs a prior tap, shows only browser text, and misses in-app navigation. Add it only while there are changes, add a router guard, and store a draft on `visibilitychange`: for this user only, with an end date, never passwords, codes or card data.
 - Changed means different from the loaded value, not touched. Typing a value back clears the save bar.
-- File `accept` is a hint, so check type and size in code and on the server. Picking the same file again fires `cancel`, not `change`; clear the input after a failed upload.
-- Upload percentage: `XMLHttpRequest.upload` progress events.
+- File `accept` is a hint, so check type and size in code and on the server. Picking the same file again fires `cancel`, not `change`: clear the input after a failure.
 
 ## Defaults
 - **Labels** sit above the field and stay visible. Format help sits under the label, not in the placeholder. A placeholder is optional and shows only a shape, as in `name@example.com`. An example that could pass for a filled value (a name, a city, an amount) starts with "e.g." or goes. Empty select: "Select".
-- **Required:** show it before submit. Red `*` after the label plus one legend line. If nearly every field is required, mark the few optional ones instead.
-- **Columns:** one. Pair only parts of one answer (first and last name, city and postcode). More only for dense staff entry on wide screens. Field width hints at answer length.
+- **Required:** show it before submit. Red `*` after the label plus one legend line. If nearly all are required, mark the few optional ones.
+- **Columns:** one. Pair only parts of one answer (city and postcode). More only for dense staff entry on wide screens. Field width hints at answer length.
 - **Preselect** only what is likely, visible, cheap and reversible. Never consent, paid extras or a destructive choice.
 - **Marketing consent** apart from the terms: who writes, what, how often, how to stop.
-- **Errors** go under the field and keep the input. One screen: focus the first wrong field. Longer: a summary at the top that takes focus and links to each field. Map server errors to their fields too.
+- **Errors** go under the field and keep the input. One screen: focus the first wrong field. Longer: a focused summary at the top that links to each field. Map server errors to their fields too.
 - **Save bar:** appears on the first change with "Unsaved changes", Discard and Save, and stays in view.
-- **After sending**, replace a one-time form with the result. A full form under a success message invites a second send.
+- **After sending**, replace a one-time form with the result. A full form under it invites a second send.
 
 ### Settings
 - Group by what people want to change. One row per setting, control at its end, unit inside the input.
 - Say who it affects: me, this workspace, everyone.
 - Guard lockouts: an IP list shows whether your address is in it; a sign-in rule names who it would block. A secret key is shown once, with Copy, scope and expiry.
-- Deleting and transferring sit in their own block at the end.
+- Deleting and transferring: own block at the end.
 
 ### Steps
-- Name each step. Browser Back goes to the previous step with answers kept. Check each step before moving on. The button names the next step.
+- Name each step. Browser Back goes to the previous step, answers kept. Check each step before moving on. The button names the next step.
 - Keep each step on the server so another device can continue. End with a review where each Change link returns to the review. When a branch changes the count, show names, not "3 of 5".
 
 ### Uploads
 - State types, size and count before picking. The drop area is also a button.
-- Each file has its own progress, Cancel and Retry. One bad file does not reject the rest. A form error does not lose finished uploads.
-- **Import from a spreadsheet:** upload, match columns, preview, then write. Check every row first and give the bad ones back as a file with row and reason. Say what happens to records that already exist and which field decides. Leading zeros and dates are often already damaged by the spreadsheet: show them in the preview.
+- Each file has its own progress (`XMLHttpRequest.upload` events), Cancel and Retry. One bad file does not reject the rest. A form error keeps finished uploads.
+- **Import from a spreadsheet:** upload, match columns, preview, then write. Check every row first and return the bad ones as a file with row and reason. Say what happens to existing records and which field decides. Spreadsheets often damage leading zeros and dates: show them in the preview.
 
 ## Prove
 - Press Enter in the first and last one-line field. Fail: anything but Save runs, or nothing happens. In an open list, Enter picks the item.

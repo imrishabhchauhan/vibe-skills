@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.1
+
+- **Vibe UI 1.5.1:** in lists with Add and Remove a double click counts once. In a real browser 25 of 40 pages lost two or more rows before, 0 of 20 now. Better in all 40 blind comparisons.
+
 ## 1.10.0
 
 - **Vibe UI 1.5.0:** after a build the agent lists the decisions that it took alone, each with the option it did not take, so that "1b" is a full answer. In 22 new build jobs this list was there 0 or 1 times before and 21 or 22 times now. The other rules cost nothing on ordinary questions.
