@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0
+
+- **Vibe Researcher 1.1.0:** replies on X are free now and come together with the post; Bluesky threads and App Store reviews open too. Under one post it read 66 replies where the paid call gave 36.
+- **Vibe UI 1.5.2:** in a button with round ends the icon stands on the center of the round end. 30 of 30 buttons right, before 0 of 18.
+
 ## 1.10.1
 
 - **Vibe UI 1.5.1:** in lists with Add and Remove a double click counts once. In a real browser 25 of 40 pages lost two or more rows before, 0 of 20 now. Better in all 40 blind comparisons.

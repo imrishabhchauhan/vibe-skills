@@ -10,7 +10,7 @@ not_here: {reading what you found: open-links, who to believe: weigh-comments}
 
 | The question | Start here | Then |
 |---|---|---|
-| Is this tool good? Does it break? | GitHub issues by reactions, Reddit | Hacker News comments, the maker's own page last |
+| Is this tool good? Does it break? | GitHub issues by reactions, Reddit; an app: its App Store reviews of one and two stars | Hacker News comments, the maker's own page last |
 | Something on a phone, a ROM, a device | XDA, Reddit | The maker's support page |
 | What works on social media now | X and LinkedIn with `--outliers` | YouTube, the comments under the best three |
 | Look, layout, picture ideas | Pinterest | X with `queryType: Photos` |
@@ -20,7 +20,11 @@ not_here: {reading what you found: open-links, who to believe: weigh-comments}
 | Site | Search | Price and size |
 |---|---|---|
 | X | `anyapi` `twitter/search`: `"words" since:2026-11-01 min_faves:200 -filter:replies`, `queryType: Top` | 5 credits, 20 posts |
+| X, one person | `api.fxtwitter.com/2/profile/NAME/statuses`, next page with `&cursor=` from `cursor.bottom` | Free, the newest 20 |
 | X, one person | `scrapecreators` `x/user-posts` | 1 credit, about 90 posts: the most popular, not the newest |
+| Bluesky | `api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=WORDS&sort=top&since=2026-12-01T00:00:00Z&limit=100` | Free, 100. The host `public.api` refuses searches |
+| App Store | `itunes.apple.com/search?term=NAME&entity=software` gives the link; the script opens it with its reviews | Free |
+| What will happen? | `gamma-api.polymarket.com/public-search?q=WORDS&limit_per_type=5` | Free: odds that people bet money on, with the amount |
 | Reddit | `reddit/search-posts`, `reddit/subreddit-posts` | 1 credit, 25 |
 | LinkedIn | `harvestapi` `linkedin/search-posts` | 2 credits, 50 posts with numbers |
 | LinkedIn | `scrapecreators` `linkedin/search-posts` | 1 credit, 10 posts with some comments |
@@ -40,6 +44,7 @@ Instagram, Threads, TikTok and Facebook stand in the same library (`ls /library/
 - **"Top" on X has no date.** Without `since:` a post from seven months ago stands first in a search for what is new.
 - **Reddit with `sort: top`** brings famous posts that only share one word with the question. Take `relevance`, and a subreddit that fits.
 - **Words are joined with AND on X.** Five loose words find nothing. Two words or a phrase, with `OR` between names of the same thing.
+- **A source that failed is not a source that is silent.** Name it as not searched; never write "nobody on Reddit talks about it".
 - **The date can be made up.** For YouTube the tool computes an exact time from "2 weeks ago". Write "about".
 - **Big account, normal post.** 5,000 likes can be a weak day. Compare with the median of the same author, on ten posts or more.
 - **Popular is not useful, and saved is not liked.** On X, more bookmarks than likes often marks a text that people want to use later.

@@ -4,7 +4,7 @@ description: "Use before you open, read or search anything outside the project t
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 # Vibe Researcher
 
@@ -57,11 +57,11 @@ It is in this skill's folder, not in the project: run `node <folder of this file
 
 | Command | Use |
 |---|---|
-| `node scripts/research.mjs open URL URL` | Text, numbers and comments of links. Free for X posts and articles, Hacker News, GitHub, Stack Exchange, XDA and other XenForo forums, open pages. For the rest it prints the call |
+| `node scripts/research.mjs open URL URL` | Text, numbers and comments of links. Free for X posts and articles, Bluesky, Hacker News, GitHub, Stack Exchange, App Store reviews, XDA and other XenForo forums, open pages. For the rest it prints the call |
 | `node scripts/research.mjs read FILE --shown 29` | A saved result as one line for each post or comment, without doubles, and how many are missing |
 | `node scripts/research.mjs read FILE --outliers` | Posts with three times the normal of their own author: what really worked, not who is big |
 
-`--max 300` cuts long texts, `--sort likes` sorts, `--pages 40` reads more of a forum. Exit code 1 means something is missing, 2 that it could not read: that is not "nobody commented". The free routes send the link to `api.fxtwitter.com` or `r.jina.ai`, so never use them for a private link or one with a key in it.
+`--max 300` cuts long texts, `--sort likes` sorts, `--pages 9` reads more replies, reviews or pages of a forum. Exit code 1 means something is missing, 2 that it could not read: that is not "nobody commented". The free routes send the link to `api.fxtwitter.com` or `r.jina.ai`, so never use them for a private link or one with a key in it.
 
 ## 5. Done
 

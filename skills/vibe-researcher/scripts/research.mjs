@@ -2,7 +2,7 @@
 // Two jobs of research that are slow and easy to get wrong by hand:
 //   node research.mjs open URL ...        opens a link on a free route, with its comments, and names the call for what is missing
 //   node research.mjs read FILE ...       turns saved results (JSON of any provider) into short lines, counts them, finds repeats
-// For open:  --pages N    pages of a forum thread (10 without it: the first and the newest)
+// For open:  --pages N    pages of comments (without it: 3 in both orders on X, 2 in the App Store, 10 of a forum: the first and the newest)
 // For read:  --shown N    the number of comments the site shows
 //            --sort likes|comments|views|date
 //            --outliers   posts at three times the normal of their own author
@@ -59,14 +59,50 @@ async function get(url, { json = false, headers = {} } = {}) {
 const call = (provider, capability, options) => JSON.stringify({ provider, capability, options });
 const comment = (author, text, extra = {}) => ({ author, text, ...extra });
 
+/** Replies of an X post, best first, then newest first: each order hides some that the other one shows. */
+export async function xReplies(id, pages = 3, load = get) {
+  const found = new Map();
+  let failed;
+  for (const order of ['likes', 'recency']) {
+    let cursor;
+    for (let page = 0; page < pages; page++) {
+      const before = found.size;
+      const next = cursor ? `&cursor=${encodeURIComponent(cursor)}` : '';
+      const answer = await load(`https://api.fxtwitter.com/2/conversation/${id}?ranking_mode=${order}${next}`, { json: true }).catch(
+        (e) => {
+          failed = e.message;
+        },
+      );
+      for (const r of answer?.replies ?? []) if (!found.has(r.id)) found.set(r.id, r);
+      const bottom = answer?.cursor?.bottom;
+      // In the second order a page can hold only known replies, and the next one new ones.
+      if (!bottom || bottom === cursor || (order === 'likes' && found.size === before)) break;
+      cursor = bottom;
+    }
+  }
+  const comments = [...found.values()].map((r) =>
+    comment(r.author?.screen_name, [r.text, ...(r.media?.all ?? []).map((m) => `[${m.type}: ${m.url}]`)].filter(Boolean).join(' '), {
+      date: r.created_at,
+      likes: r.likes,
+      comments: r.replies || undefined,
+      level: !r.replying_to || r.replying_to.status === id ? 0 : 1,
+    }),
+  );
+  return { comments, failed };
+}
+
 // One entry for each site. Each returns { title, meta, text, comments, shown, next }.
 // next: how to get what the free route does not give, with the price measured in December 2026.
 const SITES = [
   {
     name: 'X',
     match: (u) => /^(?:www\.|mobile\.)?(?:x|twitter)\.com$/.test(u.host) && /\/status\/(\d+)/.exec(u.pathname)?.[1],
-    async open(id) {
-      const { tweet } = await get(`https://api.fxtwitter.com/i/status/${id}`, { json: true });
+    async open(id, _, { pages }) {
+      const [{ tweet }, { comments, failed }] = await Promise.all([
+        get(`https://api.fxtwitter.com/i/status/${id}`, { json: true }),
+        xReplies(id, pages),
+      ]);
+      const missing = comments.length < tweet.replies;
       const article = tweet.article?.content?.blocks?.map((b) => b.text).join('\n\n');
       const media = (tweet.media?.all ?? []).map((m) => `${m.type}: ${m.url}`);
       return {
@@ -85,14 +121,106 @@ const SITES = [
         text: [tweet.text, article, ...media, tweet.quote && `Quotes @${tweet.quote.author.screen_name}: ${tweet.quote.text}`]
           .filter(Boolean)
           .join('\n\n'),
-        comments: [],
+        comments,
         shown: tweet.replies,
         next: [
-          `Replies, 5 credits for up to 40: ${call('anyapi', 'twitter/replies', { url: tweet.url })}`,
-          Date.now() - Date.parse(tweet.created_at) < FRESH_X_POST &&
-            `Still missing some, and the post is fresh, so this finds answers deeper down, 5 credits: ${call('anyapi', 'twitter/search', { query: `conversation_id:${id}`, queryType: 'Latest' })}`,
+          failed &&
+            `The free replies stopped (${failed}). Paid, 5 credits for up to 40: ${call('anyapi', 'twitter/replies', { url: tweet.url })}`,
+          missing && !failed && comments.length >= 20 && `More replies, free: the same command with --pages ${(pages ?? 3) * 3}`,
+          missing && !failed && 'Answers to one reply, free: open the link of that reply',
+          missing &&
+            Date.now() - Date.parse(tweet.created_at) < FRESH_X_POST &&
+            `Still missing some that matter, and the post is fresh, so this finds answers deeper down, 5 credits: ${call('anyapi', 'twitter/search', { query: `conversation_id:${id}`, queryType: 'Latest' })}`,
           tweet.quotes > 0 &&
             `Quote posts (${tweet.quotes}), 5 credits for each page: ${call('anyapi', 'twitter/search', { query: `quoted_tweet_id:${id}`, queryType: 'Latest' })}`,
+        ],
+      };
+    },
+  },
+  {
+    name: 'Bluesky',
+    match: (u) => u.host === 'bsky.app' && /^\/profile\/([^/]+)\/post\/(\w+)/.exec(u.pathname)?.slice(1),
+    async open([who, key]) {
+      const api = 'https://public.api.bsky.app/xrpc/';
+      const did = who.startsWith('did:')
+        ? who
+        : (await get(`${api}com.atproto.identity.resolveHandle?handle=${encodeURIComponent(who)}`, { json: true })).did;
+      const uri = encodeURIComponent(`at://${did}/app.bsky.feed.post/${key}`);
+      const { thread } = await get(`${api}app.bsky.feed.getPostThread?depth=100&parentHeight=0&uri=${uri}`, { json: true });
+      const { post } = thread;
+      const comments = [];
+      const words = (p) =>
+        [p.record?.text, p.embed?.external?.uri, ...(p.embed?.images ?? []).map((i) => `[picture: ${i.fullsize}]`)]
+          .filter(Boolean)
+          .join(' ');
+      const walk = (list, level) => {
+        for (const { post: p, replies } of list) {
+          if (!p?.record) continue;
+          comments.push(comment(p.author.handle, words(p), { date: p.record.createdAt, likes: p.likeCount, level }));
+          walk(replies ?? [], level + 1);
+        }
+      };
+      walk(thread.replies ?? [], 0);
+      // The site counts direct replies only.
+      const direct = comments.filter((c) => !c.level).length;
+      return {
+        meta: {
+          author: `@${post.author.handle}`,
+          date: post.record.createdAt,
+          likes: post.likeCount,
+          replies: post.replyCount,
+          reposts: post.repostCount,
+          quotes: post.quoteCount,
+        },
+        text: words(post),
+        comments,
+        shown: comments.length + Math.max(0, post.replyCount - direct),
+        next: [post.quoteCount > 0 && `Quote posts, free: ${api}app.bsky.feed.getQuotes?limit=100&uri=${uri}`],
+      };
+    },
+  },
+  {
+    name: 'App Store',
+    match: (u) => u.host === 'apps.apple.com' && /^\/(?:([a-z]{2})\/)?app\/(?:[^/]+\/)?id(\d+)/.exec(u.pathname)?.slice(1),
+    async open([country = 'us', id], _, { pages = 2 }) {
+      const { results } = await get(`https://itunes.apple.com/lookup?id=${id}&country=${country}`, { json: true });
+      const [app] = results;
+      if (!app) throw new Error(`no app with this number in the store of ${country}`);
+      const comments = [];
+      for (let page = 1; page <= Math.min(pages, 10); page++) {
+        const { feed } = await get(`https://itunes.apple.com/${country}/rss/customerreviews/page=${page}/id=${id}/sortBy=mostRecent/json`, {
+          json: true,
+        });
+        // One review alone comes as an object, not as a list.
+        const list = [feed?.entry ?? []].flat().filter((e) => e['im:rating']);
+        for (const e of list)
+          comments.push(
+            comment(
+              e.author?.name?.label,
+              `${e['im:rating'].label} of 5, version ${e['im:version']?.label}: ${e.title?.label} | ${e.content?.label}`,
+              {
+                date: e.updated?.label,
+              },
+            ),
+          );
+        if (list.length < 50) break;
+      }
+      return {
+        title: app.trackName,
+        meta: {
+          maker: app.sellerName,
+          price: app.formattedPrice,
+          rating: app.averageUserRating?.toFixed(2),
+          ratings: app.userRatingCount,
+          version: app.version,
+          updated: app.currentVersionReleaseDate,
+          store: country,
+        },
+        text: app.releaseNotes ? `Newest version: ${app.releaseNotes}` : '',
+        comments,
+        shown: null,
+        next: [
+          `${comments.length} newest written reviews of this one country. Another country, free: the same link with /gb/, /in/ or /de/. More, free: --pages 10 (500 at most)`,
         ],
       };
     },
@@ -257,7 +385,7 @@ const SITES = [
   {
     name: 'Forum',
     match: (u) => /^\/(?:t|threads)\/[^/]+\.\d+/.exec(u.pathname)?.[0],
-    async open(path, url, { pages: limit }) {
+    async open(path, url, { pages: limit = 10 }) {
       const base = `${url.origin}${path}/`;
       // The reader's short form leaves out posts without a word about it. The full page has all of them.
       const read = (page) => get(READER + base + (page > 1 ? `page-${page}` : ''), { headers: { 'x-respond-with': 'html' } });
@@ -309,7 +437,7 @@ export function forumPosts(html) {
     .map((p) => ({ ...p, text: `#${p.number} ${p.text}` }));
 }
 
-async function open(link, options) {
+export async function open(link, options) {
   const url = new URL(link);
   if (!/^https?:$/.test(url.protocol)) throw new Error('only http and https links');
   if (url.username || /^(?:localhost|127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|\[)|\.(?:local|internal)$/.test(url.hostname))
@@ -480,7 +608,7 @@ function coverage(read, shown) {
 }
 
 function options(args) {
-  const out = { max: 1_500, pages: 10, files: [] };
+  const out = { max: 1_500, files: [] };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--outliers') out.outliers = true;

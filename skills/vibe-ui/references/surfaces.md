@@ -29,7 +29,7 @@ not_here: {contrast and forced colors: color, whether a box is needed: layout, p
 - In right-to-left, flip only icons about reading direction (back, next, send, list indent). Do not flip checkmarks, clocks, logos or media play.
 
 **Optical alignment**
-- Beside a label, the icon side of a button takes 2 to 4px less padding than the text side.
+- Beside a label, the icon side of a button takes 2 to 4px less padding than the text side. Fully round ends need more: put the icon on the center of the round end, so icon side = (height - icon) / 2. 40px high with a 16px icon: 12 at the icon, 20 at the text; 56 with 24: 16 and 28.
 - A play triangle centered by its box looks pushed to its flat side. Move it 1 to 2px toward the point, best by fixing the `viewBox`, so no component needs an offset.
 
 **Gradients**
